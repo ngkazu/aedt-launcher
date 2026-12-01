@@ -17,6 +17,8 @@ When several ANSYS versions are installed, you must pick the right one for each 
 | Type | Detection | Where the version comes from |
 | --- | --- | --- |
 | AEDT | `.aedt` extension | The line after `begin 'Desktop'` in the file body |
+| AEDT Archive File | `.aedtz` extension (ZIP) | The same as AEDT, using the `$PROJECTDIR/*.aedt` entry inside the archive. Encrypted archives are not detected |
+| SIwave Archive File | `.siwz` extension (ZIP) | The same as SIwave, using the first `.siw` entry inside the archive. Encrypted archives are not detected |
 | SIwave | `.siw` extension | The line containing `DB_VERSION` |
 | ICEPAK Packfile | `.tzr` / `.tgz` extension | The `model` entry inside the archive |
 | ICEPAK | Folder containing `model` | The `model` file directly under the folder |

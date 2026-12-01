@@ -2,6 +2,7 @@
 using System.Configuration;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -18,7 +19,9 @@ namespace aedt_launcher
         Icepak,
         IcepakPackfile,
         Aedt,
-        SIwave
+        AedtArchive,
+        SIwave,
+        SIwaveArchive
     }
 
     internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsExtracted)
@@ -40,7 +43,9 @@ namespace aedt_launcher
             FileKind.Icepak => "ICEPAK",
             FileKind.IcepakPackfile => "ICEPAK Packfile",
             FileKind.Aedt => "AEDT",
+            FileKind.AedtArchive => "AEDT Archive File",
             FileKind.SIwave => "SIwave",
+            FileKind.SIwaveArchive => "SIwave Archive File",
             _ => "None",
         };
 
@@ -67,11 +72,30 @@ namespace aedt_launcher
 
         private static DetectedFile? CheckSIversion(string path)
         {
-            foreach (var line in File.ReadLines(path, Encoding.UTF8))
+            using var reader = File.OpenText(path);
+            return ParseSIversion(path, reader, FileKind.SIwave);
+        }
+
+        private static DetectedFile? CheckSIZversion(string path)
+        {
+            using var fileStream = File.OpenRead(path);
+            using var zip = new ZipArchive(fileStream, ZipArchiveMode.Read);
+            ZipArchiveEntry? entry = zip.Entries.FirstOrDefault(e => e.FullName.EndsWith(".siw", StringComparison.OrdinalIgnoreCase));
+            if (entry == null) return null;
+
+            using var entryStream = entry.Open();
+            using var reader = new StreamReader(entryStream, Encoding.UTF8);
+            return ParseSIversion(path, reader, FileKind.SIwaveArchive);
+        }
+
+        private static DetectedFile? ParseSIversion(string path, TextReader reader, FileKind kind)
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
             {
                 if (line.Contains("DB_VERSION"))
                 {
-                    return new DetectedFile(path, FileKind.SIwave, Regex.Replace(line, @"[^0-9.]", ""), path, false);
+                    return new DetectedFile(path, kind, Regex.Replace(line, @"[^0-9.]", ""), path, false);
                 }
             }
             return null;
@@ -79,14 +103,40 @@ namespace aedt_launcher
 
         private static DetectedFile? CheckAEDTversion(string path)
         {
-            using var lines = File.ReadLines(path, Encoding.UTF8).GetEnumerator();
-            while (lines.MoveNext())
+            using var reader = File.OpenText(path);
+            return ParseAEDTversion(path, reader, FileKind.Aedt);
+        }
+
+        private static DetectedFile? CheckAEDTZversion(string path)
+        {
+            using var fileStream = File.OpenRead(path);
+            using var zip = new ZipArchive(fileStream, ZipArchiveMode.Read);
+            ZipArchiveEntry? entry = zip.Entries.FirstOrDefault(IsProjectAedtEntry);
+            if (entry == null) return null;
+
+            using var entryStream = entry.Open();
+            using var reader = new StreamReader(entryStream, Encoding.UTF8);
+            return ParseAEDTversion(path, reader, FileKind.AedtArchive);
+        }
+
+        private static bool IsProjectAedtEntry(ZipArchiveEntry entry)
+        {
+            string[] parts = entry.FullName.Split('/');
+            return parts.Length == 2
+                && parts[0] == "$PROJECTDIR"
+                && parts[1].EndsWith(".aedt", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static DetectedFile? ParseAEDTversion(string path, TextReader reader, FileKind kind)
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
             {
-                if (lines.Current.Contains("begin 'Desktop'") && lines.MoveNext())
+                if (line.Contains("begin 'Desktop'") && (line = reader.ReadLine()) != null)
                 {
-                    var versionText = Regex.Replace(lines.Current, @"[^0-9,]", "");
+                    var versionText = Regex.Replace(line, @"[^0-9,]", "");
                     var version = Regex.Replace(versionText, @",", ".");
-                    return new DetectedFile(path, FileKind.Aedt, version, path, false);
+                    return new DetectedFile(path, kind, version, path, false);
                 }
             }
             return null;
@@ -144,7 +194,7 @@ namespace aedt_launcher
         }
 
         private static bool IsParseException(Exception ex) =>
-            ex is IOException or InvalidDataException or ArchiveException;
+            ex is IOException or InvalidDataException or NotSupportedException or ArchiveException;
 
         public void CheckFile(string path)
         {
@@ -164,8 +214,14 @@ namespace aedt_launcher
                         case ".aedt":
                             detected = CheckAEDTversion(path);
                             break;
+                        case ".aedtz":
+                            detected = CheckAEDTZversion(path);
+                            break;
                         case ".siw":
                             detected = CheckSIversion(path);
+                            break;
+                        case ".siwz":
+                            detected = CheckSIZversion(path);
                             break;
                         default:
                             break;
@@ -201,10 +257,12 @@ namespace aedt_launcher
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.Aedt:
+                case FileKind.AedtArchive:
                     myKey = "AEDT:" + _detected.FileVersion;
                     myPath = _detected.FileName;
                     break;
                 case FileKind.SIwave:
+                case FileKind.SIwaveArchive:
                     myKey = "SIwave:" + _detected.FileVersion;
                     myPath = _detected.FileName;
                     break;

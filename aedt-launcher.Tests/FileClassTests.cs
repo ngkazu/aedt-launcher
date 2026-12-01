@@ -61,6 +61,70 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void CheckFile_AedtzWithProjectAedt_ReadsVersionInMemory()
+        {
+            string path = Path.Combine(tempDir, "project.aedtz");
+            CreateZip(path, ("metadata.txt", "x"), ("$PROJECTDIR/project.aedt", "begin 'Desktop'\n\t2019,1\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.AedtArchive, file.FileType);
+            Assert.Equal("2019.1", file.FileVersion);
+            Assert.Equal(path, file.FileName);
+        }
+
+        [Fact]
+        public void CheckFile_AedtzWithoutProjectAedt_LeavesTypeNone()
+        {
+            string path = Path.Combine(tempDir, "project.aedtz");
+            CreateZip(path, ("other/project.aedt", "begin 'Desktop'\n\t2019,1\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Fact]
+        public void CheckFile_NonZipAedtz_LeavesTypeNone()
+        {
+            string path = Path.Combine(tempDir, "broken.aedtz");
+            File.WriteAllText(path, "not a zip file");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Fact]
+        public void CheckFile_SiwzWithSiwInSubfolder_ReadsDbVersionInMemory()
+        {
+            string path = Path.Combine(tempDir, "board.siwz");
+            CreateZip(path, ("metadata.txt", "x"), ("job/board.siw", "DB_VERSION 2026.1\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.SIwaveArchive, file.FileType);
+            Assert.Equal("2026.1", file.FileVersion);
+            Assert.Equal(path, file.FileName);
+        }
+
+        [Fact]
+        public void CheckFile_SiwzWithoutSiw_LeavesTypeNone()
+        {
+            string path = Path.Combine(tempDir, "board.siwz");
+            CreateZip(path, ("job/board.txt", "DB_VERSION 2026.1\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Fact]
         public void CheckFile_IcepakDirectory_ReadsVersionFromModelFile()
         {
             string dir = Path.Combine(tempDir, "packfolder");
@@ -169,6 +233,17 @@ namespace aedt_launcher.Tests
             file.CheckFile(path);
 
             Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        private static void CreateZip(string path, params (string Name, string Content)[] entries)
+        {
+            using var fileStream = File.Create(path);
+            using var zip = new ZipArchive(fileStream, ZipArchiveMode.Create);
+            foreach (var (name, content) in entries)
+            {
+                using var entryStream = zip.CreateEntry(name).Open();
+                entryStream.Write(Encoding.UTF8.GetBytes(content));
+            }
         }
 
         private static void CreatePackfile(string path, params (string Name, string Content)[] entries)
