@@ -2,12 +2,12 @@
 using System.Configuration;
 using System.Diagnostics;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using ICSharpCode.SharpZipLib;
-using ICSharpCode.SharpZipLib.Tar;
+using SharpCompress.Common;
+using SharpCompress.Readers;
+using SharpCompress.Readers.Tar;
 
 namespace aedt_launcher
 {
@@ -53,10 +53,9 @@ namespace aedt_launcher
             try
             {
                 using (var tzrStream = File.OpenRead(_detected.FileName))
-                using (var gzStream = new GZipStream(tzrStream, CompressionMode.Decompress))
-                using (var tarStream = TarArchive.CreateInputTarArchive(gzStream, Encoding.UTF8))
+                using (var reader = TarReader.OpenReader(tzrStream))
                 {
-                    tarStream.ExtractContents(folder);
+                    reader.WriteAllToDirectory(folder, new ExtractionOptions { ExtractFullPath = true, Overwrite = true });
                 }
                 _detected = _detected with { IsExtracted = true };
             }
@@ -116,27 +115,25 @@ namespace aedt_launcher
         private static DetectedFile? CheckSAversion(string path)
         {
             using (var tzrStream = File.OpenRead(path))
-            using (var gzStream = new GZipStream(tzrStream, CompressionMode.Decompress))
-            using (var tarStream = new TarInputStream(gzStream, Encoding.UTF8))
+            using (var reader = TarReader.OpenReader(tzrStream))
             {
-                TarEntry? entry;
                 DetectedFile? fallback = null;
-                while ((entry = tarStream.GetNextEntry()) != null)
+                while (reader.MoveToNextEntry())
                 {
-                    string name = Path.GetFileName(entry.Name);
+                    string entryKey = reader.Entry.Key ?? string.Empty;
+                    string name = Path.GetFileName(entryKey);
                     bool isModel = name == "model";
                     bool isFallback = fallback == null && name.EndsWith(".model", StringComparison.Ordinal);
                     if (!isModel && !isFallback) continue;
 
-                    using (var memoryStream = new MemoryStream())
+                    using (var entryStream = reader.OpenEntryStream())
+                    using (var streamReader = new StreamReader(entryStream))
                     {
-                        tarStream.CopyEntryContents(memoryStream);
-                        memoryStream.Position = 0;
-                        string content = new StreamReader(memoryStream).ReadToEnd();
+                        string content = streamReader.ReadToEnd();
                         string firstLine = content.Split('\n')[0].TrimEnd('\r');
                         string head = firstLine.Substring(0, Math.Min(100, firstLine.Length));
 
-                        string folder = Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, entry.Name.Split('/')[0]);
+                        string folder = Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, entryKey.Split('/')[0]);
                         var detected = new DetectedFile(path, FileKind.IcepakPackfile, ParseIcepakVersion(head.Split(' ')) ?? "None", folder, false);
                         if (isModel) return detected;
                         fallback = detected;
@@ -147,7 +144,7 @@ namespace aedt_launcher
         }
 
         private static bool IsParseException(Exception ex) =>
-            ex is IOException or InvalidDataException or SharpZipBaseException;
+            ex is IOException or InvalidDataException or ArchiveException;
 
         public void CheckFile(string path)
         {
