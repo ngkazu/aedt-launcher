@@ -99,6 +99,32 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void CheckFile_SiwzWithSiwInSubfolder_ReadsDbVersionInMemory()
+        {
+            string path = Path.Combine(tempDir, "board.siwz");
+            CreateZip(path, ("metadata.txt", "x"), ("job/board.siw", "DB_VERSION 2026.1\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.SIwaveArchive, file.FileType);
+            Assert.Equal("2026.1", file.FileVersion);
+            Assert.Equal(path, file.FileName);
+        }
+
+        [Fact]
+        public void CheckFile_SiwzWithoutSiw_LeavesTypeNone()
+        {
+            string path = Path.Combine(tempDir, "board.siwz");
+            CreateZip(path, ("job/board.txt", "DB_VERSION 2026.1\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Fact]
         public void CheckFile_IcepakDirectory_ReadsVersionFromModelFile()
         {
             string dir = Path.Combine(tempDir, "packfolder");

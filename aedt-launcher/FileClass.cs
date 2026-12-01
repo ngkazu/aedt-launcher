@@ -20,7 +20,8 @@ namespace aedt_launcher
         IcepakPackfile,
         Aedt,
         AedtZip,
-        SIwave
+        SIwave,
+        SIwaveArchive
     }
 
     internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsExtracted)
@@ -44,6 +45,7 @@ namespace aedt_launcher
             FileKind.Aedt => "AEDT",
             FileKind.AedtZip => "AEDTZ",
             FileKind.SIwave => "SIwave",
+            FileKind.SIwaveArchive => "SIwaveArchive",
             _ => "None",
         };
 
@@ -70,11 +72,30 @@ namespace aedt_launcher
 
         private static DetectedFile? CheckSIversion(string path)
         {
-            foreach (var line in File.ReadLines(path, Encoding.UTF8))
+            using var reader = File.OpenText(path);
+            return ParseSIversion(path, reader, FileKind.SIwave);
+        }
+
+        private static DetectedFile? CheckSIZversion(string path)
+        {
+            using var fileStream = File.OpenRead(path);
+            using var zip = new ZipArchive(fileStream, ZipArchiveMode.Read);
+            ZipArchiveEntry? entry = zip.Entries.FirstOrDefault(e => e.FullName.EndsWith(".siw", StringComparison.OrdinalIgnoreCase));
+            if (entry == null) return null;
+
+            using var entryStream = entry.Open();
+            using var reader = new StreamReader(entryStream, Encoding.UTF8);
+            return ParseSIversion(path, reader, FileKind.SIwaveArchive);
+        }
+
+        private static DetectedFile? ParseSIversion(string path, TextReader reader, FileKind kind)
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
             {
                 if (line.Contains("DB_VERSION"))
                 {
-                    return new DetectedFile(path, FileKind.SIwave, Regex.Replace(line, @"[^0-9.]", ""), path, false);
+                    return new DetectedFile(path, kind, Regex.Replace(line, @"[^0-9.]", ""), path, false);
                 }
             }
             return null;
@@ -199,6 +220,9 @@ namespace aedt_launcher
                         case ".siw":
                             detected = CheckSIversion(path);
                             break;
+                        case ".siwz":
+                            detected = CheckSIZversion(path);
+                            break;
                         default:
                             break;
                     }
@@ -238,6 +262,7 @@ namespace aedt_launcher
                     myPath = _detected.FileName;
                     break;
                 case FileKind.SIwave:
+                case FileKind.SIwaveArchive:
                     myKey = "SIwave:" + _detected.FileVersion;
                     myPath = _detected.FileName;
                     break;
