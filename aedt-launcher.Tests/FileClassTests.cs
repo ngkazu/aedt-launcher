@@ -69,7 +69,7 @@ namespace aedt_launcher.Tests
             var file = new FileClass();
             file.CheckFile(path);
 
-            Assert.Equal(FileKind.AedtZip, file.FileType);
+            Assert.Equal(FileKind.AedtArchive, file.FileType);
             Assert.Equal("2019.1", file.FileVersion);
             Assert.Equal(path, file.FileName);
         }

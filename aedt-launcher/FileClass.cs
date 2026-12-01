@@ -19,7 +19,7 @@ namespace aedt_launcher
         Icepak,
         IcepakPackfile,
         Aedt,
-        AedtZip,
+        AedtArchive,
         SIwave,
         SIwaveArchive
     }
@@ -43,9 +43,9 @@ namespace aedt_launcher
             FileKind.Icepak => "ICEPAK",
             FileKind.IcepakPackfile => "ICEPAK Packfile",
             FileKind.Aedt => "AEDT",
-            FileKind.AedtZip => "AEDTZ",
+            FileKind.AedtArchive => "AEDT Archive File",
             FileKind.SIwave => "SIwave",
-            FileKind.SIwaveArchive => "SIwaveArchive",
+            FileKind.SIwaveArchive => "SIwave Archive File",
             _ => "None",
         };
 
@@ -116,7 +116,7 @@ namespace aedt_launcher
 
             using var entryStream = entry.Open();
             using var reader = new StreamReader(entryStream, Encoding.UTF8);
-            return ParseAEDTversion(path, reader, FileKind.AedtZip);
+            return ParseAEDTversion(path, reader, FileKind.AedtArchive);
         }
 
         private static bool IsProjectAedtEntry(ZipArchiveEntry entry)
@@ -257,7 +257,7 @@ namespace aedt_launcher
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.Aedt:
-                case FileKind.AedtZip:
+                case FileKind.AedtArchive:
                     myKey = "AEDT:" + _detected.FileVersion;
                     myPath = _detected.FileName;
                     break;
