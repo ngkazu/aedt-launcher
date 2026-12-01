@@ -66,7 +66,7 @@ dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self
 
 ## 依存パッケージ
 
-- [SharpZipLib](https://github.com/icsharpcode/SharpZipLib) 1.4.2（Tar の展開に使用）
+- [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12（Tar / GZip の読み取りと展開に使用）
 
 ## ライセンス
 

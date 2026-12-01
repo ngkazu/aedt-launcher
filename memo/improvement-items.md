@@ -21,7 +21,7 @@
 - 対象: 拡張子 `.aedtz` の追加
 - 内容: `.aedtz` は 7-Zip 形式のアーカイブのため、展開してからバージョンを判定する必要がある。
 - 方針: テンポラリへの展開は行わず、メモリ上で 7z アーカイブを読み、バージョン判定に必要なエントリの内容だけを文字列として取り出す。
-- ライブラリ: 現在の SharpZipLib は 7z 非対応のため、7z をストリームから読める SharpCompress（MIT ライセンス）を追加する。`SevenZipArchive` でストリームを開き、必要なエントリのストリームだけを読む。依存関係の変更を伴うため承認が必要。
+- ライブラリ: SharpCompress（MIT ライセンス、#35 で導入済み）の `SevenZipArchive` でストリームを開き、必要なエントリのストリームだけを読む。
 - 実装方針:
   - 既存の `CheckAEDTversion` / `CheckSIversion` は `File.ReadLines` 前提のため、`TextReader` を受け取る形に分けて、ファイル・メモリ両方から同じ判定ロジックを使う。
   - 全体を展開せず、対象エントリ（`.aedt` / `.siw` 相当）だけを `StreamReader` で読む。
@@ -94,14 +94,12 @@
 ### 方針
 
 - **aedtz / siwz（#7・#8）**: テンポラリへ展開せず、メモリ上で 7z を読み、判定に必要なエントリだけを文字列として取り出す。
-- **ライブラリ**: SharpCompress（MIT）を追加する想定。SharpZipLib は 7z 非対応。
-  - SharpCompress は 7z に加えて TAR / GZip（`.tar.gz` を含む）にも対応している。既存の `.tzr` / `.tgz` 処理（SharpZipLib）を SharpCompress に統一できるが、既存処理の変更になるため別項目として扱う。
+- **ライブラリ**: SharpCompress（MIT）を使用する（#35 で導入済み）。
 - **判定ロジックの共通化**: `CheckAEDTversion` / `CheckSIversion` を `TextReader` 入力に分け、ファイルとメモリで同じ判定を使う。
 - **暗号化**: AES 暗号化されたエントリは「暗号化されているため判定不可」と表示する。
 
 ### 未決・確認事項
 
-- [ ] 承認: SharpCompress の NuGet 追加（依存関係の変更）
 - [ ] 確認: aedtz の展開後エントリ構成（どのエントリからバージョンを読むか）。サンプル `aedt-launcher.Tests/TestData/Graphics_Card_Test.aedtz`
 - [ ] 確認: siwz の展開後エントリ構成と、バージョン取得元（`DB_VERSION` を流用できるか）。サンプル `aedt-launcher.Tests/TestData/BD-SAMPLE.DSGN_GD6.siwz`
 - [ ] 決定: `ANSYSEM_ROOT<数値>` を使うか、使う場合の実行ファイルの組み立て方

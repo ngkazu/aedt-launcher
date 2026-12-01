@@ -66,7 +66,7 @@ The target machine needs the .NET 10 Desktop Runtime. Add `--self-contained true
 
 ## Dependencies
 
-- [SharpZipLib](https://github.com/icsharpcode/SharpZipLib) 1.4.2 (used to extract Tar archives)
+- [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12 (used to read and extract Tar / GZip archives)
 
 ## License
 
