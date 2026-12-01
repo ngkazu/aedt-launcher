@@ -16,29 +16,6 @@
 - 補足: README には「キーがない場合は何も起動せずエラーも表示しない」と記載されている。表示方針を変更する場合は README も併せて更新が必要。
 - 終了フラグ: [ ]
 
-## aedtz ファイル（7-Zip 形式）への対応 (#7)
-
-- 対象: 拡張子 `.aedtz` の追加
-- 内容: `.aedtz` は 7-Zip 形式のアーカイブのため、展開してからバージョンを判定する必要がある。
-- 方針: テンポラリへの展開は行わず、メモリ上で 7z アーカイブを読み、バージョン判定に必要なエントリの内容だけを文字列として取り出す。
-- ライブラリ: SharpCompress（MIT ライセンス、#35 で導入済み）の `SevenZipArchive` でストリームを開き、必要なエントリのストリームだけを読む。
-- 実装方針:
-  - 既存の `CheckAEDTversion` / `CheckSIversion` は `File.ReadLines` 前提のため、`TextReader` を受け取る形に分けて、ファイル・メモリ両方から同じ判定ロジックを使う。
-  - 全体を展開せず、対象エントリ（`.aedt` / `.siw` 相当）だけを `StreamReader` で読む。
-  - AES 暗号化されたエントリは読めないため、その場合は「暗号化されているため判定不可」と表示する。
-- 要確認: 展開後のファイル構成（どのエントリからバージョンを読むか）。サンプル `aedt-launcher.Tests/TestData/Graphics_Card_Test.aedtz`（pyaedt の `tests/system/**/*.aedtz` も参考）で確認する。
-- 補足: README の「Supported Files」表の更新が必要。
-- 終了フラグ: [ ]
-
-## siwz ファイル（7-Zip 形式）への対応 (#8)
-
-- 対象: 拡張子 `.siwz` の追加
-- 内容: `.siwz` も 7-Zip 形式のため、#7 と同じメモリ上の読み取り処理を共通化する。
-- サンプル: `aedt-launcher.Tests/TestData/BD-SAMPLE.DSGN_GD6.siwz`
-- 要確認: 展開後のエントリ構成と、バージョンの取得元（現在の `.siw` の `DB_VERSION` 判定を流用できるか）。
-- 補足: README の「Supported Files」表の更新が必要。
-- 終了フラグ: [ ]
-
 ## 環境変数から AEDT の実行パスを取得 (#9)
 
 - 内容: 現在は `App.config` の `appSettings` のみから実行パスを取得している。環境変数からも取得できるようにする。
@@ -89,19 +66,10 @@
 - 補足: #9 の環境変数対応を行う場合は、この確認結果を前提にする。
 - 終了フラグ: [ ]
 
-## 方針・未決事項のまとめ（#7・#8・#9）
-
-### 方針
-
-- **aedtz / siwz（#7・#8）**: テンポラリへ展開せず、メモリ上で 7z を読み、判定に必要なエントリだけを文字列として取り出す。
-- **ライブラリ**: SharpCompress（MIT）を使用する（#35 で導入済み）。
-- **判定ロジックの共通化**: `CheckAEDTversion` / `CheckSIversion` を `TextReader` 入力に分け、ファイルとメモリで同じ判定を使う。
-- **暗号化**: AES 暗号化されたエントリは「暗号化されているため判定不可」と表示する。
+## 方針・未決事項のまとめ（#6・#9・#19）
 
 ### 未決・確認事項
 
-- [ ] 確認: aedtz の展開後エントリ構成（どのエントリからバージョンを読むか）。サンプル `aedt-launcher.Tests/TestData/Graphics_Card_Test.aedtz`
-- [ ] 確認: siwz の展開後エントリ構成と、バージョン取得元（`DB_VERSION` を流用できるか）。サンプル `aedt-launcher.Tests/TestData/BD-SAMPLE.DSGN_GD6.siwz`
 - [ ] 決定: `ANSYSEM_ROOT<数値>` を使うか、使う場合の実行ファイルの組み立て方
 - [ ] 決定: `App.config` と環境変数の優先順位
 - [ ] 決定: #6 の未設定時表示方針（README の記載変更を含む）
@@ -109,4 +77,4 @@
 
 ### 実装前に必要な作業
 
-- README の「Supported Files」「Executable Configuration」の更新案を提示し、承認を得る。
+- README の「Executable Configuration」の更新案を提示し、承認を得る。
