@@ -17,6 +17,7 @@ ANSYS の解析ファイル（Icepak / AEDT / SIwave）をドラッグ＆ドロ�
 | 種類 | 判定条件 | バージョンの取得元 |
 | --- | --- | --- |
 | AEDT | 拡張子 `.aedt` | 本文中の `begin 'Desktop'` の次行 |
+| AEDTZ | 拡張子 `.aedtz`（ZIP） | AEDT と同じ。アーカイブ内の `$PROJECTDIR/*.aedt` エントリを判定。暗号化されたものは判定不能 |
 | SIwave | 拡張子 `.siw` | `DB_VERSION` を含む行 |
 | ICEPAK Packfile | 拡張子 `.tzr` / `.tgz` | アーカイブ内の `model` エントリ |
 | ICEPAK | `model` を含むフォルダ | フォルダ直下の `model` ファイル |
