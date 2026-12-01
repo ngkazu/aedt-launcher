@@ -3,7 +3,9 @@ using System.IO;
 using System.IO.Compression;
 using System.Text;
 using aedt_launcher;
-using ICSharpCode.SharpZipLib.Tar;
+using SharpCompress.Common;
+using SharpCompress.Writers;
+using SharpCompress.Writers.Tar;
 using Xunit;
 
 namespace aedt_launcher.Tests
@@ -173,15 +175,11 @@ namespace aedt_launcher.Tests
         {
             using var fileStream = File.Create(path);
             using var gzStream = new GZipStream(fileStream, CompressionLevel.Optimal);
-            using var tarStream = new TarOutputStream(gzStream, Encoding.UTF8);
+            using var tarWriter = new TarWriter(gzStream, new TarWriterOptions(CompressionType.None, true));
             foreach (var (name, content) in entries)
             {
-                byte[] data = Encoding.UTF8.GetBytes(content);
-                var entry = TarEntry.CreateTarEntry(name);
-                entry.Size = data.Length;
-                tarStream.PutNextEntry(entry);
-                tarStream.Write(data, 0, data.Length);
-                tarStream.CloseEntry();
+                using var data = new MemoryStream(Encoding.UTF8.GetBytes(content));
+                tarWriter.Write(name, data, DateTime.Now);
             }
         }
     }
