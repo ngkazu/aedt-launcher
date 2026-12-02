@@ -16,6 +16,7 @@
         <TextBox x:Name="textBox_Filename" HorizontalAlignment="Left" Height="23" Margin="83,45,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="450"/>
         <TextBox x:Name="textBox_Type" HorizontalAlignment="Left" Height="23" Margin="83,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
         <TextBox x:Name="textBox_Version" HorizontalAlignment="Left" Height="23" Margin="83,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
+        <ComboBox x:Name="comboBox_Version" HorizontalAlignment="Left" Height="23" Margin="243,101,0,0" VerticalAlignment="Top" Width="100" DisplayMemberPath="Display"/>
         <Label x:Name="label_Filename" Content="File Name:" HorizontalAlignment="Left" Margin="12,42,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.526,0.115"/>
         <Label x:Name="label_Type" Content="Type:" HorizontalAlignment="Left" Margin="10,70,0,0" VerticalAlignment="Top"/>
         <Label x:Name="label_Version" Content="Version:" HorizontalAlignment="Left" Margin="10,101,0,0" VerticalAlignment="Top"/>
