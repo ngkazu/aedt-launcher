@@ -40,7 +40,7 @@ jobs:
         run: |
           $stage = "stage/aedt-launcher-$env:TAG"
           New-Item -ItemType Directory -Path $stage -Force | Out-Null
-          Copy-Item publish/aedt-launcher.exe, publish/aedt-launcher.dll.config, LICENSE, README.md $stage
+          Copy-Item publish/aedt-launcher.exe, LICENSE, README.md $stage
           Compress-Archive -Path "$stage/*" -DestinationPath "aedt-launcher-$env:TAG.zip"
 
       - name: Create or update release
