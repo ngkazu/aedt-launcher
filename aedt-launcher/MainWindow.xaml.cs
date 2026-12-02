@@ -42,6 +42,7 @@ namespace aedt_launcher
 
             this.button_Extract.IsEnabled = false;
             this.button_Launch.IsEnabled = false;
+            this.comboBox_Version.IsEnabled = false;
 
             if (args.Length > 1)
             {
@@ -75,13 +76,28 @@ namespace aedt_launcher
             if (icepak.FileType == FileKind.Error)
             {
                 this.button_Extract.IsEnabled = false;
-                this.button_Launch.IsEnabled = false;
             }
+            RefreshLaunchChoices();
         }
 
         private void button_Launch_Click(object sender, RoutedEventArgs e)
         {
-            icepak.launchApplication();
+            if (this.comboBox_Version.SelectedItem is InstalledApp app)
+            {
+                icepak.launchApplication(app);
+            }
+        }
+
+        private void RefreshLaunchChoices()
+        {
+            IReadOnlyList<InstalledApp> candidates = icepak.LaunchCandidates;
+            this.comboBox_Version.ItemsSource = candidates;
+            this.comboBox_Version.SelectedItem = InstalledApps.SelectDefault(icepak.FileReleaseVersion, candidates);
+            this.comboBox_Version.IsEnabled = candidates.Count > 0;
+            this.comboBox_Version.ToolTip = candidates.Count == 0 && icepak.FileReleaseVersion != null
+                ? "No matching ANSYS version is installed"
+                : null;
+            this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
         }
 
         private void app_Exit()
@@ -96,20 +112,12 @@ namespace aedt_launcher
                 foreach (var path in files)
                 {
                     this.button_Extract.IsEnabled = false;
-                    this.button_Launch.IsEnabled = false;
                     icepak.CheckFile(path);
                     this.textBox_Filename.Text = icepak.FileName;
                     this.textBox_Type.Text = FileClass.GetTypeName(icepak.FileType);
                     this.textBox_Version.Text = icepak.FileVersion;
-
-                    if (icepak.FileType != FileKind.None)
-                    {
-                        this.button_Launch.IsEnabled = true;
-                        if (icepak.FileType == FileKind.IcepakPackfile)
-                        {
-                            this.button_Extract.IsEnabled = true;
-                        }
-                    }
+                    this.button_Extract.IsEnabled = icepak.FileType == FileKind.IcepakPackfile;
+                    RefreshLaunchChoices();
                 }
             }
         }

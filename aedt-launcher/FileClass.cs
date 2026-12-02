@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Configuration;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
@@ -32,10 +32,25 @@ namespace aedt_launcher
     class FileClass
     {
         private DetectedFile _detected = DetectedFile.None(string.Empty);
+        private readonly IReadOnlyList<InstalledApp> _installed;
+
+        public FileClass() : this(InstalledApps.FromEnvironment())
+        {
+        }
+
+        public FileClass(IReadOnlyList<InstalledApp> installed)
+        {
+            _installed = installed;
+        }
 
         public string FileName => _detected.FileName;
 
         public FileKind FileType => _detected.FileType;
+
+        public ReleaseVersion? FileReleaseVersion => ReleaseVersion.Parse(_detected.FileVersion);
+
+        public IReadOnlyList<InstalledApp> LaunchCandidates =>
+            InstalledApps.GetCandidates(_detected.FileType, FileReleaseVersion, _installed);
 
         public static string GetTypeName(FileKind kind) => kind switch
         {
@@ -240,51 +255,40 @@ namespace aedt_launcher
             _detected = detected ?? DetectedFile.None(path);
         }
 
-        public void launchApplication()
+        public void launchApplication(InstalledApp app)
         {
-            string myKey;
             string myPath;
 
             switch (_detected.FileType)
             {
                 case FileKind.Icepak:
-                    myKey = "ICEPAK:" + _detected.FileVersion;
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.IcepakPackfile:
                     if (!_detected.IsExtracted) ExtractSAversion();
-                    myKey = "ICEPAK:" + _detected.FileVersion;
+                    if (_detected.FileType == FileKind.Error) return;
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.Aedt:
                 case FileKind.AedtArchive:
-                    myKey = "AEDT:" + _detected.FileVersion;
-                    myPath = _detected.FileName;
-                    break;
                 case FileKind.SIwave:
                 case FileKind.SIwaveArchive:
-                    myKey = "SIwave:" + _detected.FileVersion;
                     myPath = _detected.FileName;
                     break;
                 default:
-                    myKey = "ERROR";
-                    myPath = "";
-                    break;
+                    return;
             }
 
-            if (myKey != "ERROR")
+            try
             {
-                try
-                {
-                    using var process = new Process();
-                    process.StartInfo.FileName = ConfigurationManager.AppSettings.Get(myKey) ?? string.Empty;
-                    process.StartInfo.Arguments = myPath;
-                    process.Start();
-                }
-                catch
-                {
+                using var process = new Process();
+                process.StartInfo.FileName = app.ExecutablePath;
+                process.StartInfo.Arguments = myPath;
+                process.Start();
+            }
+            catch
+            {
 
-                }
             }
         }
     }

@@ -27,22 +27,37 @@ ANSYS の解析ファイル（Icepak / AEDT / SIwave）をドラッグ＆ドロ�
 
 1. アプリケーションのウィンドウに、ファイルまたはフォルダをドラッグ＆ドロップします。コマンドライン引数で渡すこともできます。
 2. ファイル名、種類、バージョンが表示されます。
-3. **Launch** で対応するバージョンの実行ファイルを起動します。
-4. Icepak Packfile の場合は **Extract** でアーカイブを展開できます。
+3. バージョンの横のプルダウンで起動するバージョンを選びます。既定では、ファイルのバージョンがインストールされていればそれが選ばれます。
+4. **Launch** で選択したバージョンを起動します。
+5. Icepak Packfile の場合は **Extract** でアーカイブを展開できます。
 
 種類が判定できない場合は、種類とバージョンに `None` と表示され、ボタンは無効のままです。
 
 ## 実行ファイルの設定
 
-起動する実行ファイルは [App.config](./aedt-launcher/App.config) の `appSettings` で指定します。キーは `種類:バージョン` の形式です。
+起動時に、環境変数からインストール済みの ANSYS バージョンを取得します。起動後にインストールしたものは、再起動するまで認識されません。
 
-```xml
-<add key="ICEPAK:19.1" value="C:\Program Files\ANSYS Inc\v191\Icepak\bin\icepak19.1win64.bat" />
-<add key="AEDT:2018.1" value="C:\Program Files\AnsysEM\AnsysEM19.1\Win64\ansysedt.exe" />
-<add key="SIwave:2018.1" value="C:\Program Files\AnsysEM\AnsysEM19.1\Win64\siwave.exe" />
-```
+| 種類 | 環境変数 | 実行ファイル |
+|------|----------|--------------|
+| AEDT | `ANSYSEM_ROOT<xxx>` | `<値>\ansysedt.exe` |
+| SIwave | `ANSYSEM_ROOT<xxx>` | `<値>\siwave.exe` |
+| Icepak | `AWP_ROOT<xxx>` | `<値>\Icepak\bin\icepak<yy.r>win64.bat` |
 
-判定したバージョンに対応するキーがない場合、起動は行われず、エラーも表示されません。インストール環境に合わせてパスとキーを追加してください。
+- `<xxx>` は年の下 2 桁とリリース番号です（2024.1 → `241`、2025.2 → `252`）。
+- `<yy.r>` は Icepak のバッチファイル名のバージョンです（2024.2 → `24.2`）。プルダウンでは `2024.2` と表示します。
+- プルダウンには、インストール済みのバージョンだけを表示します。
+
+ファイルの種類ごとの選択候補は次のとおりです。
+
+- 2024.1 より前の AEDT ファイル: インストール済みの 2024.x 以前のみ（2024.1 より前の AEDT ファイルは 2025.1 以降で開けません）
+- 2025.1 以降の AEDT ファイル: インストール済みの 2025.1 以降のみ
+- 2024.1〜2024.2 の AEDT ファイル: インストール済みの全バージョン
+- Icepak: インストール済みの 2024.2 以前のみ（Icepak は 2024.2 でリリース終了）
+- SIwave: インストール済みの全バージョン
+
+既定値は、ファイルのバージョンがインストールされていればそれです。インストールされていない場合は、ファイルが 2024.2 以前なら 2024.2 以前でインストール済みの最も高いバージョン、それ以外はインストール済みの最も高いバージョンを選びます。
+
+ファイルからバージョンを読めない場合は、プルダウンと **Launch** が無効になります。候補がない場合は、プルダウンが無効になり、ツールチップに理由を表示します。
 
 ## ビルド
 
@@ -62,7 +77,29 @@ dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Platform=x64 -o .\publish
 ```
 
-出力フォルダには `aedt-launcher.exe` と `aedt-launcher.dll.config` が作られます。設定を変更する場合は、exe と同じフォルダにある設定ファイルの `appSettings` を編集してください。
+出力フォルダには `aedt-launcher.exe` が作られます。環境変数はシステムから取得するため、設定ファイルを編集する必要はありません。
+
+実行先には .NET 10 Desktop Runtime が必要です。ランタイムを同梱する場合は `--self-contained true` を指定します（出力サイズは大きくなります）。
+
+## ビルド
+
+- .NET 10（`net10.0-windows`）
+- Visual Studio または `dotnet build` でビルドできます。
+
+```powershell
+dotnet build .\aedt-launcher\aedt-launcher.csproj -c Release
+```
+
+### 単一ファイルとしての発行
+
+依存 DLL をまとめた単一の実行ファイルとして配布するには、`dotnet publish` を使います。
+
+```powershell
+dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self-contained false `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Platform=x64 -o .\publish
+```
+
+出力フォルダには `aedt-launcher.exe` が作られます。環境変数はシステムから取得するため、設定ファイルを編集する必要はありません。
 
 実行先には .NET 10 Desktop Runtime が必要です。ランタイムを同梱する場合は `--self-contained true` を指定します（出力サイズは大きくなります）。
 
