@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:aedt_launcher"
         mc:Ignorable="d"
-        Title="AEDT Launcher" Height="167" Width="543" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" ResizeMode="NoResize" WindowStyle="None">
+        Title="AEDT Launcher" Height="153" Width="543" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" ResizeMode="NoResize" WindowStyle="None">
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.QuitCommand}" Executed="QuitCommand_Executed"/>
     </Window.CommandBindings>
@@ -17,9 +17,9 @@
         <TextBox x:Name="textBox_Type" HorizontalAlignment="Left" Height="23" Margin="83,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
         <TextBox x:Name="textBox_Version" HorizontalAlignment="Left" Height="23" Margin="83,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
         <ComboBox x:Name="comboBox_Version" HorizontalAlignment="Left" Height="23" Margin="243,101,0,0" VerticalAlignment="Top" Width="100" DisplayMemberPath="Display"/>
-        <Label x:Name="label_Filename" Content="File Name:" HorizontalAlignment="Left" Margin="12,42,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.526,0.115"/>
-        <Label x:Name="label_Type" Content="Type:" HorizontalAlignment="Left" Margin="10,70,0,0" VerticalAlignment="Top"/>
-        <Label x:Name="label_Version" Content="Version:" HorizontalAlignment="Left" Margin="10,101,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="label_Filename" Content="File Name:" HorizontalAlignment="Left" Margin="12,45,0,0" VerticalAlignment="Top" Height="23" VerticalContentAlignment="Center" RenderTransformOrigin="0.526,0.115"/>
+        <Label x:Name="label_Type" Content="Type:" HorizontalAlignment="Left" Margin="10,73,0,0" VerticalAlignment="Top" Height="23" VerticalContentAlignment="Center"/>
+        <Label x:Name="label_Version" Content="Version:" HorizontalAlignment="Left" Margin="10,101,0,0" VerticalAlignment="Top" Height="23" VerticalContentAlignment="Center"/>
         <Button x:Name="button_Extract" Content="Extract" HorizontalAlignment="Left" Margin="378,104,0,0" VerticalAlignment="Top" Width="75" Click="button_Extract_Click"/>
         <Button x:Name="button_Launch" Content="Launch" HorizontalAlignment="Left" Margin="458,104,0,0" VerticalAlignment="Top" Width="75" Click="button_Launch_Click"/>
         <Image x:Name="appIcon" HorizontalAlignment="Left" Height="34" VerticalAlignment="Top" Width="34" Source="Images/032.ico"/>
