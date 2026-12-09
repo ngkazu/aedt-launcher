@@ -13,7 +13,7 @@
         <KeyBinding Key="Q" Modifiers="Control" Command="{x:Static local:MainWindow.QuitCommand}"/>
     </Window.InputBindings>
     <Grid>
-        <TextBox x:Name="textBox_Filename" HorizontalAlignment="Left" Height="23" Margin="83,45,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="450"/>
+        <ComboBox x:Name="comboBox_Filename" IsEditable="False" HorizontalAlignment="Left" Height="23" Margin="83,45,0,0" VerticalAlignment="Top" Width="450" DisplayMemberPath="FileName" SelectionChanged="comboBox_Filename_SelectionChanged"/>
         <TextBox x:Name="textBox_Type" HorizontalAlignment="Left" Height="23" Margin="83,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
         <TextBox x:Name="textBox_Version" HorizontalAlignment="Left" Height="23" Margin="83,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
         <ComboBox x:Name="comboBox_Version" HorizontalAlignment="Left" Height="23" Margin="243,101,0,0" VerticalAlignment="Top" Width="100" DisplayMemberPath="Display"/>

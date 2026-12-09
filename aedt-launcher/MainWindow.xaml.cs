@@ -23,12 +23,12 @@ namespace aedt_launcher
     {
         public static readonly RoutedUICommand QuitCommand = new RoutedUICommand("Quit", "QuitCommand", typeof(MainWindow));
 
-        aedt_launcher.FileClass icepak = new FileClass();
-
         public MainWindow()
         {
             InitializeComponent();
         }
+
+        private FileClass? SelectedFile => this.comboBox_Filename.SelectedItem as FileClass;
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -36,7 +36,6 @@ namespace aedt_launcher
 
             this.AllowDrop = true;
 
-            this.textBox_Filename.IsReadOnly = true;
             this.textBox_Type.IsReadOnly = true;
             this.textBox_Version.IsReadOnly = true;
 
@@ -69,35 +68,55 @@ namespace aedt_launcher
 
         private void button_Extract_Click(object sender, RoutedEventArgs e)
         {
-            icepak.ExtractSAversion();
-            this.textBox_Type.Text = FileClass.GetTypeName(icepak.FileType);
-            this.textBox_Version.Text = icepak.FileVersion;
+            FileClass? file = SelectedFile;
+            if (file == null) return;
 
-            if (icepak.FileType == FileKind.Error)
-            {
-                this.button_Extract.IsEnabled = false;
-            }
-            RefreshLaunchChoices();
+            file.ExtractSAversion();
+            ShowFile(file);
         }
 
         private void button_Launch_Click(object sender, RoutedEventArgs e)
         {
-            if (this.comboBox_Version.SelectedItem is InstalledApp app)
+            if (SelectedFile is FileClass file && this.comboBox_Version.SelectedItem is InstalledApp app)
             {
-                string? error = icepak.launchApplication(app);
+                string? error = file.launchApplication(app);
                 this.textBlock_Status.Text = error == null
-                    ? $"Launched: {System.IO.Path.GetFileName(icepak.FileName)} ({app.Display})"
+                    ? $"Launched: {System.IO.Path.GetFileName(file.FileName)} ({app.Display})"
                     : $"Failed to launch: {error}";
             }
         }
 
-        private void RefreshLaunchChoices()
+        private void comboBox_Filename_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            IReadOnlyList<InstalledApp> candidates = icepak.LaunchCandidates;
+            this.textBlock_Status.Text = string.Empty;
+            ShowFile(SelectedFile);
+        }
+
+        private void ShowFile(FileClass? file)
+        {
+            this.comboBox_Filename.ToolTip = file?.FileName;
+
+            if (file == null)
+            {
+                this.textBox_Type.Text = string.Empty;
+                this.textBox_Version.Text = string.Empty;
+                this.button_Extract.IsEnabled = false;
+                this.comboBox_Version.ItemsSource = null;
+                this.comboBox_Version.IsEnabled = false;
+                this.comboBox_Version.ToolTip = null;
+                this.button_Launch.IsEnabled = false;
+                return;
+            }
+
+            this.textBox_Type.Text = FileClass.GetTypeName(file.FileType);
+            this.textBox_Version.Text = file.FileVersion;
+            this.button_Extract.IsEnabled = file.FileType == FileKind.IcepakPackfile;
+
+            IReadOnlyList<InstalledApp> candidates = file.LaunchCandidates;
             this.comboBox_Version.ItemsSource = candidates;
-            this.comboBox_Version.SelectedItem = InstalledApps.SelectDefault(icepak.FileReleaseVersion, candidates);
+            this.comboBox_Version.SelectedItem = InstalledApps.SelectDefault(file.FileReleaseVersion, candidates);
             this.comboBox_Version.IsEnabled = candidates.Count > 0;
-            this.comboBox_Version.ToolTip = candidates.Count == 0 && icepak.FileReleaseVersion != null
+            this.comboBox_Version.ToolTip = candidates.Count == 0 && file.FileReleaseVersion != null
                 ? "No matching ANSYS version is installed"
                 : null;
             this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
@@ -113,16 +132,17 @@ namespace aedt_launcher
             if (files != null)
             {
                 this.textBlock_Status.Text = string.Empty;
-                foreach (var path in files)
+
+                List<FileClass> detected = files.Select(path =>
                 {
-                    this.button_Extract.IsEnabled = false;
-                    icepak.CheckFile(path);
-                    this.textBox_Filename.Text = icepak.FileName;
-                    this.textBox_Type.Text = FileClass.GetTypeName(icepak.FileType);
-                    this.textBox_Version.Text = icepak.FileVersion;
-                    this.button_Extract.IsEnabled = icepak.FileType == FileKind.IcepakPackfile;
-                    RefreshLaunchChoices();
-                }
+                    var file = new FileClass();
+                    file.CheckFile(path);
+                    return file;
+                }).ToList();
+
+                this.comboBox_Filename.ItemsSource = detected;
+                this.comboBox_Filename.SelectedIndex = detected.Count > 0 ? 0 : -1;
+                ShowFile(SelectedFile);
             }
         }
 
