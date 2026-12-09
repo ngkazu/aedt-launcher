@@ -26,7 +26,7 @@ When several ANSYS versions are installed, you must pick the right one for each 
 ## Usage
 
 1. Drag and drop a file or folder onto the window. You can also pass it as a command-line argument.
-2. The file name, type, and version are displayed.
+2. The file name, type, and version are displayed. When several files are dropped, all of them are listed in the File Name drop-down (full paths shown); select one to see its details.
 3. Choose the version to launch in the drop-down next to the version. By default, the file's version is selected if it is installed.
 4. Click **Launch** to start the selected version.
 5. For an Icepak Packfile, click **Extract** to unpack the archive.
