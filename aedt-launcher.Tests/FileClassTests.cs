@@ -50,6 +50,19 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void LaunchApplication_MissingExecutable_ReturnsErrorMessage()
+        {
+            string path = Path.Combine(tempDir, "project.aedt");
+            File.WriteAllText(path, "begin 'Desktop'\n\t2019,1\n");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            var app = new InstalledApp(AppKind.Aedt, new ReleaseVersion(2019, 1), Path.Combine(tempDir, "missing.exe"));
+
+            Assert.NotNull(file.launchApplication(app));
+        }
+
+        [Fact]
         public void CheckFile_AedtFile_ReadsVersionAfterDesktopLine()
         {
             string path = Path.Combine(tempDir, "project.aedt");

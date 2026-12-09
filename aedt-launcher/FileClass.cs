@@ -255,7 +255,7 @@ namespace aedt_launcher
             _detected = detected ?? DetectedFile.None(path);
         }
 
-        public void launchApplication(InstalledApp app)
+        public string? launchApplication(InstalledApp app)
         {
             string myPath;
 
@@ -266,7 +266,7 @@ namespace aedt_launcher
                     break;
                 case FileKind.IcepakPackfile:
                     if (!_detected.IsExtracted) ExtractSAversion();
-                    if (_detected.FileType == FileKind.Error) return;
+                    if (_detected.FileType == FileKind.Error) return _detected.FileVersion;
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.Aedt:
@@ -276,7 +276,7 @@ namespace aedt_launcher
                     myPath = _detected.FileName;
                     break;
                 default:
-                    return;
+                    return "Unsupported file type";
             }
 
             try
@@ -285,10 +285,11 @@ namespace aedt_launcher
                 process.StartInfo.FileName = app.ExecutablePath;
                 process.StartInfo.Arguments = myPath;
                 process.Start();
+                return null;
             }
-            catch
+            catch (Exception ex)
             {
-
+                return ex.Message;
             }
         }
     }
