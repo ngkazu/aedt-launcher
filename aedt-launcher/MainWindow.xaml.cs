@@ -84,7 +84,10 @@ namespace aedt_launcher
         {
             if (this.comboBox_Version.SelectedItem is InstalledApp app)
             {
-                icepak.launchApplication(app);
+                string? error = icepak.launchApplication(app);
+                this.textBlock_Status.Text = error == null
+                    ? $"Launched: {System.IO.Path.GetFileName(icepak.FileName)} ({app.Display})"
+                    : $"Failed to launch: {error}";
             }
         }
 
@@ -109,6 +112,7 @@ namespace aedt_launcher
         {
             if (files != null)
             {
+                this.textBlock_Status.Text = string.Empty;
                 foreach (var path in files)
                 {
                     this.button_Extract.IsEnabled = false;
