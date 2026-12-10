@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -163,7 +162,7 @@ namespace aedt_launcher
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo("https://github.com/ngkazu/aedt-launcher") { UseShellExecute = true });
+            new AboutWindow { Owner = this }.ShowDialog();
         }
 
         private void minButton_Click(object sender, RoutedEventArgs e)
