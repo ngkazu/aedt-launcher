@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
-using System.Windows.Navigation;
 
 namespace aedt_launcher
 {
@@ -12,8 +11,8 @@ namespace aedt_launcher
         public AboutWindow()
         {
             InitializeComponent();
-            this.versionText.Text = $"Version: {GetBuildMetadata("Version")}";
-            this.buildDateText.Text = $"Build date/time: {GetBuildMetadata("BuildDate")} UTC";
+            this.versionText.Text = $"Version {GetBuildMetadata("Version")}";
+            this.buildDateText.Text = $"{GetBuildMetadata("BuildDate")} UTC";
         }
 
         private static string GetBuildMetadata(string key)
@@ -25,10 +24,9 @@ namespace aedt_launcher
             return value ?? throw new InvalidOperationException($"Build metadata '{key}' is missing.");
         }
 
-        private void GitHubLink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        private void GitHubButton_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
-            e.Handled = true;
+            Process.Start(new ProcessStartInfo("https://github.com/ngkazu/aedt-launcher") { UseShellExecute = true });
         }
     }
 }
