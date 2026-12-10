@@ -33,7 +33,7 @@
                 <ColumnDefinition Width="94" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Image Source="Images/032.ico"
+            <Image Source="Images/about.jpg"
                    Width="86"
                    Height="86"
                    Stretch="Uniform"
