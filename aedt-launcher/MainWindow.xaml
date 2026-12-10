@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:aedt_launcher"
         mc:Ignorable="d"
-        Title="AEDT Launcher" Height="153" Width="543" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" ResizeMode="NoResize" WindowStyle="None">
+        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Height="153" Width="543" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" ResizeMode="NoResize" WindowStyle="None">
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.QuitCommand}" Executed="QuitCommand_Executed"/>
     </Window.CommandBindings>
