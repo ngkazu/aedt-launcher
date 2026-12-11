@@ -33,7 +33,7 @@ namespace aedt_launcher.Tests
         [InlineData(new[] { "a", "b", "Icepak" }, null)]
         public void ParseIcepakVersion_ReturnsExpectedVersion(string[] input, string? expected)
         {
-            Assert.Equal(expected, FileClass.ParseIcepakVersion(input));
+            Assert.Equal(expected, FileDetector.ParseIcepakVersion(input));
         }
 
         [Fact]
@@ -59,7 +59,7 @@ namespace aedt_launcher.Tests
             file.CheckFile(path);
             var app = new InstalledApp(AppKind.Aedt, new ReleaseVersion(2019, 1), Path.Combine(tempDir, "missing.exe"));
 
-            Assert.NotNull(file.launchApplication(app));
+            Assert.NotNull(file.LaunchApplication(app));
         }
 
         [Fact]
@@ -179,14 +179,14 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void ExtractSAversion_NonGzipTgz_SetsTypeToError()
+        public void Extract_NonGzipTgz_SetsTypeToError()
         {
             string path = Path.Combine(tempDir, "broken.tgz");
             File.WriteAllText(path, "not a gzip file");
 
             var file = new FileClass();
             file.CheckFile(path);
-            file.ExtractSAversion();
+            file.Extract();
 
             Assert.Equal(FileKind.Error, file.FileType);
         }

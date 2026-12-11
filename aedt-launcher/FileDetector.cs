@@ -1,0 +1,156 @@
+using System;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using SharpCompress.Common;
+using SharpCompress.Readers.Tar;
+
+namespace aedt_launcher
+{
+    internal static class FileDetector
+    {
+        public static DetectedFile? Detect(string path)
+        {
+            try
+            {
+                if (File.Exists(path))
+                {
+                    return DetectFile(path);
+                }
+                if (Directory.Exists(path))
+                {
+                    return CheckSAdirectory(path);
+                }
+                return null;
+            }
+            catch (Exception ex) when (IsParseException(ex))
+            {
+                return null;
+            }
+        }
+
+        public static bool IsParseException(Exception ex) =>
+            ex is IOException or InvalidDataException or NotSupportedException or ArchiveException;
+
+        internal static string? ParseIcepakVersion(string[] parts)
+        {
+            if (parts.Length < 3) return null;
+            int index = parts[2] == "Icepak" ? 3 : 2;
+            return parts.Length > index ? parts[index] : null;
+        }
+
+        private static DetectedFile? DetectFile(string path) => Path.GetExtension(path).ToLowerInvariant() switch
+        {
+            ".tzr" or ".tgz" => CheckSAversion(path),
+            ".aedt" => ParseTextFile(path, FileKind.Aedt, ParseAEDTversion),
+            ".aedtz" => ParseZipEntry(path, IsProjectAedtEntry, FileKind.AedtArchive, ParseAEDTversion),
+            ".siw" => ParseTextFile(path, FileKind.SIwave, ParseSIversion),
+            ".siwz" => ParseZipEntry(path, IsSiwEntry, FileKind.SIwaveArchive, ParseSIversion),
+            _ => null,
+        };
+
+        private static DetectedFile? ParseTextFile(string path, FileKind kind, Func<TextReader, string?> readVersion)
+        {
+            using var reader = File.OpenText(path);
+            return ToDetected(path, kind, readVersion(reader));
+        }
+
+        private static DetectedFile? ParseZipEntry(string path, Func<ZipArchiveEntry, bool> match, FileKind kind, Func<TextReader, string?> readVersion)
+        {
+            using var fileStream = File.OpenRead(path);
+            using var zip = new ZipArchive(fileStream, ZipArchiveMode.Read);
+            ZipArchiveEntry? entry = zip.Entries.FirstOrDefault(match);
+            if (entry == null) return null;
+
+            using var entryStream = entry.Open();
+            using var reader = new StreamReader(entryStream, Encoding.UTF8);
+            return ToDetected(path, kind, readVersion(reader));
+        }
+
+        private static DetectedFile? ToDetected(string path, FileKind kind, string? version) =>
+            version == null ? null : new DetectedFile(path, kind, version, path, false);
+
+        private static bool IsSiwEntry(ZipArchiveEntry entry) =>
+            entry.FullName.EndsWith(".siw", StringComparison.OrdinalIgnoreCase);
+
+        private static bool IsProjectAedtEntry(ZipArchiveEntry entry)
+        {
+            string[] parts = entry.FullName.Split('/');
+            return parts.Length == 2
+                && parts[0] == "$PROJECTDIR"
+                && parts[1].EndsWith(".aedt", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string? ParseSIversion(TextReader reader)
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                if (line.Contains("DB_VERSION"))
+                {
+                    return Regex.Replace(line, @"[^0-9.]", "");
+                }
+            }
+            return null;
+        }
+
+        private static string? ParseAEDTversion(TextReader reader)
+        {
+            string? line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                if (line.Contains("begin 'Desktop'") && (line = reader.ReadLine()) != null)
+                {
+                    var versionText = Regex.Replace(line, @"[^0-9,]", "");
+                    return versionText.Replace(',', '.');
+                }
+            }
+            return null;
+        }
+
+        private static DetectedFile? CheckSAdirectory(string path)
+        {
+            string modelPath = Path.Combine(path, "model");
+            if (File.Exists(modelPath))
+            {
+                string? line = File.ReadLines(modelPath, Encoding.UTF8).FirstOrDefault();
+                if (line == null) return null;
+
+                return new DetectedFile(path, FileKind.Icepak, ParseIcepakVersion(line.Split(' ')) ?? "None", path, false);
+            }
+            return null;
+        }
+
+        private static DetectedFile? CheckSAversion(string path)
+        {
+            using (var tzrStream = File.OpenRead(path))
+            using (var reader = TarReader.OpenReader(tzrStream))
+            {
+                DetectedFile? fallback = null;
+                while (reader.MoveToNextEntry())
+                {
+                    string entryKey = reader.Entry.Key ?? string.Empty;
+                    string name = Path.GetFileName(entryKey);
+                    bool isModel = name == "model";
+                    bool isFallback = fallback == null && name.EndsWith(".model", StringComparison.Ordinal);
+                    if (!isModel && !isFallback) continue;
+
+                    using (var entryStream = reader.OpenEntryStream())
+                    using (var streamReader = new StreamReader(entryStream))
+                    {
+                        string firstLine = streamReader.ReadLine() ?? string.Empty;
+                        string head = firstLine.Substring(0, Math.Min(100, firstLine.Length));
+
+                        string folder = Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, entryKey.Split('/')[0]);
+                        var detected = new DetectedFile(path, FileKind.IcepakPackfile, ParseIcepakVersion(head.Split(' ')) ?? "None", folder, false);
+                        if (isModel) return detected;
+                        fallback = detected;
+                    }
+                }
+                return fallback;
+            }
+        }
+    }
+}

@@ -33,16 +33,9 @@ namespace aedt_launcher
         {
             string[] args = System.Environment.GetCommandLineArgs();
 
-            this.textBox_Type.IsReadOnly = true;
-            this.textBox_Version.IsReadOnly = true;
-
-            this.button_Extract.IsEnabled = false;
-            this.button_Launch.IsEnabled = false;
-            this.comboBox_Version.IsEnabled = false;
-
             if (args.Length > 1)
             {
-                checkFile(args[1..]);
+                CheckFiles(args[1..]);
             }
         }
 
@@ -51,7 +44,7 @@ namespace aedt_launcher
             string[]? files = e.Data.GetData(DataFormats.FileDrop) as string[];
             if (files == null) return;
 
-            checkFile(files);
+            CheckFiles(files);
         }
 
         private void Window_PreviewDragOver(object sender, DragEventArgs e)
@@ -68,7 +61,7 @@ namespace aedt_launcher
             FileClass? file = SelectedFile;
             if (file == null) return;
 
-            file.ExtractSAversion();
+            file.Extract();
             ShowFile(file);
         }
 
@@ -76,7 +69,7 @@ namespace aedt_launcher
         {
             if (SelectedFile is FileClass file && this.comboBox_Version.SelectedItem is InstalledApp app)
             {
-                string? error = file.launchApplication(app);
+                string? error = file.LaunchApplication(app);
                 this.textBlock_Status.Text = error == null
                     ? $"Launched: {System.IO.Path.GetFileName(file.FileName)} ({app.Display})"
                     : $"Failed to launch: {error}";
@@ -119,23 +112,20 @@ namespace aedt_launcher
             this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
         }
 
-        private void checkFile(string[] files)
+        private void CheckFiles(string[] files)
         {
-            if (files != null)
+            this.textBlock_Status.Text = string.Empty;
+
+            List<FileClass> detected = files.Select(path =>
             {
-                this.textBlock_Status.Text = string.Empty;
+                var file = new FileClass();
+                file.CheckFile(path);
+                return file;
+            }).ToList();
 
-                List<FileClass> detected = files.Select(path =>
-                {
-                    var file = new FileClass();
-                    file.CheckFile(path);
-                    return file;
-                }).ToList();
-
-                this.comboBox_Filename.ItemsSource = detected;
-                this.comboBox_Filename.SelectedIndex = detected.Count > 0 ? 0 : -1;
-                ShowFile(SelectedFile);
-            }
+            this.comboBox_Filename.ItemsSource = detected;
+            this.comboBox_Filename.SelectedIndex = detected.Count > 0 ? 0 : -1;
+            ShowFile(SelectedFile);
         }
 
 #pragma warning disable WPF0001 // ThemeMode is marked as evaluation-only in .NET 10.

@@ -54,13 +54,13 @@
         <ComboBox x:Name="comboBox_Filename" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" IsEditable="False" Margin="0,2" VerticalContentAlignment="Center" DisplayMemberPath="FileName" SelectionChanged="comboBox_Filename_SelectionChanged"/>
 
         <Label x:Name="label_Type" Content="Type:" Grid.Row="1" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
-        <TextBox x:Name="textBox_Type" Grid.Row="1" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
+        <TextBox x:Name="textBox_Type" Grid.Row="1" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text="" IsReadOnly="True"/>
 
         <Label x:Name="label_Version" Content="Version:" Grid.Row="2" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
-        <TextBox x:Name="textBox_Version" Grid.Row="2" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
-        <ComboBox x:Name="comboBox_Version" Grid.Row="2" Grid.Column="2" Margin="8,2,0,2" MinWidth="100" VerticalContentAlignment="Center" DisplayMemberPath="Display"/>
-        <Button x:Name="button_Extract" Content="Extract" Grid.Row="2" Grid.Column="3" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Extract_Click"/>
-        <Button x:Name="button_Launch" Content="Launch" Grid.Row="2" Grid.Column="4" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Launch_Click"/>
+        <TextBox x:Name="textBox_Version" Grid.Row="2" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text="" IsReadOnly="True"/>
+        <ComboBox x:Name="comboBox_Version" Grid.Row="2" Grid.Column="2" Margin="8,2,0,2" MinWidth="100" VerticalContentAlignment="Center" DisplayMemberPath="Display" IsEnabled="False"/>
+        <Button x:Name="button_Extract" Content="Extract" Grid.Row="2" Grid.Column="3" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Extract_Click" IsEnabled="False"/>
+        <Button x:Name="button_Launch" Content="Launch" Grid.Row="2" Grid.Column="4" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Launch_Click" IsEnabled="False"/>
     </Grid>
     </DockPanel>
 </Window>
