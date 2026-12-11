@@ -2,6 +2,28 @@
 
 対象: `aedt-launcher/` (WPF / .NET 10, `net10.0-windows`)
 
+## アプリアイコンがさみしい (#10)
+
+- 内容: アプリアイコンの見た目が寂しい印象になっている。
+- 原因: `aedt-launcher.csproj` で `ApplicationIcon` を指定していないため、デフォルトアイコンが使われている。
+- 作り方:
+  1. 256×256px 以上の透過PNGを作成する（Inkscape / GIMP / Figma などで作成）。
+  2. `magick input.png -define icon:auto-resize=256,48,32,24,16 app.ico` で複数サイズの ICO に変換し、`Images\` に置く。
+  3. csproj に `<ApplicationIcon>Images\app.ico</ApplicationIcon>` を追加する。
+- 補足: 具体的なデザイン方針は未定。
+- 対応: 既存の `Images\aedt_launcher.ico` を `ApplicationIcon` とウィンドウアイコン（MainWindow / AboutWindow）に設定。
+- 終了フラグ: [x]
+
+## 展開先の上書き確認がなく、展開後のフィードバックもない (#18)
+
+- 場所: `FileClass.cs` の `ExtractSAversion`、`MainWindow.xaml.cs` の `button_Extract_Click`
+- 内容:
+  - 展開先は元ファイルと同じフォルダで、既存のファイル・フォルダがあっても確認せず上書きする。
+  - 展開が成功したか、どこに展開されたかが画面に表示されない。
+  - Extract ボタンは押すたびに展開を実行する。
+- 対応案: 展開先が既に存在する場合は確認する。展開完了後にパスを表示し、展開済みならボタンを無効にする。
+- 終了フラグ: [ ]
+
 ## GUI のデザイン改善 (検討事項)
 
 - 場所: `MainWindow.xaml`
@@ -25,31 +47,4 @@
   - ソリューションID（結果ファイル群）があると `<ソリューションID>.model` と `<ソリューションID>.problem` が存在する。
 - 対応案: 選択したソリューションIDの `<ID>.model` / `<ID>.problem` を `model` / `problem` に名前を変更して tzr を作成する（元ファイルは変更しない）。
 - テストデータ: `aedt-launcher.Tests/TestData/icepak-multi-projects/`、`icepak-pcb/`
-- 終了フラグ: [ ]
-
-## メインウィンドウの自作クロームをやめ、標準タイトルバー＋Grid レイアウトに変更 (#50)
-
-- 場所: `MainWindow.xaml`、`MainWindow.xaml.cs`
-- Issue: https://github.com/ngkazu/aedt-launcher/issues/50
-- 現状の問題:
-  - `WindowStyle="None"` で標準タイトルバーを捨て、タイトル画像（`Images/title.png`）、「X」「-」ボタン、`DragMove()` による移動を自前実装している。Alt+F4、タスクバーのサムネイル、DPI・テーマ追従などの標準動作と食い違う。
-  - `File` / `Help` メニューがタイトルバー領域に埋め込まれている。`Quit` は「X」ボタンおよび `Ctrl+Q` と重複している。
-  - `Height="153" Width="543"`、`ResizeMode="NoResize"`、各要素の `Margin` による絶対配置のため、フォントサイズや DPI 変更でずれやすく、要素追加も困難。
-  - `appIcon`（`Images/032.ico`）が `Window.Icon` と同じアイコンを表示している。
-  - `AllowDrop` は `Window_Loaded` で設定しているが、ドロップ処理は XAML で登録している。
-- 方針（案A）:
-  - 標準タイトルバー（`WindowStyle` 既定値）に戻す。
-  - タイトル画像、「X」「-」ボタン、`titleBar` と `DragMove` 関連コードを削除する。
-  - `Grid` の行・列でレイアウトし、固定の `Margin`・`Height`・`Width` を減らす。`SizeToContent` の利用を検討する。
-  - `Ctrl+Q` による終了は維持する。
-  - `appIcon` は削除する。
-  - `AllowDrop` の設定は XAML 側に寄せる。
-- 未決事項:
-  - `ResizeMode="NoResize"` を維持するか。
-  - メニュー（File / Help）を残すか。残す場合は標準位置に置くか。About だけ残すか。
-- 検証（実装時）:
-  - 起動、ファイルのドラッグ＆ドロップ、Extract / Launch の動作。
-  - DPI 100%・150% での表示。
-  - `Ctrl+Q` と Alt+F4 による終了。
-- 実装状況: 未着手（未決事項の決定後に着手）。
 - 終了フラグ: [ ]
