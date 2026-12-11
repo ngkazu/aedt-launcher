@@ -20,7 +20,7 @@ namespace aedt_launcher
     /// </summary>
     public partial class MainWindow : Window
     {
-        public static readonly RoutedUICommand QuitCommand = new RoutedUICommand("Quit", "QuitCommand", typeof(MainWindow));
+        public static readonly RoutedUICommand AboutCommand = new RoutedUICommand("About", "AboutCommand", typeof(MainWindow));
 
         public MainWindow()
         {
@@ -32,8 +32,6 @@ namespace aedt_launcher
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             string[] args = System.Environment.GetCommandLineArgs();
-
-            this.AllowDrop = true;
 
             this.textBox_Type.IsReadOnly = true;
             this.textBox_Version.IsReadOnly = true;
@@ -121,11 +119,6 @@ namespace aedt_launcher
             this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
         }
 
-        private void app_Exit()
-        {
-            Application.Current.Shutdown();
-        }
-
         private void checkFile(string[] files)
         {
             if (files != null)
@@ -145,29 +138,45 @@ namespace aedt_launcher
             }
         }
 
-        private void titleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+#pragma warning disable WPF0001 // ThemeMode is marked as evaluation-only in .NET 10.
+        private void button_Settings_Click(object sender, RoutedEventArgs e)
         {
-            DragMove();
+            var button = (Button)sender;
+            var menu = button.ContextMenu;
+            if (menu is null)
+            {
+                return;
+            }
+
+            var themeMenu = menu.Items.OfType<MenuItem>().FirstOrDefault(m => m.Header as string == "Theme");
+            if (themeMenu is not null)
+            {
+                foreach (MenuItem item in themeMenu.Items.OfType<MenuItem>())
+                {
+                    item.IsChecked = ParseTheme(item.Tag as string) == Application.Current.ThemeMode;
+                }
+            }
+
+            menu.PlacementTarget = button;
+            menu.IsOpen = true;
         }
 
-        private void clsButton_Click(object sender, RoutedEventArgs e)
+        private void themeMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            this.app_Exit();
+            Application.Current.ThemeMode = ParseTheme((sender as MenuItem)?.Tag as string);
         }
 
-        private void QuitCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        private static ThemeMode ParseTheme(string? tag) => tag switch
         {
-            this.app_Exit();
-        }
+            "Light" => ThemeMode.Light,
+            "Dark" => ThemeMode.Dark,
+            _ => ThemeMode.System,
+        };
+#pragma warning restore WPF0001
 
-        private void About_Click(object sender, RoutedEventArgs e)
+        private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             new AboutWindow { Owner = this }.ShowDialog();
-        }
-
-        private void minButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.WindowState = WindowState.Minimized;
         }
     }
 }

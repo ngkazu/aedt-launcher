@@ -4,8 +4,7 @@
         Title="About AEDT Launcher"
         Icon="Images/aedt_launcher.ico"
         Width="460"
-        Height="430"
-        Background="#FFFDFDFF"
+        SizeToContent="Height"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
@@ -13,13 +12,14 @@
         <Style x:Key="InfoLabelStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#FF273858" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style x:Key="InfoValueStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Foreground" Value="#FF30343B" />
             <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="Path">
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
         </Style>
     </Window.Resources>
     <Grid Margin="20,16,20,16">
@@ -41,8 +41,7 @@
             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="AEDT Launcher"
                            FontSize="24"
-                           FontWeight="Bold"
-                           Foreground="#FF111319" />
+                           FontWeight="Bold" />
                 <Border Background="#FFE9E6FC"
                         CornerRadius="12"
                         Padding="10,3"
@@ -55,7 +54,7 @@
                 </Border>
                 <TextBlock Text="A lightweight launcher for Ansys Electronics Desktop workflows."
                            FontSize="13"
-                           Foreground="#FF454950"
+                           Opacity="0.7"
                            TextWrapping="Wrap"
                            Margin="0,7,0,0" />
             </StackPanel>
@@ -82,7 +81,6 @@
                       Data="M12,2 L21,7 L21,17 L12,22 L3,17 L3,7 Z M12,12 L21,7 M12,12 L3,7 M12,12 L12,22"
                       Width="19"
                       Height="19"
-                      Stroke="#FF273858"
                       StrokeThickness="1.8"
                       StrokeLineJoin="Round"
                       Stretch="Uniform"
@@ -90,7 +88,7 @@
                 <TextBlock Grid.Row="0" Grid.Column="1" Text="Build" Style="{StaticResource InfoLabelStyle}" />
                 <TextBlock x:Name="buildDateText" Grid.Row="0" Grid.Column="2" Style="{StaticResource InfoValueStyle}" />
 
-                <TextBlock Grid.Row="1" Text="©" FontSize="19" Foreground="#FF273858" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                <TextBlock Grid.Row="1" Text="©" FontSize="19" VerticalAlignment="Center" HorizontalAlignment="Center" />
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="Copyright" Style="{StaticResource InfoLabelStyle}" />
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="© 2026 ngkazu" Style="{StaticResource InfoValueStyle}" />
 
@@ -98,7 +96,6 @@
                       Data="M12,12 A4,4 0,1,0 12,4 A4,4 0,0,0 12,12 M4,21 C4,17 7,15 12,15 C17,15 20,17 20,21"
                       Width="19"
                       Height="19"
-                      Stroke="#FF273858"
                       StrokeThickness="1.8"
                       StrokeStartLineCap="Round"
                       StrokeEndLineCap="Round"
@@ -111,7 +108,6 @@
                       Data="M3,22 L3,3 L14,3 L14,22 M14,9 L20,9 L20,22 M2,22 L21,22 M6,6 L8,6 M10,6 L11,6 M6,10 L8,10 M10,10 L11,10 M6,14 L8,14 M10,14 L11,14 M7,22 L7,18 L10,18 L10,22 M17,12 L17,14 M17,17 L17,19"
                       Width="19"
                       Height="19"
-                      Stroke="#FF273858"
                       StrokeThickness="1.8"
                       StrokeStartLineCap="Round"
                       StrokeEndLineCap="Round"
@@ -125,7 +121,6 @@
                       Data="M6,3 L15,3 L20,8 L20,21 L6,21 Z M15,3 L15,8 L20,8 M9,13 L17,13 M9,17 L16,17"
                       Width="19"
                       Height="19"
-                      Stroke="#FF273858"
                       StrokeThickness="1.8"
                       StrokeStartLineCap="Round"
                       StrokeEndLineCap="Round"
@@ -147,19 +142,16 @@
         <StackPanel Grid.Row="2">
             <Button HorizontalAlignment="Left"
                     Padding="10,4"
-                    Background="#FFF8FAFF"
-                    BorderBrush="#FF9BBEFF"
-                    BorderThickness="1"
                     Cursor="Hand"
                     Click="GitHubButton_Click">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="GitHub Repository" FontSize="13" FontWeight="SemiBold" Foreground="#FF0759D6" />
-                    <TextBlock Text="  ↗" FontSize="14" Foreground="#FF0759D6" />
+                    <TextBlock Text="&#xE8A7;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="6,0,0,0" Foreground="#FF0759D6" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
             <TextBlock Text="https://github.com/ngkazu/aedt-launcher"
                        FontSize="12"
-                       Foreground="#FF454950"
+                       Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                        Margin="6,4,0,0" />
         </StackPanel>
         <Button Grid.Row="2"
