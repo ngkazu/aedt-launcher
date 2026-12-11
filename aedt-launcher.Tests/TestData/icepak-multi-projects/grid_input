@@ -1,0 +1,12 @@
+# Grid file for project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects"
+# Written on Fri Dec 11 13:03:57 +0900 2026, by Ansys Icepak
+# User: knagasak@snps-9pqkwdumds
+
+params conformal 1 plate_join_tolerance 0 min_cylinder_face 4 cyl_shrink_factor 0.99 max_ratio 2 height_max 0 min_elements_gap 3 min_triangle_face 4 max_ogrid 0 min_elements_block 2 jump_factor 3 min_gap_x 1e-3 min_gap_y 1e-3 min_gap_z 1e-3 clip_objs 1 cad_interior_ticks 1 improve_quality 1 meshsep_imprint_inward 1 meshsep_imprint_outward 1
+domain 0 0 0 0 1 1 1 0.05 0.05 0.05 0 0 0 0 0 0 0 0 0 0 0 0 0
+# block block.1
+hexa 1 0.4 0.4 0.4 0.6 0.6 0.6 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+# opening cabinet_default_side_minx
+quad 2 yz 0 0 0 0 1 1 16 0 0 0 0 0 0 0 0
+# opening cabinet_default_side_maxx
+quad 3 yz 1 0 0 1 1 1 16 0 0 0 0 0 0 0 0

@@ -1,0 +1,429 @@
+Auto-Transcript Start Time:  13:05:36, 11 Dec 2026 “Œ‹ (•W€) 
+Current Directory: "D:\+Projects\repos\aedt-launcher\aedt-launcher.Tests\TestData\icepak-multi-projects"
+
+              Welcome to ANSYS Fluent 2024 R2
+
+              Copyright 1987-2024 ANSYS, Inc. All Rights Reserved.
+              Unauthorized use, distribution or duplication is prohibited.
+              This product is subject to U.S. laws governing export and re-export.
+              For full Legal Notice, see documentation.
+
+Build Time: May 13 2024 11:21:01 EST  Build Id: 10192  
+ 
+Connected License Server List:	1055@localhost
+Host spawning Node 0 on machine "SNPS-9pqkwDUMDs" (win64).
+
+-------------------------------------------------------------------------------------
+ID    Hostname         Core  O.S.         PID    Vendor                             
+-------------------------------------------------------------------------------------
+n0    SNPS-9pqkwDUMDs  1/20  Windows-x64  40512  Intel(R) Core(TM) Ultra 7 265HX    
+host  SNPS-9pqkwDUMDs        Windows-x64  41344  Intel(R) Core(TM) Ultra 7 265HX    
+
+MPI Option Selected: intel
+-------------------------------------------------------------------------------------
+
+Cleanup script file is D:\\+Projects\\repos\\aedt-launcher\\aedt-launcher.Tests\\TestData\\icepak-multi-projects\\cleanup-fluent-SNPS-9pqkwDUMDs-41344.bat
+
+Posting ANSYS Product Improvement Program startup data
+Done.
+
+Reading journal file icepak-multi-projects-02.uns_in...
+
+> (if (err-protect (ti-menu-load-string "file confirm-overwrite? no")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+file confirm-overwrite? no"Ok"
+
+
+> (if (err-protect (ti-menu-load-string "file start-trans icepak-multi-projects-02.uns_out")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+file start-trans icepak-multi-projects-02.uns_out
+Opening input/output transcript to file "icepak-multi-projects-02.uns_out".
+
+-------------------------------------------------------------------------------------
+ID    Hostname         Core  O.S.         PID    Vendor                             
+-------------------------------------------------------------------------------------
+n0*   SNPS-9pqkwDUMDs  1/20  Windows-x64  40512  Intel(R) Core(TM) Ultra 7 265HX    
+host  SNPS-9pqkwDUMDs        Windows-x64  41344  Intel(R) Core(TM) Ultra 7 265HX    
+
+MPI Option Selected: intel
+Selected system interconnect: default
+-------------------------------------------------------------------------------------
+"Ok"
+
+
+> (if (err-protect (load "C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/lib/icepak/icepak.scm") #t) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+Loading "C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/lib/icepak/icepak.scm"
+Done.
+"Ok"
+
+
+> (if (err-protect (load "C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/lib/icepak/benchmark.scm") #t) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+Loading "C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/lib/icepak/benchmark.scm"
+Done.
+"Ok"
+
+
+> (if (err-protect (load "C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/lib/icepak/monitor-create.scm") #t) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+Loading "C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/lib/icepak/monitor-create.scm"
+Done.
+"Ok"
+
+
+> (if (err-protect (rpsetvar 'nonconformal/virtual-polygons? #t)) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+"Ok"
+
+
+> (if (err-protect (define create-zone-surface (lambda args()))) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+"Ok"
+
+
+> (define cx-surface-list (make-vector 0))
+cx-surface-list
+
+
+> (if (err-protect (%enable-dynamic-mesh-node-ids #t)) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+"Ok"
+
+
+> (rpsetvar 'shell/skip-creation? #t)
+shell/skip-creation?
+
+
+> (if (err-protect (ti-menu-load-string "rc icepak-multi-projects-02.cas")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+rc icepak-multi-projects-02.cas
+SNPS-9pqkwDUMDs is already loaded (24.6432).                       Process affinity not being set.
+
+Reading "icepak-multi-projects-02.cas"...
+
+Buffering for file scan...
+
+Ansys Icepak
+
+
+    9261 nodes.
+      64 mixed cells, zone  7.
+    7936 mixed cells, zone 10.
+     400 mixed pressure-outlet faces, zone  2.
+     400 mixed velocity-inlet faces, zone  3.
+      96 mixed wall faces, zone  4.
+    1600 mixed wall faces, zone  5.
+      96 mixed wall faces, zone  6.
+     144 mixed interior faces, zone  8.
+   22560 mixed interior faces, zone  9.
+      96 shadow face pairs. 
+
+Building...
+     mesh
+     materials,
+     interface,
+     domains,
+     zones,
+	default_fluid
+	block_1-solid
+	block_1-side1-1
+	cabinet_1-side3
+	block_1-side1
+	cabinet_default_side_minx-side1
+	cabinet_default_side_maxx-side1
+	interior-9
+	interior-8
+     parallel,
+
+Note: 3d, pressure-based, laminar case read into
+      3d, double precision, pressure-based, laminar solver.
+
+
+
+Done.
+"Ok"
+
+
+> (ti-menu-load-string "file hdf-files? no")
+file hdf-files? no#t
+
+
+> (restore-batch-settings)
+*cx-exit-on-error*
+
+
+> (if (err-protect (cx-send `(rp-var-define 'icepak/solution-id "icepak-multi-projects-02" 'string "icepak-multi-projects-02"))) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+"Ok"
+
+
+> (if (err-protect (ti-menu-load-string "file confirm-overwrite? no")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+file confirm-overwrite? no"Ok"
+
+
+> (rpsetvar 'shell/skip-creation? #f)
+shell/skip-creation?
+
+
+> (rpsetvar 'mesh/check/verbosity 2)
+mesh/check/verbosity
+
+
+> (begin (define g_c (car (%grid-check))) (if g_c (begin (define port (open-output-file "./GRID_FAIL")) (exit))))
+
+ Domain Extents:
+   x-coordinate: min (m) = 0.000000e+00, max (m) = 1.000000e+00
+   y-coordinate: min (m) = 0.000000e+00, max (m) = 1.000000e+00
+   z-coordinate: min (m) = 0.000000e+00, max (m) = 1.000000e+00
+ Volume statistics:
+   minimum volume (m3): 1.250000e-04
+   maximum volume (m3): 1.250000e-04
+     total volume (m3): 1.000000e+00
+ Face area statistics:
+   minimum face area (m2): 2.500000e-03
+   maximum face area (m2): 2.500000e-03
+ Checking number of nodes per cell.
+ Checking number of faces per cell.
+ Checking thread pointers.
+ Checking number of cells per face.
+ Checking face cells.
+ Checking cell connectivity.
+ Checking bridge faces.
+ Checking right-handed cells.
+ Checking face handedness.
+ Checking face node order.
+ Checking boundary face orientation.
+ Checking closed cells.
+ Checking contact points.
+ Checking element type consistency.
+ Checking boundary types.
+ Checking face pairs.
+ Checking wall distance.
+ Checking for degenerate subtets.
+ Checking node count.
+ Checking nosolve cell count.
+ Checking nosolve face count.
+ Checking face children.
+ Checking cell children.
+ Checking parent-child pointers (cell).
+ Checking parent-child pointers (face).
+ Checking angle between parent and child faces.
+ Checking junction nodes.
+ Checking thread consistency across compute nodes.
+ Checking thread layer counts.
+ Checking storage.
+Done.
+#f
+
+
+> (if (err-protect (ti-menu-load-string "s i i")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+s i i"Ok"
+
+
+> (if (err-protect (%set-void-dynamic-mesh-node-ids)) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+"Ok"
+
+
+> (if (err-protect (ti-menu-load-string "wc icepak-multi-projects-02.nc.cas")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+wc icepak-multi-projects-02.nc.cas
+Writing "icepak-multi-projects-02.nc.cas"...
+
+      64 hexahedral cells, zone  7, binary.
+    7936 hexahedral cells, zone 10, binary.
+     400 quadrilateral pressure-outlet faces, zone  2, binary.
+     400 quadrilateral velocity-inlet faces, zone  3, binary.
+      96 quadrilateral wall faces, zone  4, binary.
+    1600 quadrilateral wall faces, zone  5, binary.
+      96 quadrilateral wall faces, zone  6, binary.
+     144 quadrilateral interior faces, zone  8, binary.
+   22560 quadrilateral interior faces, zone  9, binary.
+      96 shadow face pairs, binary.
+    9261 nodes, binary.
+    9261 node flags, binary.
+    9261 node sids, binary.
+Done.
+
+"Ok"
+
+
+> (if (err-protect (%write-nodemap "icepak-multi-projects-02.nodemap")) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+999999: Wrote nodemap for 9261 nodes
+0: Using dynamic mesh id
+"Ok"
+
+
+> (if (err-protect (begin (read-monitors "icepak-multi-projects-02.pmon" "icepak-multi-projects-02")(cx-changed 'read-case))) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+"Ok"
+
+
+> (retain-monitor-usage #f)
+*monset->plot-set-window-no-graphics*
+
+
+> (if (err-protect (benchmark '(icepak-iterate 100 "icepak-multi-projects-02" "icepak-multi-projects-02.res" 100 1 1))) (pp "Ok") (begin (close-output-port (open-output-file "icepak-multi-projects-02.uns_outf"))  (close-output-port (open-output-file "icepak-multi-projects-02.uns_error"))))
+
+  iter  continuity  x-velocity  y-velocity  z-velocity      energy     time/iter
+     1  1.0000e+00  1.1625e+00  0.0000e+00  0.0000e+00  3.3025e-06  0:00:00   99
+     2  6.2718e-01  4.1027e-02  5.4767e-03  4.9660e-03  2.6415e-06  0:00:00   98
+     3  4.0230e-01  2.5036e-02  3.6595e-03  3.1716e-03  2.2254e-06  0:00:00   97
+     4  2.8550e-01  1.1064e-02  1.6569e-03  1.6169e-03  2.1611e-06  0:00:00   96
+     5  2.0950e-01  5.9777e-03  1.0387e-03  1.0399e-03  1.4606e-06  0:00:00   95
+     6  1.6601e-01  4.2441e-03  8.7187e-04  7.8322e-04  1.2171e-06  0:00:00   94
+     7  1.3604e-01  3.6586e-03  7.1447e-04  6.5092e-04  9.5691e-07  0:00:00   93
+     8  1.1103e-01  3.2583e-03  5.7787e-04  5.5358e-04  7.3458e-07  0:00:00   92
+     9  9.0219e-02  2.7345e-03  4.6128e-04  4.6677e-04  5.6419e-07  0:00:00   91
+    10  7.1284e-02  2.1730e-03  3.7295e-04  3.7113e-04  4.5280e-07  0:00:00   90
+    11  5.6886e-02  1.6882e-03  3.0359e-04  2.9265e-04  3.6828e-07  0:00:00   89
+
+  iter  continuity  x-velocity  y-velocity  z-velocity      energy     time/iter
+    12  4.5542e-02  1.3213e-03  2.4775e-04  2.3567e-04  3.2147e-07  0:00:00   88
+    13  3.6466e-02  1.0214e-03  1.9375e-04  1.8807e-04  2.6893e-07  0:00:00   87
+    14  2.9215e-02  7.7807e-04  1.5083e-04  1.4647e-04  2.3223e-07  0:00:00   86
+    15  2.4031e-02  5.9342e-04  1.1965e-04  1.1871e-04  1.9648e-07  0:00:00   85
+    16  1.9766e-02  4.4556e-04  9.6863e-05  9.6867e-05  1.7260e-07  0:00:00   84
+    17  1.6280e-02  3.3310e-04  7.8586e-05  7.8650e-05  1.3569e-07  0:00:00   83
+    18  1.3170e-02  2.4828e-04  6.2533e-05  6.2816e-05  1.0044e-07  0:00:00   82
+    19  1.0303e-02  1.8678e-04  4.8872e-05  4.8928e-05  6.2345e-08  0:01:21   81
+    20  7.9644e-03  1.4635e-04  3.6885e-05  3.6711e-05  4.9599e-08  0:01:04   80
+    21  6.1225e-03  1.1528e-04  2.7662e-05  2.7185e-05  3.7441e-08  0:00:51   79
+    22  4.6832e-03  9.0816e-05  2.0425e-05  2.0260e-05  3.1954e-08  0:00:40   78
+
+  iter  continuity  x-velocity  y-velocity  z-velocity      energy     time/iter
+    23  3.5604e-03  6.9862e-05  1.5460e-05  1.5369e-05  2.6606e-08  0:00:32   77
+    24  2.6808e-03  5.2729e-05  1.1794e-05  1.1792e-05  2.2719e-08  0:00:25   76
+    25  2.0242e-03  3.9534e-05  9.3757e-06  9.3553e-06  1.9030e-08  0:00:20   75
+    26  1.5311e-03  2.9843e-05  7.6696e-06  7.7320e-06  1.5403e-08  0:00:16   74
+    27  1.1628e-03  2.2572e-05  6.1981e-06  6.1349e-06  1.2832e-08  0:00:12   73
+    28  8.7782e-04  1.7151e-05  4.8595e-06  4.7974e-06  1.0785e-08  0:00:10   72
+
+Writing "icepak-multi-projects-02.resd"...
+
+Writing elements...
+Wrote 0 triangles.
+Wrote 2592 quads.
+Writing face results...
+Wrote Heat Flow Rate on 2592 faces. 
+Wrote Heat Flux on 2592 faces. 
+Wrote Temperature on 2592 faces. 
+Wrote Mass Flux on 2592 faces. 
+Wrote Radiative Flux on 2592 faces. 
+Wrote X Velocity on 2592 faces. 
+Wrote Y Velocity on 2592 faces. 
+Wrote Z Velocity on 2592 faces. 
+Wrote Pressure on 2592 faces. 
+
+Writing node results...
+Writing ICEM domain scalar "Pressure"
+Wrote Pressure on 9261 nodes.
+Writing ICEM domain scalar "Temperature"
+Wrote Temperature on 9261 nodes.
+Writing ICEM domain scalar "X Velocity"
+Wrote X Velocity on 9261 nodes.
+Writing ICEM domain scalar "Y Velocity"
+Wrote Y Velocity on 9261 nodes.
+Writing ICEM domain scalar "Z Velocity"
+Wrote Z Velocity on 9261 nodes.
+Writing ICEM domain scalar "Radiation Temperature"
+Wrote Radiation Temperature on 9261 nodes.
+0: Using dynamic mesh id
+Done.
+
+
+Writing "icepak-multi-projects-02.fdat"...
+
+Done.
+
+Writing data to icepak-multi-projects-02.dat ...
+	x-coord
+	y-coord
+	z-coord
+	pressure
+	x-velocity
+	y-velocity
+	z-velocity
+	temperature
+Done.
+cpu-time: cortex=1.8581799, solver=1.8582222, elapsed-time=2
+"Ok"
+
+
+> (close-output-port (open-output-file "icepak-multi-projects-02.uns_done"))
+#f
+
+
+> (close-output-port (open-output-file "icepak-multi-projects-02.uns_done"))
+#f
+
+
+> report system proc-stats
+
+----------------------------------------------
+       | Virtual Mem Usage (GB)|            
+ID     | Current    Peak       | Page Faults
+----------------------------------------------
+host   | 0.624733   0.637974   | 1.815e+05  
+n0     | 0.122623   0.122623   | 4.615e+04  
+----------------------------------------------
+Total  | 0.747356   0.760597   | 2.277e+05  
+----------------------------------------------
+
+-----------------------------------------------------------------
+                    | Virtual Mem Usage (GB)    | System Mem (GB)          
+Hostname            | Current      Peak         |                          
+-----------------------------------------------------------------
+SNPS-9pqkwDUMDs     | 0.74736      0.760597     | 63.4577      
+-----------------------------------------------------------------
+Total               | 0.74736      0.760597     |            
+-----------------------------------------------------------------
+
+> report system time-stats
+
+---------------------------------------------
+       | CPU Time Usage (Seconds)         
+ID     | User         Kernel   Elapsed      
+---------------------------------------------
+host   | 1.48438      0.75     14.9803      
+n0     | 0.9375       0.546875 13.6441      
+---------------------------------------------
+Total  | 2.42188      1.29688  -            
+---------------------------------------------
+
+Model Timers (Host)
+  Flow Model Time:                                    0.016 sec (CPU), count 28
+  Temperature Model Time:                             0.047 sec (CPU), count 28
+  Other Models Time:                                  0.000 sec (CPU)
+  Total Time:                                         0.063 sec (CPU)
+
+
+Model Timers
+  Flow Model Time:                                    0.187 sec (WALL),    0.125 sec (CPU), count 28
+  Temperature Model Time:                             0.298 sec (WALL),    0.344 sec (CPU), count 28
+  Other Models Time:                                  0.002 sec (WALL)
+  Total Time:                                         0.487 sec (WALL)
+
+
+Performance Timer for 28 iterations on 1 compute node
+  Average wall-clock time per iteration:                0.018 sec
+  Global reductions per iteration:                         82 ops
+  Global reductions time per iteration:                 0.000 sec (0.0%)
+  Message count per iteration:                              6 messages
+  Data transfer per iteration:                          0.000 MB
+  LE solves per iteration:                                  5 solves
+  LE wall-clock time per iteration:                     0.012 sec (67.8%)
+  LE global solves per iteration:                           0 solves
+  LE global wall-clock time per iteration:              0.000 sec (0.0%)
+  LE global matrix maximum size:                            0
+  AMG cycles per iteration:                            35.143 cycles
+  Relaxation sweeps per iteration:                       4408 sweeps
+  Relaxation exchanges per iteration:                       0 exchanges
+  LE early protections (stall) per iteration:           0.036 times
+  LE early protections (divergence) per iteration:      0.000 times
+  Total SVARS touched:                                    383
+
+  Total wall-clock time:                                0.500 sec
+
+
+Simulation wall-clock time for 28 iterations                0 sec
+> (err-protect (stop-transcript))
+
+Transcript closed.
+
+
+> (prf-exit)
+()
+
+
+> (exit)
+Auto-Transcript Stop Time:  13:05:54, 11 Dec 2026 “Œ‹ (•W€) 
+Total Transcript Time: 0 Minute 18 Second.

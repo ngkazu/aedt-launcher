@@ -1,0 +1,18 @@
+
+----- Message log opened by knagasak@snps-9pqkwdumds at Fri Dec 11 13:06:56 +0900 2026
+
+Done saving.
+{C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/bin.win64_amd/extension/iceecad} 1 D:/Support/MyData/ECAD_data/ANF/V2_03p9607_00_ZUKEN.anf pcb_1 D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb {C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/bin.win64_amd} {C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2} 24.2 spike 0 smooth 0 nocheckoverlap sliver 15.0 use_edb 1 is_pkg 0 is_dstk 0 ppe
+3 layers, 197 nets, 2908 traces
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb"
+
+----- Message log closed at Fri Dec 11 13:10:04 +0900 2026
+
+----- Message log opened by knagasak@snps-9pqkwdumds at Fri Dec 11 13:10:04 +0900 2026
+
+Done saving.
+Warning: can't find file main.ice.xml
+Making tar file...
+tar --force-local -cf D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb.tar icepak-pcb/job icepak-pcb/model icepak-pcb/problem icepak-pcb/image.ppm icepak-pcb/pcb_1.bool icepak-pcb/pcb_1.info icepak-pcb/materials_from_libraries
+Compressing tar file with gzip...
+The filename is "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb.tzr"

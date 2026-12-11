@@ -1,0 +1,69 @@
+HDM version is 24.2.2 [02:24:31 May 13 2024]
+TGLIB version 24.2.2 [May 13 2024 02:23:54]
+
+Reading input from file D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_input ...done. 
+Number of objects read  = 3
+Number of objects added = 3
+Hdm eps                 = 1e-06
+shortest length along X = 0.2
+shortest length along Y = 0.2
+shortest length along Z = 0.2
+smallest gap along X    = 0.001
+smallest gap along Y    = 0.001
+smallest gap along Z    = 0.001
+
+Generating hierarchy ...done.  CPU time = 0.001 sec.
+
+Generating mesh ...
+STEP: Meshing ... 0
+
+STEP: Meshing ... 16
+
+STEP: Meshing ... 33
+
+STEP: Meshing ... 50
+
+STEP: Meshing ... 66
+
+STEP: Meshing ... 83
+
+STEP: Meshing ... 100
+done.  CPU time = 0.011 sec.
+
+Writing mesh to file D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_output ...
+
+STEP: Writing Mesh ... 0
+
+STEP: Writing Mesh ... 7
+
+STEP: Writing Mesh ... 14
+
+STEP: Writing Mesh ... 21
+
+STEP: Writing Mesh ... 28
+
+STEP: Writing Mesh ... 35
+
+STEP: Writing Mesh ... 42
+
+STEP: Writing Mesh ... 50
+
+STEP: Writing Mesh ... 57
+
+STEP: Writing Mesh ... 64
+
+STEP: Writing Mesh ... 71
+
+STEP: Writing Mesh ... 78
+
+STEP: Writing Mesh ... 85
+
+STEP: Writing Mesh ... 92
+
+STEP: Writing Mesh ... 100
+Element counts: v 9261 f 2496 c 8000
+
+done.  CPU time = 0.019 sec.
+
+Total: CPU time 0.015625 (s)  Real time 0.034771 (s)  Peak memory 15749120 (Bytes)  Average memory 14409728 (Bytes)
+

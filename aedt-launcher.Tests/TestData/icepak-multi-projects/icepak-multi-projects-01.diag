@@ -1,0 +1,36 @@
+* face zone 2 0x2 cabinet_default_side_maxx-side1:
+	key 0 pressure-outlet 5 {{ke-spec . 1} {k  (constant . 1)} {e  (constant . 1)} {turb-intensity  . 0.1} {turb-length-scale . 0.1} {t0  (constant . 293.15)} {in-emiss (constant . 1) (profile "" "")} {t-b-b-spec . 1} {t-b-b . 293.15}} 0 {} {0 -1} element_map__736
+	400 faces: opening cabinet_default_side_maxx side 1, pids 0 -1 normdir -1
+* face zone 3 0x3 cabinet_default_side_minx-side1:
+	key 0 velocity-inlet 10 {{velocity-spec . 1} {u  (constant . 1)} {ke-spec . 1} {k  (constant . 1)} {e  (constant . 1)} {turb-intensity  . 0.1} {turb-length-scale . 0.1} {t  (constant . 293.15)} {in-emiss (constant . 1) (profile "" "")} {t-b-b-spec . 1} {t-b-b . 293.15}} 0 {} {0 -1} element_map__735
+	400 faces: opening cabinet_default_side_minx side 1, pids 0 -1 normdir 1
+* face zone 4 0x4 block_1-side1:
+	key 0 wall 3 {{area-enhancement-factor (constant . 1.0)} {q (constant . 0)} {thermal-bc . 3} {int-rad? . #f} {roughness-height (constant . 0.0)} {material . Steel_Oxidised_surface}} 1 {} {{merge solid 17 {{radiating? . #f} {sources? . #t} {sources (energy (constant . 3125.0) (profile ""))}} {default solid} {}} 0} {}
+	16 faces: block block_1 side 1, pids 15 0 normdir 1
+	16 faces: block block_1 side 2, pids 15 0 normdir -1
+	16 faces: block block_1 side 3, pids 15 0 normdir 2
+	16 faces: block block_1 side 4, pids 15 0 normdir -2
+	16 faces: block block_1 side 5, pids 15 0 normdir 3
+	16 faces: block block_1 side 6, pids 15 0 normdir -3
+* face zone 5 0x5 cabinet_1-side3:
+	key 0 wall 3 {{d (constant . 0)} {thermal-bc . 1} {q (constant . 0)} {material . Steel_Oxidised_surface}} 0 {} {0 -1} {}
+	400 faces: domain cabinet_1 side 3, pids 0 -1 normdir 2
+	400 faces: domain cabinet_1 side 4, pids 0 -1 normdir -2
+	400 faces: domain cabinet_1 side 5, pids 0 -1 normdir 3
+	400 faces: domain cabinet_1 side 6, pids 0 -1 normdir -3
+* face zone 6 0x6 block_1-side1-1:
+	key 1 wall 3 {{area-enhancement-factor (constant . 1.0)} {q (constant . 0)} {thermal-bc . 3} {int-rad? . #f} {roughness-height (constant . 0.0)} {material . Steel_Oxidised_surface}} 1 {} {{merge solid 17 {{radiating? . #f} {sources? . #t} {sources (energy (constant . 3125.0) (profile ""))}} {default solid} {}} 0} {}
+	16 faces: block block_1 side 1, shadow faces, pids 15 0 normdir -1
+	16 faces: block block_1 side 2, shadow faces, pids 15 0 normdir 1
+	16 faces: block block_1 side 3, shadow faces, pids 15 0 normdir -2
+	16 faces: block block_1 side 4, shadow faces, pids 15 0 normdir 2
+	16 faces: block block_1 side 5, shadow faces, pids 15 0 normdir -3
+	16 faces: block block_1 side 6, shadow faces, pids 15 0 normdir 3
+* cell zone 7 0x7:
+	64 cells: block block.1 interior
+* face zone 9 0x9:
+	22560 faces: fluid interior
+* cell zone 10 a:
+	7936 cells: fluid interior
+* correspondence section:
+	96 matches between zones 4 0x4 and 6 0x6

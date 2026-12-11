@@ -1,0 +1,175 @@
+Ansys Icepak, built Mon May 13 15:23:57 +0900 2024 [Version: 2024 R2]
+© 2024 Ansys Inc. All rights reserved.
+ Unauthorized use, distribution or duplication is prohibited.
+ This product is subject to U.S. laws governing export and re-export.
+ For full Legal Notice, see documentation.
+
+This is the 64-bit version
+
+Creating new project
+Done loading.
+Please wait -- loading material files ...
+	C:\Program Files\ANSYS Inc\v242\Icepak\bin\\..\icepak24.2\icepak_lib\materials ... 268
+Done.
+Running: icepak-multi-projects-00 -------------------------------
+Defined default sizes to be 1/20 of the total.
+[pid:21960] {C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/bin.win64_amd/hdm.exe} D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_input D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_output -params D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_params -errors D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_errors -grid_mapping D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/grid_mapping -max_element 25000000 -concurrent -hdmtgrt -ppe -hm f258c258f1ea053af1ff96f6011a99af
+Loading mesh information ...
+    global-mesh [1/1] ...
+	NODES: 9261
+	HEXAS: 8000
+	QUADS: 2496
+	Faces + solids: 20
+Done.
+Processing object element maps... Done.
+Checking mesh face orientation... Done.
+Checking assembly mesh faces... Done.
+Computing element quality (volume) ...
+	range: 0.000125m^3 -> 0.000125m^3
+Computing element quality (face alignment) ...
+	range: 1 -> 1
+Done loading Mesh.
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects"
+Done saving.
+Warning: the approximate Reynolds and Peclet numbers for this problem are 54347.8 and 38505.7, respectively.
+	Setting the "Flow regime" option on the Problem form to "Turbulent" is recommended.
+Writing fluent/uns input to D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/icepak-multi-projects-00.cas
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects" version "icepak-multi-projects-00"
+Done saving.
+Fluent files written - starting Fluent in the project directory.
+Running solver process in non-graphical mode.
+[pid: 38944] D:\+Projects\repos\aedt-launcher\aedt-launcher.Tests\TestData\icepak-multi-projects\icepak-multi-projects-00_scr.bat
+Running trials: icepak-multi-projects-00
+Solver is running: Fri Dec 11 13:04:18 +0900 2026
+Waiting for solution icepak-multi-projects-00 to finish
+Solution icepak-multi-projects-00 is finished.
+Please wait -- loading material files ...
+	C:\Program Files\ANSYS Inc\v242\Icepak\bin\\..\icepak24.2\icepak_lib\materials ... 0
+Done.
+Switched to version icepak-multi-projects-00
+Please wait -- initializing post-processing database.
+Solution ID = "icepak-multi-projects-00" ...
+Loading mesh information ...
+    global-mesh [1/1] ...
+	NODES: 9261
+	HEXAS: 8000
+	QUADS: 2496
+	Faces + solids: 20
+Done.
+Processing object element maps... Done.
+Checking mesh face orientation... Done.
+Checking assembly mesh faces... Done.
+Done loading Mesh.
+Done loading Solution
+Running: icepak-multi-projects-01 -------------------------------
+Nothing has changed in global mesh, so not regenerating mesh.
+Loading mesh information ...
+    global-mesh [1/1] ...
+	NODES: 9261
+	HEXAS: 8000
+	QUADS: 2496
+	Faces + solids: 20
+Done.
+Processing object element maps... Done.
+Checking mesh face orientation... Done.
+Checking assembly mesh faces... Done.
+Computing element quality (volume) ...
+	range: 0.000125m^3 -> 0.000125m^3
+Computing element quality (face alignment) ...
+	range: 1 -> 1
+Done loading Mesh.
+Warning: the approximate Reynolds and Peclet numbers for this problem are 54347.8 and 38505.7, respectively.
+	Setting the "Flow regime" option on the Problem form to "Turbulent" is recommended.
+Writing fluent/uns input to D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/icepak-multi-projects-01.cas
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects" version "icepak-multi-projects-01"
+Done saving.
+Fluent files written - starting Fluent in the project directory.
+Running solver process in non-graphical mode.
+[pid: 17300] D:\+Projects\repos\aedt-launcher\aedt-launcher.Tests\TestData\icepak-multi-projects\icepak-multi-projects-01_scr.bat
+Running trials: icepak-multi-projects-01
+Solver is running: Fri Dec 11 13:04:44 +0900 2026
+Waiting for solution icepak-multi-projects-01 to finish
+Solution icepak-multi-projects-01 is finished.
+Please wait -- loading material files ...
+	C:\Program Files\ANSYS Inc\v242\Icepak\bin\\..\icepak24.2\icepak_lib\materials ... 0
+Done.
+Switched to version icepak-multi-projects-01
+Please wait -- initializing post-processing database.
+Solution ID = "icepak-multi-projects-01" ...
+Loading mesh information ...
+    global-mesh [1/1] ...
+	NODES: 9261
+	HEXAS: 8000
+	QUADS: 2496
+	Faces + solids: 20
+Done.
+Processing object element maps... Done.
+Checking mesh face orientation... Done.
+Checking assembly mesh faces... Done.
+Done loading Mesh.
+Done loading Solution
+Not starting solver
+Running: icepak-multi-projects-02 -------------------------------
+Nothing has changed in global mesh, so not regenerating mesh.
+Loading mesh information ...
+    global-mesh [1/1] ...
+	NODES: 9261
+	HEXAS: 8000
+	QUADS: 2496
+	Faces + solids: 20
+Done.
+Processing object element maps... Done.
+Checking mesh face orientation... Done.
+Checking assembly mesh faces... Done.
+Computing element quality (volume) ...
+	range: 0.000125m^3 -> 0.000125m^3
+Computing element quality (face alignment) ...
+	range: 1 -> 1
+Done loading Mesh.
+Warning: the approximate Reynolds and Peclet numbers for this problem are 54347.8 and 38505.7, respectively.
+	Setting the "Flow regime" option on the Problem form to "Turbulent" is recommended.
+Writing fluent/uns input to D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects/icepak-multi-projects-02.cas
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-multi-projects" version "icepak-multi-projects-02"
+Done saving.
+Fluent files written - starting Fluent in the project directory.
+Running solver process in non-graphical mode.
+[pid: 21388] D:\+Projects\repos\aedt-launcher\aedt-launcher.Tests\TestData\icepak-multi-projects\icepak-multi-projects-02_scr.bat
+Running trials: icepak-multi-projects-02
+Solver is running: Fri Dec 11 13:05:50 +0900 2026
+Waiting for solution icepak-multi-projects-02 to finish
+Solution icepak-multi-projects-02 is finished.
+Please wait -- loading material files ...
+	C:\Program Files\ANSYS Inc\v242\Icepak\bin\\..\icepak24.2\icepak_lib\materials ... 0
+Done.
+Switched to version icepak-multi-projects-02
+Please wait -- initializing post-processing database.
+Solution ID = "icepak-multi-projects-02" ...
+Loading mesh information ...
+    global-mesh [1/1] ...
+	NODES: 9261
+	HEXAS: 8000
+	QUADS: 2496
+	Faces + solids: 20
+Done.
+Processing object element maps... Done.
+Checking mesh face orientation... Done.
+Checking assembly mesh faces... Done.
+Done loading Mesh.
+Done loading Solution
+Warning: switching back to the main version and saving
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb"
+Copying file "grid_errors" ...
+Copying file "grid_input" ...
+Copying file "grid_mapping" ...
+Copying file "grid_output" ...
+Copying file "grid_params" ...
+Copying file "mesh_timestamp" ...
+Screen captured -- writing output ...
+done.
+Done saving.
+{C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/bin.win64_amd/extension/iceecad} 1 D:/Support/MyData/ECAD_data/ANF/V2_03p9607_00_ZUKEN.anf pcb_1 D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb {C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/bin.win64_amd} {C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2} 24.2 spike 0 smooth 0 nocheckoverlap sliver 15.0 use_edb 1 is_pkg 0 is_dstk 0 ppe
+3 layers, 197 nets, 2908 traces
+Saving project "D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb"
+Done saving.
+
+
