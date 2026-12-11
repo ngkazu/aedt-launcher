@@ -5,40 +5,44 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:aedt_launcher"
         mc:Ignorable="d"
-        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Height="153" Width="543" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" ResizeMode="NoResize" WindowStyle="None">
+        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Width="543" SizeToContent="Height" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" AllowDrop="True" ResizeMode="CanMinimize">
     <Window.CommandBindings>
-        <CommandBinding Command="{x:Static local:MainWindow.QuitCommand}" Executed="QuitCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.AboutCommand}" Executed="AboutCommand_Executed"/>
     </Window.CommandBindings>
     <Window.InputBindings>
-        <KeyBinding Key="Q" Modifiers="Control" Command="{x:Static local:MainWindow.QuitCommand}"/>
+        <KeyBinding Key="F1" Command="{x:Static local:MainWindow.AboutCommand}"/>
     </Window.InputBindings>
-    <Grid>
-        <ComboBox x:Name="comboBox_Filename" IsEditable="False" HorizontalAlignment="Left" Height="23" Margin="83,45,0,0" VerticalAlignment="Top" Width="450" DisplayMemberPath="FileName" SelectionChanged="comboBox_Filename_SelectionChanged"/>
-        <TextBox x:Name="textBox_Type" HorizontalAlignment="Left" Height="23" Margin="83,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
-        <TextBox x:Name="textBox_Version" HorizontalAlignment="Left" Height="23" Margin="83,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="152"/>
-        <ComboBox x:Name="comboBox_Version" HorizontalAlignment="Left" Height="23" Margin="243,101,0,0" VerticalAlignment="Top" Width="100" DisplayMemberPath="Display"/>
-        <Label x:Name="label_Filename" Content="File Name:" HorizontalAlignment="Left" Margin="12,45,0,0" VerticalAlignment="Top" Height="23" VerticalContentAlignment="Center" RenderTransformOrigin="0.526,0.115"/>
-        <Label x:Name="label_Type" Content="Type:" HorizontalAlignment="Left" Margin="10,73,0,0" VerticalAlignment="Top" Height="23" VerticalContentAlignment="Center"/>
-        <Label x:Name="label_Version" Content="Version:" HorizontalAlignment="Left" Margin="10,101,0,0" VerticalAlignment="Top" Height="23" VerticalContentAlignment="Center"/>
-        <Button x:Name="button_Extract" Content="Extract" HorizontalAlignment="Left" Margin="378,104,0,0" VerticalAlignment="Top" Width="75" Click="button_Extract_Click"/>
-        <Button x:Name="button_Launch" Content="Launch" HorizontalAlignment="Left" Margin="458,104,0,0" VerticalAlignment="Top" Width="75" Click="button_Launch_Click"/>
-        <Image x:Name="appIcon" HorizontalAlignment="Left" Height="34" VerticalAlignment="Top" Width="34" Source="Images/032.ico"/>
-        <Menu x:Name="mainMenu" HorizontalAlignment="Left" Height="34"         Margin="39,0,0,0" VerticalAlignment="Top">
-                    <MenuItem Header="File(_F)" Height="34" MinWidth="55">
-                        <MenuItem Header="Quit" HorizontalAlignment="Left" MinWidth="140" InputGestureText="Ctrl+Q" Command="{x:Static local:MainWindow.QuitCommand}" />
-            </MenuItem>
-                    <MenuItem Header="Help(_H)" Height="34" MinWidth="55">
-                        <MenuItem Header="About" HorizontalAlignment="Left" MinWidth="140" Click="About_Click"/>
-            </MenuItem>
-        </Menu>
-        <Button x:Name="clsButton" Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Width="34" Height="34" Click="clsButton_Click"/>
-        <Image x:Name="titleBar" Height="34" Margin="149,0,78,0" VerticalAlignment="Top" Source="Images/title.png" Stretch="Fill" MouseLeftButtonDown="titleBar_MouseLeftButtonDown"/>
-        <Button x:Name="minButton" Content="-" HorizontalAlignment="Left" Margin="470,0,0,0" VerticalAlignment="Top" Width="34" Height="34" Click="minButton_Click"/>
-        <StatusBar x:Name="statusBar" VerticalAlignment="Bottom" Height="22">
+    <Grid Margin="10,8,10,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label x:Name="label_Filename" Content="File Name:" Grid.Row="0" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
+        <ComboBox x:Name="comboBox_Filename" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" IsEditable="False" Margin="0,2" VerticalContentAlignment="Center" DisplayMemberPath="FileName" SelectionChanged="comboBox_Filename_SelectionChanged"/>
+
+        <Label x:Name="label_Type" Content="Type:" Grid.Row="1" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
+        <TextBox x:Name="textBox_Type" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
+
+        <Label x:Name="label_Version" Content="Version:" Grid.Row="2" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
+        <TextBox x:Name="textBox_Version" Grid.Row="2" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
+        <ComboBox x:Name="comboBox_Version" Grid.Row="2" Grid.Column="2" Margin="8,2,0,2" MinWidth="100" VerticalContentAlignment="Center" DisplayMemberPath="Display"/>
+        <Button x:Name="button_Extract" Content="Extract" Grid.Row="2" Grid.Column="3" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Extract_Click"/>
+        <Button x:Name="button_Launch" Content="Launch" Grid.Row="2" Grid.Column="4" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Launch_Click"/>
+
+        <StatusBar x:Name="statusBar" Grid.Row="3" Grid.ColumnSpan="5" Margin="0,6,0,0">
             <StatusBarItem>
                 <TextBlock x:Name="textBlock_Status"/>
             </StatusBarItem>
         </StatusBar>
-
     </Grid>
 </Window>

@@ -20,7 +20,7 @@ namespace aedt_launcher
     /// </summary>
     public partial class MainWindow : Window
     {
-        public static readonly RoutedUICommand QuitCommand = new RoutedUICommand("Quit", "QuitCommand", typeof(MainWindow));
+        public static readonly RoutedUICommand AboutCommand = new RoutedUICommand("About", "AboutCommand", typeof(MainWindow));
 
         public MainWindow()
         {
@@ -32,8 +32,6 @@ namespace aedt_launcher
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             string[] args = System.Environment.GetCommandLineArgs();
-
-            this.AllowDrop = true;
 
             this.textBox_Type.IsReadOnly = true;
             this.textBox_Version.IsReadOnly = true;
@@ -121,11 +119,6 @@ namespace aedt_launcher
             this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
         }
 
-        private void app_Exit()
-        {
-            Application.Current.Shutdown();
-        }
-
         private void checkFile(string[] files)
         {
             if (files != null)
@@ -145,29 +138,9 @@ namespace aedt_launcher
             }
         }
 
-        private void titleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DragMove();
-        }
-
-        private void clsButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.app_Exit();
-        }
-
-        private void QuitCommand_Executed(object sender, ExecutedRoutedEventArgs e)
-        {
-            this.app_Exit();
-        }
-
-        private void About_Click(object sender, RoutedEventArgs e)
+        private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             new AboutWindow { Owner = this }.ShowDialog();
-        }
-
-        private void minButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.WindowState = WindowState.Minimized;
         }
     }
 }
