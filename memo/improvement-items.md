@@ -11,7 +11,8 @@
   2. `magick input.png -define icon:auto-resize=256,48,32,24,16 app.ico` で複数サイズの ICO に変換し、`Images\` に置く。
   3. csproj に `<ApplicationIcon>Images\app.ico</ApplicationIcon>` を追加する。
 - 補足: 具体的なデザイン方針は未定。
-- 終了フラグ: [ ]
+- 対応: 既存の `Images\aedt_launcher.ico` を `ApplicationIcon` とウィンドウアイコン（MainWindow / AboutWindow）に設定。
+- 終了フラグ: [x]
 
 ## 展開先の上書き確認がなく、展開後のフィードバックもない (#18)
 

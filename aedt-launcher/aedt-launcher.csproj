@@ -12,6 +12,7 @@
     <Version>0.2.3</Version>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <ApplicationIcon>Images\aedt_launcher.ico</ApplicationIcon>
     <Configurations>Debug;Release;script_run</Configurations>
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
@@ -52,6 +53,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Images\032.ico" />
+    <Resource Include="Images\about.jpg" />
+    <Resource Include="Images\aedt_launcher.ico" />
+    <Resource Include="Images\aedt_launcher.png" />
     <Resource Include="Images\title.png" />
   </ItemGroup>
   <ItemGroup>
