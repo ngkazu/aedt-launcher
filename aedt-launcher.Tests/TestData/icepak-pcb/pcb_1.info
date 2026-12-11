@@ -1,0 +1,3177 @@
+#Icepak ECAD Import version: 24.2
+#Import filename: D:/Support/MyData/ECAD_data/ANF/V2_03p9607_00_ZUKEN.anf
+unit=MM
+grid=10000
+startx=0.000000
+starty=0.000000
+endx=0.000000
+endy=0.000000
+type=FLIPCHIP
+[start layers]
+1 M1 COND_1 CONDUCTOR!copper 350.000000 0 0 0
+2 D1 DIEL_1 DIELECTRIC!FR4_epoxy 16000.000000 0 0 0
+3 M2 COND_2 CONDUCTOR!copper 350.000000 0 0 0
+[end layers]
+
+[start board_outline]
+[end board_outline]
+
+
+[start vias]
+PTHD0_8_C3_5_SR3_7_PSK 1 3 8000.000000 8000.000000
+PTHD1_0_C1_6_SR1_8_PSK 1 3 10000.000000 10000.000000
+PTHD1_0_C2_0_SR2_2_PSK 1 3 10000.000000 10000.000000
+PTHD1_2_C2_0_SR2_2_PSK 1 3 12000.000000 12000.000000
+PTHD1_3_C2_0_SR2_2_PSK 1 3 13000.000000 13000.000000
+PTHD1_7_C2_5_SR2_7_PSK 1 3 17000.000000 17000.000000
+PTHD2_0_C3_5_SR3_7_PSK 1 3 20000.000000 20000.000000
+PTHD3_0_C6_0_SR6_2_PSK 1 3 30000.000000 30000.000000
+VTHD0_3_C0_6_SR0_4_PSK 1 3 3000.000000 3000.000000
+VTHD0_6_C1_0_SR0_7_PSK 1 3 6000.000000 6000.000000
+[end vias]
+
+[start net]
+FAN_PWR_F
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 1822500 1300000
+VTHD0_6_C1_0_SR0_7_PSK 1825000 1075000
+[end netvias]
+[end net]
+
+[start net]
+GND
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C2_0_SR2_2_PSK 1741400 102000
+PTHD1_0_C2_0_SR2_2_PSK 1085000 81800
+PTHD1_7_C2_5_SR2_7_PSK 1791000 363900
+PTHD1_7_C2_5_SR2_7_PSK 1791000 540600
+PTHD1_7_C2_5_SR2_7_PSK 1791000 619800
+PTHD1_7_C2_5_SR2_7_PSK 349600 1423000
+PTHD3_0_C6_0_SR6_2_PSK 1345000 840000
+VTHD0_3_C0_6_SR0_4_PSK 1582500 927500
+VTHD0_3_C0_6_SR0_4_PSK 1557500 927500
+VTHD0_3_C0_6_SR0_4_PSK 1570000 927500
+VTHD0_3_C0_6_SR0_4_PSK 1557500 942500
+VTHD0_3_C0_6_SR0_4_PSK 1570000 942500
+VTHD0_3_C0_6_SR0_4_PSK 1582500 942500
+VTHD0_3_C0_6_SR0_4_PSK 1505000 1192500
+VTHD0_3_C0_6_SR0_4_PSK 1517500 1192500
+VTHD0_3_C0_6_SR0_4_PSK 1530000 1192500
+VTHD0_3_C0_6_SR0_4_PSK 1505000 1207500
+VTHD0_3_C0_6_SR0_4_PSK 1517500 1207500
+VTHD0_3_C0_6_SR0_4_PSK 1530000 1207500
+VTHD0_6_C1_0_SR0_7_PSK 1495000 920000
+VTHD0_6_C1_0_SR0_7_PSK 1515000 920000
+VTHD0_6_C1_0_SR0_7_PSK 1627500 942500
+VTHD0_6_C1_0_SR0_7_PSK 1642500 952500
+VTHD0_6_C1_0_SR0_7_PSK 1657500 970000
+VTHD0_6_C1_0_SR0_7_PSK 1642500 990000
+VTHD0_6_C1_0_SR0_7_PSK 1657500 995000
+VTHD0_6_C1_0_SR0_7_PSK 1642500 1015000
+VTHD0_6_C1_0_SR0_7_PSK 1657500 1020000
+VTHD0_6_C1_0_SR0_7_PSK 1642500 1040000
+VTHD0_6_C1_0_SR0_7_PSK 1740000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1790000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1840000 30000
+VTHD0_6_C1_0_SR0_7_PSK 1790000 80000
+VTHD0_6_C1_0_SR0_7_PSK 1840000 70000
+VTHD0_6_C1_0_SR0_7_PSK 1840000 100000
+VTHD0_6_C1_0_SR0_7_PSK 1860000 120000
+VTHD0_6_C1_0_SR0_7_PSK 1890000 120000
+VTHD0_6_C1_0_SR0_7_PSK 1920000 120000
+VTHD0_6_C1_0_SR0_7_PSK 1930000 202500
+VTHD0_6_C1_0_SR0_7_PSK 1930000 302500
+VTHD0_6_C1_0_SR0_7_PSK 1930000 387500
+VTHD0_6_C1_0_SR0_7_PSK 1655000 407500
+VTHD0_6_C1_0_SR0_7_PSK 1640000 407500
+VTHD0_6_C1_0_SR0_7_PSK 1655000 422500
+VTHD0_6_C1_0_SR0_7_PSK 1640000 422500
+VTHD0_6_C1_0_SR0_7_PSK 1637500 460000
+VTHD0_6_C1_0_SR0_7_PSK 1910000 470000
+VTHD0_6_C1_0_SR0_7_PSK 1910000 510000
+VTHD0_6_C1_0_SR0_7_PSK 1587500 565000
+VTHD0_6_C1_0_SR0_7_PSK 1587500 590000
+VTHD0_6_C1_0_SR0_7_PSK 1930000 600000
+VTHD0_6_C1_0_SR0_7_PSK 1577500 667500
+VTHD0_6_C1_0_SR0_7_PSK 1585000 682500
+VTHD0_6_C1_0_SR0_7_PSK 1910000 690000
+VTHD0_6_C1_0_SR0_7_PSK 1877500 740000
+VTHD0_6_C1_0_SR0_7_PSK 1900000 737500
+VTHD0_6_C1_0_SR0_7_PSK 1922500 737500
+VTHD0_6_C1_0_SR0_7_PSK 1037500 752300
+VTHD0_6_C1_0_SR0_7_PSK 1080000 750000
+VTHD0_6_C1_0_SR0_7_PSK 1140000 750000
+VTHD0_6_C1_0_SR0_7_PSK 1862500 750000
+VTHD0_6_C1_0_SR0_7_PSK 1080000 800000
+VTHD0_6_C1_0_SR0_7_PSK 1140000 800000
+VTHD0_6_C1_0_SR0_7_PSK 1210000 800000
+VTHD0_6_C1_0_SR0_7_PSK 1130000 835000
+VTHD0_6_C1_0_SR0_7_PSK 1210000 830000
+VTHD0_6_C1_0_SR0_7_PSK 1250000 830000
+VTHD0_6_C1_0_SR0_7_PSK 1300000 830000
+VTHD0_6_C1_0_SR0_7_PSK 1170000 870000
+VTHD0_6_C1_0_SR0_7_PSK 1210000 870000
+VTHD0_6_C1_0_SR0_7_PSK 1240000 870000
+VTHD0_6_C1_0_SR0_7_PSK 1300000 870000
+VTHD0_6_C1_0_SR0_7_PSK 1860000 870000
+VTHD0_6_C1_0_SR0_7_PSK 1877500 880000
+VTHD0_6_C1_0_SR0_7_PSK 1922500 880000
+VTHD0_6_C1_0_SR0_7_PSK 1902500 890000
+VTHD0_6_C1_0_SR0_7_PSK 1060000 910000
+VTHD0_6_C1_0_SR0_7_PSK 1130000 910000
+VTHD0_6_C1_0_SR0_7_PSK 1155000 912500
+VTHD0_6_C1_0_SR0_7_PSK 1260000 910000
+VTHD0_6_C1_0_SR0_7_PSK 1322500 910000
+VTHD0_6_C1_0_SR0_7_PSK 1340000 910000
+VTHD0_6_C1_0_SR0_7_PSK 1180000 930000
+VTHD0_6_C1_0_SR0_7_PSK 1322500 930000
+VTHD0_6_C1_0_SR0_7_PSK 1220000 940000
+VTHD0_6_C1_0_SR0_7_PSK 1300000 940000
+VTHD0_6_C1_0_SR0_7_PSK 1340000 950000
+VTHD0_6_C1_0_SR0_7_PSK 1085000 965000
+VTHD0_6_C1_0_SR0_7_PSK 1110000 970000
+VTHD0_6_C1_0_SR0_7_PSK 1822500 955000
+VTHD0_6_C1_0_SR0_7_PSK 1190000 980000
+VTHD0_6_C1_0_SR0_7_PSK 1000000 1000000
+VTHD0_6_C1_0_SR0_7_PSK 1022500 992500
+VTHD0_6_C1_0_SR0_7_PSK 1070000 990000
+VTHD0_6_C1_0_SR0_7_PSK 1250000 1000000
+VTHD0_6_C1_0_SR0_7_PSK 1310000 1000000
+VTHD0_6_C1_0_SR0_7_PSK 1335000 1007500
+VTHD0_6_C1_0_SR0_7_PSK 1822500 1015000
+VTHD0_6_C1_0_SR0_7_PSK 1070000 1020000
+VTHD0_6_C1_0_SR0_7_PSK 1112500 1020000
+VTHD0_6_C1_0_SR0_7_PSK 1335000 1022500
+VTHD0_6_C1_0_SR0_7_PSK 1068750 1061250
+VTHD0_6_C1_0_SR0_7_PSK 1120000 1057500
+VTHD0_6_C1_0_SR0_7_PSK 1165000 1055000
+VTHD0_6_C1_0_SR0_7_PSK 1190000 1060000
+VTHD0_6_C1_0_SR0_7_PSK 1250000 1060000
+VTHD0_6_C1_0_SR0_7_PSK 1310000 1060000
+VTHD0_6_C1_0_SR0_7_PSK 1335000 1065000
+VTHD0_6_C1_0_SR0_7_PSK 1825000 1055000
+VTHD0_6_C1_0_SR0_7_PSK 1000000 1070000
+VTHD0_6_C1_0_SR0_7_PSK 1057500 1072500
+VTHD0_6_C1_0_SR0_7_PSK 1335000 1080000
+VTHD0_6_C1_0_SR0_7_PSK 1195000 1097500
+VTHD0_6_C1_0_SR0_7_PSK 1787500 1110000
+VTHD0_6_C1_0_SR0_7_PSK 1822500 1105000
+VTHD0_6_C1_0_SR0_7_PSK 1000000 1130000
+VTHD0_6_C1_0_SR0_7_PSK 1055000 1125000
+VTHD0_6_C1_0_SR0_7_PSK 1090000 1130000
+VTHD0_6_C1_0_SR0_7_PSK 1152500 1127500
+VTHD0_6_C1_0_SR0_7_PSK 1220000 1127500
+VTHD0_6_C1_0_SR0_7_PSK 1265000 1120000
+VTHD0_6_C1_0_SR0_7_PSK 1310000 1120000
+VTHD0_6_C1_0_SR0_7_PSK 1335000 1120000
+VTHD0_6_C1_0_SR0_7_PSK 1800000 1127500
+VTHD0_6_C1_0_SR0_7_PSK 1110000 1150000
+VTHD0_6_C1_0_SR0_7_PSK 1822500 1155000
+VTHD0_6_C1_0_SR0_7_PSK 1000000 1200000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 1200000
+VTHD0_6_C1_0_SR0_7_PSK 1055000 1200000
+VTHD0_6_C1_0_SR0_7_PSK 1457500 1195000
+VTHD0_6_C1_0_SR0_7_PSK 1477500 1195000
+VTHD0_6_C1_0_SR0_7_PSK 1327500 1207500
+VTHD0_6_C1_0_SR0_7_PSK 1902500 1207500
+VTHD0_6_C1_0_SR0_7_PSK 1577500 1225000
+VTHD0_6_C1_0_SR0_7_PSK 1610000 1225000
+VTHD0_6_C1_0_SR0_7_PSK 1590000 1255000
+VTHD0_6_C1_0_SR0_7_PSK 1610000 1255000
+VTHD0_6_C1_0_SR0_7_PSK 1000000 1270000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 1270000
+VTHD0_6_C1_0_SR0_7_PSK 1055000 1270000
+VTHD0_6_C1_0_SR0_7_PSK 1590000 1280000
+VTHD0_6_C1_0_SR0_7_PSK 1610000 1280000
+VTHD0_6_C1_0_SR0_7_PSK 1822500 1280000
+VTHD0_6_C1_0_SR0_7_PSK 1780000 1285000
+VTHD0_6_C1_0_SR0_7_PSK 1590000 1305000
+VTHD0_6_C1_0_SR0_7_PSK 1610000 1305000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 1320000
+VTHD0_6_C1_0_SR0_7_PSK 1055000 1320000
+VTHD0_6_C1_0_SR0_7_PSK 1147500 1325000
+VTHD0_6_C1_0_SR0_7_PSK 1190000 1320000
+VTHD0_6_C1_0_SR0_7_PSK 1750000 1320000
+VTHD0_6_C1_0_SR0_7_PSK 1835000 1320000
+VTHD0_6_C1_0_SR0_7_PSK 1765000 1335000
+VTHD0_6_C1_0_SR0_7_PSK 1805000 1337500
+VTHD0_6_C1_0_SR0_7_PSK 1835000 1345000
+VTHD0_6_C1_0_SR0_7_PSK 1880000 1345000
+VTHD0_6_C1_0_SR0_7_PSK 1930000 1345000
+VTHD0_6_C1_0_SR0_7_PSK 975000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 1012500 1355000
+VTHD0_6_C1_0_SR0_7_PSK 1090000 1350000
+VTHD0_6_C1_0_SR0_7_PSK 1425000 1352500
+VTHD0_6_C1_0_SR0_7_PSK 1450000 1352500
+VTHD0_6_C1_0_SR0_7_PSK 1475000 1352500
+VTHD0_6_C1_0_SR0_7_PSK 1502500 1362500
+VTHD0_6_C1_0_SR0_7_PSK 1732500 1365000
+VTHD0_6_C1_0_SR0_7_PSK 1815000 1360000
+VTHD0_6_C1_0_SR0_7_PSK 1060000 1370000
+VTHD0_6_C1_0_SR0_7_PSK 1120000 1380000
+VTHD0_6_C1_0_SR0_7_PSK 1150000 1370000
+VTHD0_6_C1_0_SR0_7_PSK 1190000 1370000
+VTHD0_6_C1_0_SR0_7_PSK 1552500 1375000
+VTHD0_6_C1_0_SR0_7_PSK 1627500 1380000
+VTHD0_6_C1_0_SR0_7_PSK 1740000 1380000
+VTHD0_6_C1_0_SR0_7_PSK 1835000 1375000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 1385000
+VTHD0_6_C1_0_SR0_7_PSK 1665000 1385000
+VTHD0_6_C1_0_SR0_7_PSK 1150000 1410000
+VTHD0_6_C1_0_SR0_7_PSK 562500 1425000
+VTHD0_6_C1_0_SR0_7_PSK 912500 1417500
+VTHD0_6_C1_0_SR0_7_PSK 1040000 1417500
+VTHD0_6_C1_0_SR0_7_PSK 1110000 1430000
+VTHD0_6_C1_0_SR0_7_PSK 1190000 1430000
+VTHD0_6_C1_0_SR0_7_PSK 1222500 1427500
+VTHD0_6_C1_0_SR0_7_PSK 1277500 1427500
+VTHD0_6_C1_0_SR0_7_PSK 1340000 1430000
+VTHD0_6_C1_0_SR0_7_PSK 1380000 1430000
+VTHD0_6_C1_0_SR0_7_PSK 1540000 1430000
+VTHD0_6_C1_0_SR0_7_PSK 1835000 1420000
+VTHD0_6_C1_0_SR0_7_PSK 1815000 1435000
+VTHD0_6_C1_0_SR0_7_PSK 562500 1450000
+VTHD0_6_C1_0_SR0_7_PSK 912500 1450000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 1450000
+VTHD0_6_C1_0_SR0_7_PSK 1140000 1450000
+VTHD0_6_C1_0_SR0_7_PSK 1645000 1450000
+VTHD0_6_C1_0_SR0_7_PSK 1707500 1450000
+VTHD0_6_C1_0_SR0_7_PSK 1767500 1450000
+VTHD0_6_C1_0_SR0_7_PSK 1835000 1450000
+VTHD0_6_C1_0_SR0_7_PSK 210000 27500
+VTHD0_6_C1_0_SR0_7_PSK 227500 27500
+VTHD0_6_C1_0_SR0_7_PSK 875000 25000
+VTHD0_6_C1_0_SR0_7_PSK 890000 25000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 30000
+VTHD0_6_C1_0_SR0_7_PSK 1140000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1190000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1240000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1290000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1340000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1390000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1440000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1490000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1540000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1590000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1640000 20000
+VTHD0_6_C1_0_SR0_7_PSK 1690000 20000
+VTHD0_6_C1_0_SR0_7_PSK 210000 45000
+VTHD0_6_C1_0_SR0_7_PSK 890000 40000
+VTHD0_6_C1_0_SR0_7_PSK 1040000 60000
+VTHD0_6_C1_0_SR0_7_PSK 100000 87500
+VTHD0_6_C1_0_SR0_7_PSK 1040000 90000
+VTHD0_6_C1_0_SR0_7_PSK 20000 102500
+VTHD0_6_C1_0_SR0_7_PSK 85000 102500
+VTHD0_6_C1_0_SR0_7_PSK 100000 102500
+VTHD0_6_C1_0_SR0_7_PSK 115000 102500
+VTHD0_6_C1_0_SR0_7_PSK 950000 110000
+VTHD0_6_C1_0_SR0_7_PSK 980000 110000
+VTHD0_6_C1_0_SR0_7_PSK 1010000 110000
+VTHD0_6_C1_0_SR0_7_PSK 1030000 105000
+VTHD0_6_C1_0_SR0_7_PSK 20000 800000
+VTHD0_6_C1_0_SR0_7_PSK 60000 800000
+VTHD0_6_C1_0_SR0_7_PSK 90000 800000
+VTHD0_6_C1_0_SR0_7_PSK 20000 870000
+VTHD0_6_C1_0_SR0_7_PSK 60000 870000
+VTHD0_6_C1_0_SR0_7_PSK 90000 870000
+VTHD0_6_C1_0_SR0_7_PSK 20000 950000
+VTHD0_6_C1_0_SR0_7_PSK 60000 950000
+VTHD0_6_C1_0_SR0_7_PSK 90000 950000
+VTHD0_6_C1_0_SR0_7_PSK 510000 1080000
+VTHD0_6_C1_0_SR0_7_PSK 510000 1180000
+VTHD0_6_C1_0_SR0_7_PSK 510000 1250000
+VTHD0_6_C1_0_SR0_7_PSK 510000 1320000
+VTHD0_6_C1_0_SR0_7_PSK 510000 1390000
+VTHD0_6_C1_0_SR0_7_PSK 427500 1427500
+VTHD0_6_C1_0_SR0_7_PSK 497500 1420000
+VTHD0_6_C1_0_SR0_7_PSK 160000 1445000
+VTHD0_6_C1_0_SR0_7_PSK 175000 1445000
+VTHD0_6_C1_0_SR0_7_PSK 1582500 442500
+VTHD0_6_C1_0_SR0_7_PSK 1542500 497500
+VTHD0_6_C1_0_SR0_7_PSK 1552500 645000
+VTHD0_6_C1_0_SR0_7_PSK 1512500 555000
+VTHD0_6_C1_0_SR0_7_PSK 1610000 692500
+VTHD0_6_C1_0_SR0_7_PSK 1502500 502500
+VTHD0_6_C1_0_SR0_7_PSK 1460000 512500
+[end netvias]
+[end net]
+
+[start net]
+N5V
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1210000 1275000
+VTHD0_3_C0_6_SR0_4_PSK 1195000 1250000
+VTHD0_3_C0_6_SR0_4_PSK 1195000 1262500
+VTHD0_3_C0_6_SR0_4_PSK 1210000 1262500
+VTHD0_3_C0_6_SR0_4_PSK 1210000 1250000
+VTHD0_3_C0_6_SR0_4_PSK 1195000 1275000
+VTHD0_6_C1_0_SR0_7_PSK 1195000 1200000
+VTHD0_6_C1_0_SR0_7_PSK 1210000 1200000
+VTHD0_6_C1_0_SR0_7_PSK 1195000 1215000
+VTHD0_6_C1_0_SR0_7_PSK 1210000 1215000
+VTHD0_6_C1_0_SR0_7_PSK 1195000 1230000
+VTHD0_6_C1_0_SR0_7_PSK 1210000 1230000
+[end netvias]
+[end net]
+
+[start net]
+OUTLINES
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+P12V
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_7_C2_5_SR2_7_PSK 1791000 403500
+PTHD1_7_C2_5_SR2_7_PSK 1791000 580200
+VTHD0_6_C1_0_SR0_7_PSK 1840000 1215000
+VTHD0_6_C1_0_SR0_7_PSK 1855000 1215000
+VTHD0_6_C1_0_SR0_7_PSK 1772500 967500
+VTHD0_6_C1_0_SR0_7_PSK 1787500 967500
+[end netvias]
+[end net]
+
+[start net]
+P20V
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 1385000 600000
+VTHD0_6_C1_0_SR0_7_PSK 1407500 600000
+VTHD0_6_C1_0_SR0_7_PSK 1385000 615000
+VTHD0_6_C1_0_SR0_7_PSK 1407500 615000
+VTHD0_6_C1_0_SR0_7_PSK 1385000 630000
+VTHD0_6_C1_0_SR0_7_PSK 1407500 630000
+VTHD0_6_C1_0_SR0_7_PSK 1385000 645000
+VTHD0_6_C1_0_SR0_7_PSK 1407500 645000
+VTHD0_6_C1_0_SR0_7_PSK 1385000 722500
+VTHD0_6_C1_0_SR0_7_PSK 1385000 707500
+VTHD0_6_C1_0_SR0_7_PSK 1407500 722500
+VTHD0_6_C1_0_SR0_7_PSK 1407500 707500
+VTHD0_6_C1_0_SR0_7_PSK 1385000 737500
+VTHD0_6_C1_0_SR0_7_PSK 1407500 737500
+VTHD0_6_C1_0_SR0_7_PSK 1385000 752500
+VTHD0_6_C1_0_SR0_7_PSK 1407500 752500
+VTHD0_6_C1_0_SR0_7_PSK 1462500 1307500
+VTHD0_6_C1_0_SR0_7_PSK 1220000 1097500
+VTHD0_6_C1_0_SR0_7_PSK 1037500 902300
+VTHD0_6_C1_0_SR0_7_PSK 1420000 1422500
+VTHD0_6_C1_0_SR0_7_PSK 1037500 852300
+VTHD0_6_C1_0_SR0_7_PSK 1037500 802500
+[end netvias]
+[end net]
+
+[start net]
+P25V
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_7_C2_5_SR2_7_PSK 1791000 324300
+[end netvias]
+[end net]
+
+[start net]
+P48V
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C2_0_SR2_2_PSK 1715000 365000
+PTHD1_2_C2_0_SR2_2_PSK 1505000 405000
+PTHD1_7_C2_5_SR2_7_PSK 1791000 659400
+VTHD0_6_C1_0_SR0_7_PSK 1405000 472500
+VTHD0_6_C1_0_SR0_7_PSK 1420000 472500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 487500
+VTHD0_6_C1_0_SR0_7_PSK 1420000 487500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 502500
+VTHD0_6_C1_0_SR0_7_PSK 1420000 502500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 517500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 532500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 547500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 327500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 312500
+VTHD0_6_C1_0_SR0_7_PSK 1420000 312500
+VTHD0_6_C1_0_SR0_7_PSK 1435000 312500
+VTHD0_6_C1_0_SR0_7_PSK 1420000 327500
+VTHD0_6_C1_0_SR0_7_PSK 1480000 312500
+VTHD0_6_C1_0_SR0_7_PSK 1497500 312500
+VTHD0_6_C1_0_SR0_7_PSK 1405000 342500
+VTHD0_6_C1_0_SR0_7_PSK 1480000 332500
+VTHD0_6_C1_0_SR0_7_PSK 1497500 332500
+VTHD0_6_C1_0_SR0_7_PSK 1550000 325000
+VTHD0_6_C1_0_SR0_7_PSK 1575000 325000
+VTHD0_6_C1_0_SR0_7_PSK 1600000 325000
+VTHD0_6_C1_0_SR0_7_PSK 1625000 325000
+VTHD0_6_C1_0_SR0_7_PSK 1650000 325000
+VTHD0_6_C1_0_SR0_7_PSK 1702500 460000
+[end netvias]
+[end net]
+
+[start net]
+P5V
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_7_C2_5_SR2_7_PSK 1791000 443100
+VTHD0_6_C1_0_SR0_7_PSK 1822500 975000
+VTHD0_6_C1_0_SR0_7_PSK 1822500 995000
+[end netvias]
+[end net]
+
+[start net]
+PV_P
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 905000 950000
+VTHD0_6_C1_0_SR0_7_PSK 812500 992500
+VTHD0_6_C1_0_SR0_7_PSK 747500 955000
+VTHD0_6_C1_0_SR0_7_PSK 680000 947500
+VTHD0_6_C1_0_SR0_7_PSK 690000 820000
+[end netvias]
+[end net]
+
+[start net]
+Pot_CLK
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+Pot_CS
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+Pot_U_DN
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0011
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_7_C2_5_SR2_7_PSK 310000 1423000
+PTHD2_0_C3_5_SR3_7_PSK 220000 990000
+VTHD0_6_C1_0_SR0_7_PSK 42500 1087500
+VTHD0_6_C1_0_SR0_7_PSK 57500 1087500
+VTHD0_6_C1_0_SR0_7_PSK 232500 1087500
+VTHD0_6_C1_0_SR0_7_PSK 217500 1087500
+VTHD0_6_C1_0_SR0_7_PSK 42500 1102500
+VTHD0_6_C1_0_SR0_7_PSK 57500 1102500
+VTHD0_6_C1_0_SR0_7_PSK 217500 1102500
+VTHD0_6_C1_0_SR0_7_PSK 232500 1102500
+VTHD0_6_C1_0_SR0_7_PSK 40000 1265000
+VTHD0_6_C1_0_SR0_7_PSK 55000 1265000
+VTHD0_6_C1_0_SR0_7_PSK 220000 1265000
+VTHD0_6_C1_0_SR0_7_PSK 235000 1265000
+VTHD0_6_C1_0_SR0_7_PSK 40000 1280000
+VTHD0_6_C1_0_SR0_7_PSK 55000 1280000
+VTHD0_6_C1_0_SR0_7_PSK 235000 1280000
+VTHD0_6_C1_0_SR0_7_PSK 220000 1280000
+VTHD0_6_C1_0_SR0_7_PSK 120000 1390000
+VTHD0_6_C1_0_SR0_7_PSK 135000 1390000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00110
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001109
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001117
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001123
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001130
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 935000 852500
+VTHD0_3_C0_6_SR0_4_PSK 877500 845000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001132
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001135
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001136
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001145
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1157500 816500
+[end netvias]
+[end net]
+
+[start net]
+SIGN00115
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001151
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001153
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001158
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001166
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001169
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00117
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001174
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001175
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 860000 1062500
+VTHD0_3_C0_6_SR0_4_PSK 935000 777500
+[end netvias]
+[end net]
+
+[start net]
+SIGN001176
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001177
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001178
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001179
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001182
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001183
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 785000 1365000
+VTHD0_6_C1_0_SR0_7_PSK 765000 1270000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001184
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001187
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001188
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1487500 500000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001189
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1510000 467500
+[end netvias]
+[end net]
+
+[start net]
+SIGN00119
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 510000 475000
+PTHD1_3_C2_0_SR2_2_PSK 510000 425000
+PTHD1_3_C2_0_SR2_2_PSK 510000 375000
+PTHD1_3_C2_0_SR2_2_PSK 510000 325000
+VTHD0_6_C1_0_SR0_7_PSK 437500 282500
+VTHD0_6_C1_0_SR0_7_PSK 185000 270000
+VTHD0_6_C1_0_SR0_7_PSK 205000 270000
+VTHD0_6_C1_0_SR0_7_PSK 285000 272500
+VTHD0_6_C1_0_SR0_7_PSK 365000 272500
+VTHD0_6_C1_0_SR0_7_PSK 212500 285000
+VTHD0_6_C1_0_SR0_7_PSK 277500 287500
+VTHD0_6_C1_0_SR0_7_PSK 292500 287500
+VTHD0_6_C1_0_SR0_7_PSK 357500 295000
+VTHD0_6_C1_0_SR0_7_PSK 372500 295000
+VTHD0_6_C1_0_SR0_7_PSK 185000 305000
+VTHD0_6_C1_0_SR0_7_PSK 212500 300000
+VTHD0_6_C1_0_SR0_7_PSK 277500 302500
+VTHD0_6_C1_0_SR0_7_PSK 292500 302500
+VTHD0_6_C1_0_SR0_7_PSK 437500 297500
+VTHD0_6_C1_0_SR0_7_PSK 160000 325000
+VTHD0_6_C1_0_SR0_7_PSK 215000 320000
+VTHD0_6_C1_0_SR0_7_PSK 230000 320000
+VTHD0_6_C1_0_SR0_7_PSK 260000 320000
+VTHD0_6_C1_0_SR0_7_PSK 245000 320000
+VTHD0_6_C1_0_SR0_7_PSK 185000 335000
+VTHD0_6_C1_0_SR0_7_PSK 242500 390000
+VTHD0_6_C1_0_SR0_7_PSK 322500 390000
+VTHD0_6_C1_0_SR0_7_PSK 402500 390000
+VTHD0_6_C1_0_SR0_7_PSK 580000 825000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001192
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001193
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001197
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001198
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001199
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0012
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_7_C2_5_SR2_7_PSK 270400 1423000
+PTHD2_0_C3_5_SR3_7_PSK 400000 990000
+VTHD0_6_C1_0_SR0_7_PSK 365000 1275000
+VTHD0_6_C1_0_SR0_7_PSK 365000 1295000
+VTHD0_6_C1_0_SR0_7_PSK 365000 1315000
+VTHD0_6_C1_0_SR0_7_PSK 365000 1335000
+VTHD0_6_C1_0_SR0_7_PSK 365000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 385000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 405000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 425000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 445000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 465000 1355000
+VTHD0_6_C1_0_SR0_7_PSK 180000 1150000
+VTHD0_6_C1_0_SR0_7_PSK 195000 1150000
+VTHD0_6_C1_0_SR0_7_PSK 357500 1150000
+VTHD0_6_C1_0_SR0_7_PSK 372500 1150000
+VTHD0_6_C1_0_SR0_7_PSK 195000 1165000
+VTHD0_6_C1_0_SR0_7_PSK 180000 1165000
+VTHD0_6_C1_0_SR0_7_PSK 357500 1165000
+VTHD0_6_C1_0_SR0_7_PSK 372500 1165000
+VTHD0_6_C1_0_SR0_7_PSK 180000 1207500
+VTHD0_6_C1_0_SR0_7_PSK 195000 1207500
+VTHD0_6_C1_0_SR0_7_PSK 355000 1207500
+VTHD0_6_C1_0_SR0_7_PSK 370000 1207500
+VTHD0_6_C1_0_SR0_7_PSK 180000 1222500
+VTHD0_6_C1_0_SR0_7_PSK 195000 1222500
+VTHD0_6_C1_0_SR0_7_PSK 355000 1222500
+VTHD0_6_C1_0_SR0_7_PSK 370000 1222500
+[end netvias]
+[end net]
+
+[start net]
+SIGN00120
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001200
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001201
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001202
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001203
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1172500 961000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001204
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1472500 530000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001205
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 1185000 430000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001206
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 1185000 530000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001208
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1540000 511500
+[end netvias]
+[end net]
+
+[start net]
+SIGN001209
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C2_0_SR2_2_PSK 1562600 365000
+PTHD1_2_C2_0_SR2_2_PSK 1454200 405000
+PTHD1_3_C2_0_SR2_2_PSK 1185000 480000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001213
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1450000 467500
+[end netvias]
+[end net]
+
+[start net]
+SIGN001214
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001215
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 227500 230000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001216
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 307500 230000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001217
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 387500 230000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001218
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00122
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 960000 530000
+PTHD1_3_C2_0_SR2_2_PSK 960000 480000
+PTHD1_3_C2_0_SR2_2_PSK 960000 430000
+PTHD1_3_C2_0_SR2_2_PSK 730000 325000
+PTHD1_3_C2_0_SR2_2_PSK 730000 375000
+PTHD1_3_C2_0_SR2_2_PSK 730000 425000
+PTHD1_3_C2_0_SR2_2_PSK 730000 525000
+VTHD0_6_C1_0_SR0_7_PSK 780000 350000
+VTHD0_6_C1_0_SR0_7_PSK 845000 350000
+VTHD0_6_C1_0_SR0_7_PSK 915000 350000
+VTHD0_6_C1_0_SR0_7_PSK 915000 370000
+VTHD0_6_C1_0_SR0_7_PSK 915000 390000
+VTHD0_6_C1_0_SR0_7_PSK 780000 405000
+VTHD0_6_C1_0_SR0_7_PSK 845000 405000
+VTHD0_6_C1_0_SR0_7_PSK 915000 410000
+VTHD0_6_C1_0_SR0_7_PSK 915000 430000
+VTHD0_6_C1_0_SR0_7_PSK 780000 460000
+VTHD0_6_C1_0_SR0_7_PSK 845000 460000
+VTHD0_6_C1_0_SR0_7_PSK 915000 450000
+VTHD0_6_C1_0_SR0_7_PSK 915000 470000
+VTHD0_6_C1_0_SR0_7_PSK 915000 490000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001220
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001221
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00123
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 960000 630000
+PTHD1_3_C2_0_SR2_2_PSK 960000 580000
+VTHD0_6_C1_0_SR0_7_PSK 795000 525000
+VTHD0_6_C1_0_SR0_7_PSK 825000 525000
+VTHD0_6_C1_0_SR0_7_PSK 810000 525000
+VTHD0_6_C1_0_SR0_7_PSK 840000 525000
+VTHD0_6_C1_0_SR0_7_PSK 870000 525000
+VTHD0_6_C1_0_SR0_7_PSK 855000 525000
+VTHD0_6_C1_0_SR0_7_PSK 885000 525000
+VTHD0_6_C1_0_SR0_7_PSK 900000 525000
+VTHD0_6_C1_0_SR0_7_PSK 915000 525000
+VTHD0_6_C1_0_SR0_7_PSK 840000 540000
+VTHD0_6_C1_0_SR0_7_PSK 910000 540000
+VTHD0_6_C1_0_SR0_7_PSK 840000 555000
+VTHD0_6_C1_0_SR0_7_PSK 910000 555000
+VTHD0_6_C1_0_SR0_7_PSK 915000 570000
+VTHD0_6_C1_0_SR0_7_PSK 915000 585000
+VTHD0_6_C1_0_SR0_7_PSK 915000 600000
+VTHD0_6_C1_0_SR0_7_PSK 915000 615000
+VTHD0_6_C1_0_SR0_7_PSK 915000 630000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001230
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001231
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001232
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001233
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_2_C2_0_SR2_2_PSK 259200 590000
+PTHD1_2_C2_0_SR2_2_PSK 114200 590000
+PTHD1_2_C2_0_SR2_2_PSK 114200 445000
+PTHD2_0_C3_5_SR3_7_PSK 220000 830000
+VTHD0_3_C0_6_SR0_4_PSK 737500 1322500
+VTHD0_3_C0_6_SR0_4_PSK 712500 1322500
+VTHD0_3_C0_6_SR0_4_PSK 725000 1322500
+VTHD0_3_C0_6_SR0_4_PSK 712500 1337500
+VTHD0_3_C0_6_SR0_4_PSK 725000 1337500
+VTHD0_3_C0_6_SR0_4_PSK 737500 1337500
+VTHD0_6_C1_0_SR0_7_PSK 970000 1000000
+VTHD0_6_C1_0_SR0_7_PSK 970000 1070000
+VTHD0_6_C1_0_SR0_7_PSK 970000 1130000
+VTHD0_6_C1_0_SR0_7_PSK 977500 1200000
+VTHD0_6_C1_0_SR0_7_PSK 977500 1265000
+VTHD0_6_C1_0_SR0_7_PSK 665000 1325000
+VTHD0_6_C1_0_SR0_7_PSK 685000 1325000
+VTHD0_6_C1_0_SR0_7_PSK 977500 1327500
+VTHD0_6_C1_0_SR0_7_PSK 812500 1345000
+VTHD0_6_C1_0_SR0_7_PSK 812500 1370000
+VTHD0_6_C1_0_SR0_7_PSK 792500 1385000
+VTHD0_6_C1_0_SR0_7_PSK 855000 1392500
+VTHD0_6_C1_0_SR0_7_PSK 910000 1392500
+VTHD0_6_C1_0_SR0_7_PSK 832500 1420000
+VTHD0_6_C1_0_SR0_7_PSK 635000 1440000
+VTHD0_6_C1_0_SR0_7_PSK 697500 1440000
+VTHD0_6_C1_0_SR0_7_PSK 767500 1440000
+VTHD0_6_C1_0_SR0_7_PSK 865000 1440000
+VTHD0_6_C1_0_SR0_7_PSK 932500 977500
+VTHD0_6_C1_0_SR0_7_PSK 540000 1340000
+VTHD0_6_C1_0_SR0_7_PSK 602500 1340000
+VTHD0_6_C1_0_SR0_7_PSK 540000 1377500
+VTHD0_6_C1_0_SR0_7_PSK 602500 1377500
+VTHD0_6_C1_0_SR0_7_PSK 577500 1410000
+VTHD0_6_C1_0_SR0_7_PSK 250000 40000
+VTHD0_6_C1_0_SR0_7_PSK 340000 40000
+VTHD0_6_C1_0_SR0_7_PSK 440000 40000
+VTHD0_6_C1_0_SR0_7_PSK 540000 37500
+VTHD0_6_C1_0_SR0_7_PSK 630000 40000
+VTHD0_6_C1_0_SR0_7_PSK 290000 80000
+VTHD0_6_C1_0_SR0_7_PSK 390000 80000
+VTHD0_6_C1_0_SR0_7_PSK 490000 80000
+VTHD0_6_C1_0_SR0_7_PSK 590000 80000
+VTHD0_6_C1_0_SR0_7_PSK 250000 110000
+VTHD0_6_C1_0_SR0_7_PSK 340000 110000
+VTHD0_6_C1_0_SR0_7_PSK 440000 110000
+VTHD0_6_C1_0_SR0_7_PSK 540000 110000
+VTHD0_6_C1_0_SR0_7_PSK 630000 110000
+VTHD0_6_C1_0_SR0_7_PSK 20000 120000
+VTHD0_6_C1_0_SR0_7_PSK 120000 120000
+VTHD0_6_C1_0_SR0_7_PSK 190000 120000
+VTHD0_6_C1_0_SR0_7_PSK 440000 157500
+VTHD0_6_C1_0_SR0_7_PSK 490000 160000
+VTHD0_6_C1_0_SR0_7_PSK 590000 160000
+VTHD0_6_C1_0_SR0_7_PSK 70000 180000
+VTHD0_6_C1_0_SR0_7_PSK 150000 180000
+VTHD0_6_C1_0_SR0_7_PSK 195000 180000
+VTHD0_6_C1_0_SR0_7_PSK 455000 172500
+VTHD0_6_C1_0_SR0_7_PSK 440000 172500
+VTHD0_6_C1_0_SR0_7_PSK 540000 190000
+VTHD0_6_C1_0_SR0_7_PSK 630000 182500
+VTHD0_6_C1_0_SR0_7_PSK 160000 222500
+VTHD0_6_C1_0_SR0_7_PSK 242500 215000
+VTHD0_6_C1_0_SR0_7_PSK 317500 215000
+VTHD0_6_C1_0_SR0_7_PSK 397500 215000
+VTHD0_6_C1_0_SR0_7_PSK 492500 220000
+VTHD0_6_C1_0_SR0_7_PSK 590000 220000
+VTHD0_6_C1_0_SR0_7_PSK 20000 230000
+VTHD0_6_C1_0_SR0_7_PSK 120000 240000
+VTHD0_6_C1_0_SR0_7_PSK 195000 232500
+VTHD0_6_C1_0_SR0_7_PSK 20000 300000
+VTHD0_6_C1_0_SR0_7_PSK 70000 300000
+VTHD0_6_C1_0_SR0_7_PSK 120000 300000
+VTHD0_6_C1_0_SR0_7_PSK 587500 317500
+VTHD0_6_C1_0_SR0_7_PSK 675000 317500
+VTHD0_6_C1_0_SR0_7_PSK 20000 370000
+VTHD0_6_C1_0_SR0_7_PSK 107500 365000
+VTHD0_6_C1_0_SR0_7_PSK 587500 392500
+VTHD0_6_C1_0_SR0_7_PSK 675000 392500
+VTHD0_6_C1_0_SR0_7_PSK 20000 440000
+VTHD0_6_C1_0_SR0_7_PSK 60000 440000
+VTHD0_6_C1_0_SR0_7_PSK 587500 472500
+VTHD0_6_C1_0_SR0_7_PSK 675000 472500
+VTHD0_6_C1_0_SR0_7_PSK 20000 520000
+VTHD0_6_C1_0_SR0_7_PSK 110000 520000
+VTHD0_6_C1_0_SR0_7_PSK 670000 572500
+VTHD0_6_C1_0_SR0_7_PSK 655000 572500
+VTHD0_6_C1_0_SR0_7_PSK 710000 572500
+VTHD0_6_C1_0_SR0_7_PSK 20000 590000
+VTHD0_6_C1_0_SR0_7_PSK 60000 590000
+VTHD0_6_C1_0_SR0_7_PSK 562500 580000
+VTHD0_6_C1_0_SR0_7_PSK 610000 580000
+VTHD0_6_C1_0_SR0_7_PSK 210000 620000
+VTHD0_6_C1_0_SR0_7_PSK 595000 615000
+VTHD0_6_C1_0_SR0_7_PSK 610000 615000
+VTHD0_6_C1_0_SR0_7_PSK 20000 650000
+VTHD0_6_C1_0_SR0_7_PSK 130000 670000
+VTHD0_6_C1_0_SR0_7_PSK 190000 670000
+VTHD0_6_C1_0_SR0_7_PSK 260000 670000
+VTHD0_6_C1_0_SR0_7_PSK 130000 730000
+VTHD0_6_C1_0_SR0_7_PSK 190000 730000
+VTHD0_6_C1_0_SR0_7_PSK 242500 730000
+VTHD0_6_C1_0_SR0_7_PSK 652500 730000
+VTHD0_6_C1_0_SR0_7_PSK 770000 727500
+VTHD0_6_C1_0_SR0_7_PSK 580000 765000
+VTHD0_6_C1_0_SR0_7_PSK 605000 765000
+VTHD0_6_C1_0_SR0_7_PSK 690000 770000
+VTHD0_6_C1_0_SR0_7_PSK 725000 760000
+VTHD0_6_C1_0_SR0_7_PSK 845000 790000
+VTHD0_6_C1_0_SR0_7_PSK 862500 792500
+VTHD0_6_C1_0_SR0_7_PSK 932500 827700
+VTHD0_6_C1_0_SR0_7_PSK 577500 872500
+VTHD0_6_C1_0_SR0_7_PSK 612500 872500
+VTHD0_6_C1_0_SR0_7_PSK 670000 872500
+VTHD0_6_C1_0_SR0_7_PSK 932500 877700
+VTHD0_6_C1_0_SR0_7_PSK 680000 902500
+VTHD0_6_C1_0_SR0_7_PSK 577500 920000
+VTHD0_6_C1_0_SR0_7_PSK 612500 920000
+VTHD0_6_C1_0_SR0_7_PSK 660000 917500
+VTHD0_6_C1_0_SR0_7_PSK 680000 917500
+VTHD0_6_C1_0_SR0_7_PSK 640000 932500
+VTHD0_6_C1_0_SR0_7_PSK 680000 932500
+VTHD0_6_C1_0_SR0_7_PSK 932500 927700
+VTHD0_6_C1_0_SR0_7_PSK 577500 970000
+VTHD0_6_C1_0_SR0_7_PSK 612500 970000
+VTHD0_6_C1_0_SR0_7_PSK 640000 957500
+VTHD0_6_C1_0_SR0_7_PSK 780000 967500
+VTHD0_6_C1_0_SR0_7_PSK 645000 982500
+VTHD0_6_C1_0_SR0_7_PSK 645000 1005000
+VTHD0_6_C1_0_SR0_7_PSK 677500 1005000
+VTHD0_6_C1_0_SR0_7_PSK 577500 1020000
+VTHD0_6_C1_0_SR0_7_PSK 620000 1020000
+VTHD0_6_C1_0_SR0_7_PSK 705000 1035000
+VTHD0_6_C1_0_SR0_7_PSK 725000 1035000
+VTHD0_6_C1_0_SR0_7_PSK 745000 1035000
+VTHD0_6_C1_0_SR0_7_PSK 765000 1030000
+VTHD0_6_C1_0_SR0_7_PSK 577500 1070000
+VTHD0_6_C1_0_SR0_7_PSK 645000 1070000
+VTHD0_6_C1_0_SR0_7_PSK 695000 1075000
+VTHD0_6_C1_0_SR0_7_PSK 765000 1075000
+VTHD0_6_C1_0_SR0_7_PSK 745000 1115000
+VTHD0_6_C1_0_SR0_7_PSK 610000 1120000
+VTHD0_6_C1_0_SR0_7_PSK 725000 1155000
+VTHD0_6_C1_0_SR0_7_PSK 577500 1170000
+VTHD0_6_C1_0_SR0_7_PSK 645000 1170000
+VTHD0_6_C1_0_SR0_7_PSK 737500 1180000
+VTHD0_6_C1_0_SR0_7_PSK 610000 1210000
+VTHD0_6_C1_0_SR0_7_PSK 577500 1250000
+VTHD0_6_C1_0_SR0_7_PSK 645000 1250000
+VTHD0_6_C1_0_SR0_7_PSK 610000 1277500
+VTHD0_6_C1_0_SR0_7_PSK 685000 710000
+VTHD0_6_C1_0_SR0_7_PSK 675000 200000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001234
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1477500 570000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001235
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001236
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001238
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001239
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 660000 1020000
+VTHD0_6_C1_0_SR0_7_PSK 660000 982500
+[end netvias]
+[end net]
+
+[start net]
+SIGN00124
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 855000 195000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001240
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001241
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00125
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 785000 195000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00126
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 825000 615000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00127
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 895000 615000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00128
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 785000 615000
+VTHD0_6_C1_0_SR0_7_PSK 800000 615000
+VTHD0_6_C1_0_SR0_7_PSK 800000 630000
+VTHD0_6_C1_0_SR0_7_PSK 785000 630000
+VTHD0_6_C1_0_SR0_7_PSK 785000 645000
+VTHD0_6_C1_0_SR0_7_PSK 800000 645000
+VTHD0_6_C1_0_SR0_7_PSK 785000 660000
+VTHD0_6_C1_0_SR0_7_PSK 800000 660000
+VTHD0_6_C1_0_SR0_7_PSK 847500 667500
+[end netvias]
+[end net]
+
+[start net]
+SIGN001286
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 387500 405000
+[end netvias]
+[end net]
+
+[start net]
+SIGN001287
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001288
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001289
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00129
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 832500 140000
+VTHD0_6_C1_0_SR0_7_PSK 725000 37500
+VTHD0_6_C1_0_SR0_7_PSK 740000 37500
+VTHD0_6_C1_0_SR0_7_PSK 755000 37500
+VTHD0_6_C1_0_SR0_7_PSK 770000 37500
+VTHD0_6_C1_0_SR0_7_PSK 725000 52500
+VTHD0_6_C1_0_SR0_7_PSK 740000 52500
+VTHD0_6_C1_0_SR0_7_PSK 755000 52500
+VTHD0_6_C1_0_SR0_7_PSK 770000 52500
+[end netvias]
+[end net]
+
+[start net]
+SIGN001290
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001299
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00130
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001300
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001301
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001302
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001306
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001307
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001308
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00131
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001311
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN001312
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00134
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 960000 380000
+PTHD1_3_C2_0_SR2_2_PSK 960000 330000
+VTHD0_6_C1_0_SR0_7_PSK 915000 235000
+VTHD0_6_C1_0_SR0_7_PSK 957500 235000
+VTHD0_6_C1_0_SR0_7_PSK 840000 255000
+VTHD0_6_C1_0_SR0_7_PSK 910000 255000
+VTHD0_6_C1_0_SR0_7_PSK 1005000 250000
+VTHD0_6_C1_0_SR0_7_PSK 840000 270000
+VTHD0_6_C1_0_SR0_7_PSK 910000 270000
+VTHD0_6_C1_0_SR0_7_PSK 795000 285000
+VTHD0_6_C1_0_SR0_7_PSK 825000 285000
+VTHD0_6_C1_0_SR0_7_PSK 810000 285000
+VTHD0_6_C1_0_SR0_7_PSK 840000 285000
+VTHD0_6_C1_0_SR0_7_PSK 870000 285000
+VTHD0_6_C1_0_SR0_7_PSK 855000 285000
+VTHD0_6_C1_0_SR0_7_PSK 885000 285000
+VTHD0_6_C1_0_SR0_7_PSK 900000 285000
+VTHD0_6_C1_0_SR0_7_PSK 930000 290000
+VTHD0_6_C1_0_SR0_7_PSK 945000 290000
+VTHD0_6_C1_0_SR0_7_PSK 975000 290000
+VTHD0_6_C1_0_SR0_7_PSK 960000 290000
+VTHD0_6_C1_0_SR0_7_PSK 990000 290000
+VTHD0_6_C1_0_SR0_7_PSK 1005000 290000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00135
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00136
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00137
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00139
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0014
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 227500 405000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00140
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 667500 797500
+VTHD0_3_C0_6_SR0_4_PSK 750000 900000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00145
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00146
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00147
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00148
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 670000 220000
+VTHD0_6_C1_0_SR0_7_PSK 732500 740000
+VTHD0_6_C1_0_SR0_7_PSK 757500 870000
+VTHD0_6_C1_0_SR0_7_PSK 790000 980000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00149
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00150
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00151
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00152
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 746250 888750
+VTHD0_3_C0_6_SR0_4_PSK 832500 845000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00154
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00155
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00156
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00158
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00159
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 932500 952500
+VTHD0_3_C0_6_SR0_4_PSK 732500 900000
+[end netvias]
+[end net]
+
+[start net]
+SIGN0016
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 307500 405000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00160
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 1185000 580000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00161
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 1185000 630000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00167
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00168
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_2_C2_0_SR2_2_PSK 310000 590000
+PTHD1_2_C2_0_SR2_2_PSK 165000 590000
+PTHD1_2_C2_0_SR2_2_PSK 165000 445000
+PTHD2_0_C3_5_SR3_7_PSK 400000 830000
+VTHD0_6_C1_0_SR0_7_PSK 172500 365000
+VTHD0_6_C1_0_SR0_7_PSK 200000 370000
+VTHD0_6_C1_0_SR0_7_PSK 285000 442500
+VTHD0_6_C1_0_SR0_7_PSK 365000 442500
+VTHD0_6_C1_0_SR0_7_PSK 285000 460000
+VTHD0_6_C1_0_SR0_7_PSK 365000 460000
+VTHD0_6_C1_0_SR0_7_PSK 210000 465000
+VTHD0_6_C1_0_SR0_7_PSK 207500 480000
+VTHD0_6_C1_0_SR0_7_PSK 285000 477500
+VTHD0_6_C1_0_SR0_7_PSK 365000 477500
+VTHD0_6_C1_0_SR0_7_PSK 207500 495000
+VTHD0_6_C1_0_SR0_7_PSK 237500 495000
+VTHD0_6_C1_0_SR0_7_PSK 222500 495000
+VTHD0_6_C1_0_SR0_7_PSK 252500 495000
+VTHD0_6_C1_0_SR0_7_PSK 267500 495000
+VTHD0_6_C1_0_SR0_7_PSK 302500 495000
+VTHD0_6_C1_0_SR0_7_PSK 285000 495000
+VTHD0_6_C1_0_SR0_7_PSK 317500 495000
+VTHD0_6_C1_0_SR0_7_PSK 347500 495000
+VTHD0_6_C1_0_SR0_7_PSK 332500 495000
+VTHD0_6_C1_0_SR0_7_PSK 365000 495000
+VTHD0_6_C1_0_SR0_7_PSK 382500 495000
+VTHD0_6_C1_0_SR0_7_PSK 412500 495000
+VTHD0_6_C1_0_SR0_7_PSK 397500 495000
+VTHD0_6_C1_0_SR0_7_PSK 427500 495000
+VTHD0_6_C1_0_SR0_7_PSK 160000 520000
+VTHD0_6_C1_0_SR0_7_PSK 330000 520000
+VTHD0_6_C1_0_SR0_7_PSK 380000 520000
+VTHD0_6_C1_0_SR0_7_PSK 430000 520000
+VTHD0_6_C1_0_SR0_7_PSK 210000 550000
+VTHD0_6_C1_0_SR0_7_PSK 365000 590000
+VTHD0_6_C1_0_SR0_7_PSK 430000 580000
+VTHD0_6_C1_0_SR0_7_PSK 330000 670000
+VTHD0_6_C1_0_SR0_7_PSK 365000 670000
+VTHD0_6_C1_0_SR0_7_PSK 430000 670000
+VTHD0_6_C1_0_SR0_7_PSK 490000 680000
+VTHD0_6_C1_0_SR0_7_PSK 377500 730000
+VTHD0_6_C1_0_SR0_7_PSK 430000 730000
+VTHD0_6_C1_0_SR0_7_PSK 490000 730000
+[end netvias]
+[end net]
+
+[start net]
+SIGN0017
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00174
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C1_6_SR1_8_PSK 1205000 125000
+PTHD1_0_C1_6_SR1_8_PSK 1274200 125000
+PTHD1_3_C2_0_SR2_2_PSK 1185000 330000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00175
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 1317400 210000
+PTHD1_3_C2_0_SR2_2_PSK 1165000 270000
+PTHD1_3_C2_0_SR2_2_PSK 1185000 380000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00177
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD0_8_C3_5_SR3_7_PSK 1385000 210000
+PTHD1_0_C1_6_SR1_8_PSK 1445000 125000
+PTHD1_0_C1_6_SR1_8_PSK 1514200 125000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00179
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD0_8_C3_5_SR3_7_PSK 1385000 270000
+PTHD1_3_C2_0_SR2_2_PSK 1602400 210000
+PTHD1_3_C2_0_SR2_2_PSK 1450000 270000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00181
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00182
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00183
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00184
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00186
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C2_0_SR2_2_PSK 1664250 254400
+PTHD1_0_C2_0_SR2_2_PSK 1741400 254400
+[end netvias]
+[end net]
+
+[start net]
+SIGN00198
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0021
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00210
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1562500 1222500
+VTHD0_3_C0_6_SR0_4_PSK 1550000 1167500
+[end netvias]
+[end net]
+
+[start net]
+SIGN002118
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002119
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00212
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1592500 890000
+VTHD0_3_C0_6_SR0_4_PSK 1615000 957500
+[end netvias]
+[end net]
+
+[start net]
+SIGN002120
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002122
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002124
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002126
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 1640000 615000
+[end netvias]
+[end net]
+
+[start net]
+SIGN002127
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002128
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002129
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00213
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002130
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002131
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002132
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002133
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002134
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002135
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1522500 657500
+VTHD0_3_C0_6_SR0_4_PSK 1492500 700000
+[end netvias]
+[end net]
+
+[start net]
+SIGN002137
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00214
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002140
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 1635000 675000
+VTHD0_6_C1_0_SR0_7_PSK 1555000 662500
+[end netvias]
+[end net]
+
+[start net]
+SIGN002141
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002143
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 1550000 575000
+[end netvias]
+[end net]
+
+[start net]
+SIGN002147
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002148
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002149
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00215
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002152
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002155
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002158
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002159
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1632500 1360000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00216
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002161
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1760000 1395000
+VTHD0_3_C0_6_SR0_4_PSK 1682500 1397500
+[end netvias]
+[end net]
+
+[start net]
+SIGN002169
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1707500 1412500
+VTHD0_3_C0_6_SR0_4_PSK 1797500 1410000
+[end netvias]
+[end net]
+
+[start net]
+SIGN00217
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002171
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002172
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_3_C0_6_SR0_4_PSK 1780000 1402500
+VTHD0_3_C0_6_SR0_4_PSK 1695000 1402500
+[end netvias]
+[end net]
+
+[start net]
+SIGN002175
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002177
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002186
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+VTHD0_6_C1_0_SR0_7_PSK 1740000 1420000
+VTHD0_6_C1_0_SR0_7_PSK 1630000 1435000
+VTHD0_6_C1_0_SR0_7_PSK 1580000 1430000
+VTHD0_6_C1_0_SR0_7_PSK 1480000 1422500
+[end netvias]
+[end net]
+
+[start net]
+SIGN002187
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN002191
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0022
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00220
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0023
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00238
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0024
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00240
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00241
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0025
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0026
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN0027
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+SIGN00283
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+TX_HV_300
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C1_6_SR1_8_PSK 1325000 125000
+PTHD1_0_C1_6_SR1_8_PSK 1394200 125000
+PTHD1_3_C2_0_SR2_2_PSK 1317400 270000
+PTHD1_3_C2_0_SR2_2_PSK 1450000 210000
+PTHD1_7_C2_5_SR2_7_PSK 1791000 245100
+[end netvias]
+[end net]
+
+[start net]
+TX_HV_530
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C1_6_SR1_8_PSK 1565000 125000
+PTHD1_0_C2_0_SR2_2_PSK 1664250 102000
+PTHD1_3_C2_0_SR2_2_PSK 1602400 270000
+PTHD1_7_C2_5_SR2_7_PSK 1791000 165900
+[end netvias]
+[end net]
+
+[start net]
+TX_HV_OC
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_0_C1_6_SR1_8_PSK 1154200 125000
+PTHD1_0_C2_0_SR2_2_PSK 1085000 285000
+PTHD1_3_C2_0_SR2_2_PSK 1165000 210000
+VTHD0_6_C1_0_SR0_7_PSK 1055000 667500
+[end netvias]
+[end net]
+
+[start net]
+Vref
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+[end netvias]
+[end net]
+
+[start net]
+ZUKEN_DUMMY
+[start bondwires]
+[end bondwires]
+[start solderballs]
+[end solderballs]
+[start solderbumps]
+[end solderbumps]
+[start netvias]
+PTHD1_3_C2_0_SR2_2_PSK 510000 525000
+PTHD1_3_C2_0_SR2_2_PSK 510000 275000
+PTHD1_3_C2_0_SR2_2_PSK 730000 275000
+[end netvias]
+[end net]
+
+[start diestacks]
+[end diestacks]

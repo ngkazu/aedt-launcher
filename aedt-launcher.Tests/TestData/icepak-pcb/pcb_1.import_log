@@ -1,0 +1,25 @@
+Icepak version: 24.2 
+ECAD Import version: "notset" May 13 2024
+Import filename: D:/Support/MyData/ECAD_data/ANF/V2_03p9607_00_ZUKEN.anf
+Check out license for Icepak
+Begin ECAD conversion...
+Set ECADTranslator paths...
+anstranslatorpath: C:/Program Files/ANSYS Inc/v242/Icepak/bin//../icepak24.2/../../Electronics/Win64
+Converting ANF to EDB...
+Copying file D:/Support/MyData/ECAD_data/ANF/V2_03p9607_00_ZUKEN.anf to C:\Users\knagasak\AppData\Local\Temp\V2_03p9607_00_ZUKEN.anf
+EDB directory: C:\Users\knagasak\AppData\Local\Temp\322b-b9be-6742-2f20.aedb
+Finished converting ANF to EDB
+Converting EDB to ICB...
+Reading EDB: C:\Users\knagasak\AppData\Local\Temp\322b-b9be-6742-2f20.aedb
+Finished converting EDB to ICB
+Converting ICB to BOOL and INFO files...
+Reading ICB File: D:/+Projects/repos/aedt-launcher/aedt-launcher.Tests/TestData/icepak-pcb/pcb_1.icb
+Finished reading ICB file
+  noBooleanization = FALSE
+  settings: sliver 0.015 smooth 0 spike 0
+  Polygons in 7878 out 571
+
+Finished converting ICB to BOOL and INFO files
+Check in license for Icepak
+Clean up temporary files
+Finished ECAD file conversion

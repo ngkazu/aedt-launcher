@@ -1,0 +1,4 @@
+opening {cabinet_default_side_maxx} {body} 3
+block {block.1} {body} 1
+domain {cabinet.1} {body} 0
+opening {cabinet_default_side_minx} {body} 2

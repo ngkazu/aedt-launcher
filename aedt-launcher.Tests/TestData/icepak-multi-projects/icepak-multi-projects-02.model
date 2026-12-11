@@ -1,0 +1,57 @@
+#@ Ansys Icepak 24.2 model file encoding::identity.1031 Fri Dec 11 04:05:31 GMT 2026
+
+object domain cabinet.1
+Il!!t/XOxaaLH._EP4(W}4B\qq
+Il!!g,?>qNZDL~l9>xiOy(
+Il!!a,8+cN_'Ew`#;uVPj:A<SZ="@vi$
+Il!!}HQZ&fh`b?lNXZ1wQVyo>$sOc7{SvA+/?qh"$$ZFd3.RsC>(O_`ewnuId$rEB5,%H]bQ{gg3c3kJ_J4%
+Il!!e"B2v`L*J|
+Il!!a{E<eNN95'[=8rtHj3/
+Il!!g,7HqNZDL~l9>xiOy(
+Il!!1Kq^$-xcsB&e[B7/e
+Il!!0Npa&v~emQ([jUC>
+end object
+
+object block block.1
+Il!!5\rt,/3*>
+Il!!a{E<eNN95'[=8rtHj3/
+Il!!d}?<YWB<R'OF> dLl
+Il!!a,8+cN_'Ew`#;uVPj:A<SZ="@vi$
+Il!!}HQZ&fh`b?lNXZ1wQd}o>4(^$[A\d2~g.Uzp"4$r}\<lbS;><aEXnh W/R>Xp[>)Fmtj2wp@r4oBF;en8Y}i3]h<a0oP94&!RZ
+Il!!e"B2v`L*J|
+Il!!2Prc(x!goS*]lWEB
+Il!!2Lr_%.ydtC'f\C80g
+Il!!t/XOxaaLH._EP4(W}4B\qq
+end object
+
+object opening cabinet_default_side_minx
+Il!!n*FI_i]7F's8>1g[
+Il!!1`u^&~/%
+Il!!d~H?hQQ<8*^@;uwT}~5
+Il!!d/;.fQb*Hzc&>xYSm=D?V]@%L*U*
+Il!!}HQZ&fh`b?lNXZ1wQVyo>$sOc7{SvA+.?qh"$$ZFd3.RrC>(O_`ewnuId$rEB5,%F]b`#mjH\-vDGN 8N[l\ Zs;Z7uE?L"5@\RMwa\Ff3haUZ.$4AMTt%wpoOlRE.zq5Ve ,&hG]1xMJ5#};pf
+Il!!e"B2v`L*J|
+Il!!3Qsd)y"hpT+^mXFD
+Il!!0at]%}.#
+Il!!1``g*%tZ%s
+Il!!3Ms`&/zeuD(g]D91i
+Il!!1Nq^(w&Yq[ube\U
+Il!!e I@iRR=9~P6A%xJ{$7
+Il!!0`t]%}.#
+Il!!1VnX*}~ajW)lVJ4s>Pv#R
+end object
+
+object opening cabinet_default_side_maxx
+Il!!1`u^&~/%
+Il!!d~H?hQQ<8*^@;uwT}~5
+Il!!d/;.fQb*Hzc&>xYSm=D?V]@%L*U*
+Il!!}HQZ&fh`b?lNXZ1wRVyo>$sOc7{SvA+/?qh"$$ZFd3.RrC>(O_`ewnuId$rEB5,%F]b`#mjH\-vDGN 8N[l\ Zs;Z7uE?L"5@\RMwa\Ff3haUZ.$4AMTt%wpoOlRE.zq5Ve ,&hG]1xMJ5#};pf
+Il!!e"B2v`L*J|
+Il!!4Rte*z#iqU,_nYGF
+Il!!0at]%}.#
+Il!!4Nta'0{fvE)h^E:2k
+Il!!e I@iRR=9~P6A%xJ{$7
+Il!!0`t]%}.#
+Il!!1VnX*}~ajW)lVJ4s>Pv#R
+end object
+
