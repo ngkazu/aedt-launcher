@@ -55,6 +55,7 @@
     <Resource Include="Images\032.ico" />
     <Resource Include="Images\about.jpg" />
     <Resource Include="Images\aedt_launcher.ico" />
+    <Resource Include="Images\aedt_launcher.png" />
     <Resource Include="Images\title.png" />
   </ItemGroup>
   <ItemGroup>

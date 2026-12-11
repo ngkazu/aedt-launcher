@@ -33,7 +33,7 @@
                 <ColumnDefinition Width="94" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Image Source="Images/about.jpg"
+            <Image Source="Images/aedt_launcher.png"
                    Width="86"
                    Height="86"
                    Stretch="Uniform"
