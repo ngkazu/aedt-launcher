@@ -12,7 +12,29 @@
     <Window.InputBindings>
         <KeyBinding Key="F1" Command="{x:Static local:MainWindow.AboutCommand}"/>
     </Window.InputBindings>
-    <Grid Margin="10,8,10,0">
+    <DockPanel>
+        <StatusBar x:Name="statusBar" DockPanel.Dock="Bottom" Height="22" Padding="0" FontSize="12">
+            <StatusBarItem DockPanel.Dock="Right" Padding="0">
+                <Button x:Name="button_Settings" Click="button_Settings_Click" ToolTip="Settings" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="8,0" MinHeight="22">
+                    <Button.Content>
+                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="11"/>
+                    </Button.Content>
+                    <Button.ContextMenu>
+                        <ContextMenu Placement="Top">
+                            <MenuItem Header="System" Tag="System" IsCheckable="True" Click="themeMenuItem_Click"/>
+                            <MenuItem Header="Light" Tag="Light" IsCheckable="True" Click="themeMenuItem_Click"/>
+                            <MenuItem Header="Dark" Tag="Dark" IsCheckable="True" Click="themeMenuItem_Click"/>
+                            <Separator/>
+                            <MenuItem Header="About" Command="{x:Static local:MainWindow.AboutCommand}" InputGestureText="F1"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+            </StatusBarItem>
+            <StatusBarItem Padding="8,0">
+                <TextBlock x:Name="textBlock_Status"/>
+            </StatusBarItem>
+        </StatusBar>
+    <Grid Margin="10,8,10,10">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
@@ -24,25 +46,19 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Label x:Name="label_Filename" Content="File Name:" Grid.Row="0" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
         <ComboBox x:Name="comboBox_Filename" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" IsEditable="False" Margin="0,2" VerticalContentAlignment="Center" DisplayMemberPath="FileName" SelectionChanged="comboBox_Filename_SelectionChanged"/>
 
         <Label x:Name="label_Type" Content="Type:" Grid.Row="1" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
-        <TextBox x:Name="textBox_Type" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
+        <TextBox x:Name="textBox_Type" Grid.Row="1" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
 
         <Label x:Name="label_Version" Content="Version:" Grid.Row="2" Grid.Column="0" VerticalContentAlignment="Center" Margin="0,2"/>
         <TextBox x:Name="textBox_Version" Grid.Row="2" Grid.Column="1" Margin="0,2" VerticalContentAlignment="Center" TextWrapping="Wrap" Text=""/>
         <ComboBox x:Name="comboBox_Version" Grid.Row="2" Grid.Column="2" Margin="8,2,0,2" MinWidth="100" VerticalContentAlignment="Center" DisplayMemberPath="Display"/>
         <Button x:Name="button_Extract" Content="Extract" Grid.Row="2" Grid.Column="3" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Extract_Click"/>
         <Button x:Name="button_Launch" Content="Launch" Grid.Row="2" Grid.Column="4" Margin="8,2,0,2" MinWidth="75" Padding="10,0" Click="button_Launch_Click"/>
-
-        <StatusBar x:Name="statusBar" Grid.Row="3" Grid.ColumnSpan="5" Margin="0,6,0,0">
-            <StatusBarItem>
-                <TextBlock x:Name="textBlock_Status"/>
-            </StatusBarItem>
-        </StatusBar>
     </Grid>
+    </DockPanel>
 </Window>

@@ -138,6 +138,38 @@ namespace aedt_launcher
             }
         }
 
+#pragma warning disable WPF0001 // ThemeMode is marked as evaluation-only in .NET 10.
+        private void button_Settings_Click(object sender, RoutedEventArgs e)
+        {
+            var button = (Button)sender;
+            var menu = button.ContextMenu;
+            if (menu is null)
+            {
+                return;
+            }
+
+            foreach (MenuItem item in menu.Items.OfType<MenuItem>().Where(m => m.IsCheckable))
+            {
+                item.IsChecked = ParseTheme(item.Tag as string) == Application.Current.ThemeMode;
+            }
+
+            menu.PlacementTarget = button;
+            menu.IsOpen = true;
+        }
+
+        private void themeMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.ThemeMode = ParseTheme((sender as MenuItem)?.Tag as string);
+        }
+
+        private static ThemeMode ParseTheme(string? tag) => tag switch
+        {
+            "Light" => ThemeMode.Light,
+            "Dark" => ThemeMode.Dark,
+            _ => ThemeMode.System,
+        };
+#pragma warning restore WPF0001
+
         private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             new AboutWindow { Owner = this }.ShowDialog();
