@@ -38,4 +38,12 @@
   - ロゴの表示を確認し、必要なら差し替えるか、空白の扱いを決める。
 - 終了フラグ: [ ]
 
+## Classic Icepak プロジェクトフォルダの D&D 時に、ソリューションIDから tzr を作成する (#48)
 
+- 場所: Icepak プロジェクトフォルダの D&D 処理（現在は Icepak の起動のみ）
+- 内容: ソリューションIDを選択して tzr ファイル（実体は tgz）を作成する。
+  - 通常の tzr の構成: `model` / `problem` / `job` / `image.ppm`（あれば）/ `materials_from_libraries`（あれば）/ `*.bool`（あれば）/ `*.info`（あれば）
+  - ソリューションID（結果ファイル群）があると `<ソリューションID>.model` と `<ソリューションID>.problem` が存在する。
+- 対応案: 選択したソリューションIDの `<ID>.model` / `<ID>.problem` を `model` / `problem` に名前を変更して tzr を作成する（元ファイルは変更しない）。
+- テストデータ: `aedt-launcher.Tests/TestData/icepak-multi-projects/`、`icepak-pcb/`
+- 終了フラグ: [ ]
