@@ -21,9 +21,11 @@
                     </Button.Content>
                     <Button.ContextMenu>
                         <ContextMenu Placement="Top">
-                            <MenuItem Header="System" Tag="System" IsCheckable="True" Click="themeMenuItem_Click"/>
-                            <MenuItem Header="Light" Tag="Light" IsCheckable="True" Click="themeMenuItem_Click"/>
-                            <MenuItem Header="Dark" Tag="Dark" IsCheckable="True" Click="themeMenuItem_Click"/>
+                            <MenuItem Header="Theme">
+                                <MenuItem Header="System" Tag="System" IsCheckable="True" Click="themeMenuItem_Click"/>
+                                <MenuItem Header="Light" Tag="Light" IsCheckable="True" Click="themeMenuItem_Click"/>
+                                <MenuItem Header="Dark" Tag="Dark" IsCheckable="True" Click="themeMenuItem_Click"/>
+                            </MenuItem>
                             <Separator/>
                             <MenuItem Header="About" Command="{x:Static local:MainWindow.AboutCommand}" InputGestureText="F1"/>
                         </ContextMenu>

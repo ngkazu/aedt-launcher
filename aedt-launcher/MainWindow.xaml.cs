@@ -148,9 +148,13 @@ namespace aedt_launcher
                 return;
             }
 
-            foreach (MenuItem item in menu.Items.OfType<MenuItem>().Where(m => m.IsCheckable))
+            var themeMenu = menu.Items.OfType<MenuItem>().FirstOrDefault(m => m.Header as string == "Theme");
+            if (themeMenu is not null)
             {
-                item.IsChecked = ParseTheme(item.Tag as string) == Application.Current.ThemeMode;
+                foreach (MenuItem item in themeMenu.Items.OfType<MenuItem>())
+                {
+                    item.IsChecked = ParseTheme(item.Tag as string) == Application.Current.ThemeMode;
+                }
             }
 
             menu.PlacementTarget = button;
