@@ -38,19 +38,3 @@
 - テストデータ: `aedt-launcher.Tests/TestData/icepak-multi-projects/`、`icepak-pcb/`
 - 終了フラグ: [ ]
 
-## 新しいバージョンの確認機能（Update）(#54)
-
-- 場所: 起動時（`MainWindow.xaml.cs` の `Window_Loaded`）と、ステータスバーの設定メニュー「Check for updates」。現在のバージョンは `aedt-launcher.csproj` の `<Version>` から取得する。
-- 内容: GitHub の最新リリースを確認し、現在のバージョンより新しければ通知する。
-- 実装方針（決定事項）:
-  - 確認は起動時と設定メニューの「Check for updates」の 2 つ。About 画面にはボタンを置かない。
-  - 設定ファイルや最終確認時刻は保存しない（余計なファイルを作らない）。そのため 24 時間スキップと起動時のオン/オフ設定は行わない。
-  - `GET https://api.github.com/repos/ngkazu/aedt-launcher/releases/latest` の `tag_name`（先頭の `v` を除く）と現在のバージョンを `System.Version` で比較する。
-  - 起動時の確認は非同期で行い、起動は待たせない（`.Result` / `.Wait()` を使わない）。
-  - 新しいバージョンがあれば、ステータスバーに表示する。表示をクリックするとリリースページ（`html_url`）を開く。
-  - 通信のタイムアウトは 10 秒に設定する。
-  - 失敗時の扱い: オフライン・タイムアウト・404・403 / 429 などはすべて「確認できなかった」として扱う。起動時は何も表示せず、設定メニューからの確認では「Could not check for updates.」を表示する。
-  - 最新の場合: 設定メニューからの確認では「This is the latest version (vX.X.X).」を表示する。新しいバージョンがある場合は、ステータスバーに「Update available: vX.X.X」を表示する。
-  - リポジトリは公開が前提。
-- 終了フラグ: [x]
-
