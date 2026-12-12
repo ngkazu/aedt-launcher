@@ -26,6 +26,7 @@
                                 <MenuItem Header="Light" Tag="Light" IsCheckable="True" Click="themeMenuItem_Click"/>
                                 <MenuItem Header="Dark" Tag="Dark" IsCheckable="True" Click="themeMenuItem_Click"/>
                             </MenuItem>
+                            <MenuItem Header="Check for updates" Click="checkUpdatesMenuItem_Click"/>
                             <Separator/>
                             <MenuItem Header="About" Command="{x:Static local:MainWindow.AboutCommand}" InputGestureText="F1"/>
                         </ContextMenu>
@@ -34,6 +35,13 @@
             </StatusBarItem>
             <StatusBarItem Padding="8,0">
                 <TextBlock x:Name="textBlock_Status"/>
+            </StatusBarItem>
+            <StatusBarItem Padding="8,0">
+                <TextBlock x:Name="textBlock_Update" Visibility="Collapsed">
+                    <Hyperlink Click="updateLink_Click">
+                        <Run x:Name="run_Update"/>
+                    </Hyperlink>
+                </TextBlock>
             </StatusBarItem>
         </StatusBar>
     <Grid Margin="10,8,10,10">
