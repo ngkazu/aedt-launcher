@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>aedt_launcher</RootNamespace>
     <AssemblyName>aedt-launcher</AssemblyName>
-    <Version>0.2.4</Version>
+    <Version>0.2.5</Version>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
     <ApplicationIcon>Images\aedt_launcher.ico</ApplicationIcon>
