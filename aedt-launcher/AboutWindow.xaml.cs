@@ -15,7 +15,7 @@ namespace aedt_launcher
             this.buildDateText.Text = $"{GetBuildMetadata("BuildDate")} UTC";
         }
 
-        private static string GetBuildMetadata(string key)
+        internal static string GetBuildMetadata(string key)
         {
             string? value = typeof(AboutWindow).Assembly
                 .GetCustomAttributes<AssemblyMetadataAttribute>()
