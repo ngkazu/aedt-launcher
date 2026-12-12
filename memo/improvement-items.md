@@ -24,3 +24,14 @@
 - テストデータ: `aedt-launcher.Tests/TestData/icepak-multi-projects/`、`icepak-pcb/`
 - 終了フラグ: [ ]
 
+## 新しいバージョンの確認機能（Update）(検討事項)
+
+- 場所: About 画面（`AboutWindow.xaml.cs`）。現在のバージョンは `aedt-launcher.csproj` の `<Version>` から取得する。
+- 内容: GitHub の最新リリースを確認し、現在のバージョンより新しければ通知する。
+- 対応案:
+  - `GET https://api.github.com/repos/ngkazu/aedt-launcher/releases/latest` の `tag_name` と現在のバージョンを比較する。
+  - 新しいバージョンがあればリリースページ（`html_url`）を開く。
+  - 未認証 API は 1 時間あたり 60 回の制限があるため、ボタン押下時のみ確認する。
+  - リポジトリは公開が前提。通信失敗時は確認できなかった旨を表示し、起動は妨げない。
+- 終了フラグ: [ ]
+
