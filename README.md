@@ -81,28 +81,6 @@ The output folder contains `aedt-launcher.exe`. Environment variables are read f
 
 The target machine needs the .NET 10 Desktop Runtime. Add `--self-contained true` to bundle the runtime instead (larger output).
 
-## Build
-
-- .NET 10 (`net10.0-windows`)
-- Build with Visual Studio or `dotnet build`.
-
-```powershell
-dotnet build .\aedt-launcher\aedt-launcher.csproj -c Release
-```
-
-### Single-file publish
-
-To distribute the launcher as a single executable with its dependencies embedded, use `dotnet publish`.
-
-```powershell
-dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self-contained false `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Platform=x64 -o .\publish
-```
-
-The output folder contains `aedt-launcher.exe`. Environment variables are read from the system, so no config file needs to be edited.
-
-The target machine needs the .NET 10 Desktop Runtime. Add `--self-contained true` to bundle the runtime instead (larger output).
-
 ## Dependencies
 
 - [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12 (used to read and extract Tar / GZip archives)

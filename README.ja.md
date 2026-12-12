@@ -81,28 +81,6 @@ dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self
 
 実行先には .NET 10 Desktop Runtime が必要です。ランタイムを同梱する場合は `--self-contained true` を指定します（出力サイズは大きくなります）。
 
-## ビルド
-
-- .NET 10（`net10.0-windows`）
-- Visual Studio または `dotnet build` でビルドできます。
-
-```powershell
-dotnet build .\aedt-launcher\aedt-launcher.csproj -c Release
-```
-
-### 単一ファイルとしての発行
-
-依存 DLL をまとめた単一の実行ファイルとして配布するには、`dotnet publish` を使います。
-
-```powershell
-dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self-contained false `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Platform=x64 -o .\publish
-```
-
-出力フォルダには `aedt-launcher.exe` が作られます。環境変数はシステムから取得するため、設定ファイルを編集する必要はありません。
-
-実行先には .NET 10 Desktop Runtime が必要です。ランタイムを同梱する場合は `--self-contained true` を指定します（出力サイズは大きくなります）。
-
 ## 依存パッケージ
 
 - [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12（Tar / GZip の読み取りと展開に使用）
