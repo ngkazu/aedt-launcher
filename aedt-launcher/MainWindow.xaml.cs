@@ -116,12 +116,12 @@ namespace aedt_launcher
             e.Handled = true;
         }
 
-        private void button_Extract_Click(object sender, RoutedEventArgs e)
+        private void button_Unpack_Click(object sender, RoutedEventArgs e)
         {
             FileClass? file = SelectedFile;
             if (file == null) return;
 
-            file.Extract();
+            file.Unpack();
             ShowFile(file);
         }
 
@@ -222,7 +222,7 @@ namespace aedt_launcher
             {
                 this.grid_EmptyHint.Visibility = Visibility.Visible;
                 this.grid_Actions.Visibility = Visibility.Collapsed;
-                this.expander_CreateTzr.Visibility = Visibility.Collapsed;
+                this.expander_PackTzr.Visibility = Visibility.Collapsed;
                 this.comboBox_Version.ItemsSource = null;
                 this.comboBox_Version.IsEnabled = false;
                 this.comboBox_Version.ToolTip = null;
@@ -238,7 +238,7 @@ namespace aedt_launcher
                 FileKind.None => "Unsupported file or folder",
                 _ => string.Empty,
             };
-            this.button_Extract.Visibility = file.FileType == FileKind.IcepakPackfile
+            this.button_Unpack.Visibility = file.FileType == FileKind.IcepakPackfile
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             UpdateFileBadge(file);
@@ -352,7 +352,7 @@ namespace aedt_launcher
         private void ShowPackager(FileClass file)
         {
             bool visible = file.FileType == FileKind.Icepak;
-            this.expander_CreateTzr.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            this.expander_PackTzr.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
             if (!visible) return;
 
             IReadOnlyList<string> ids = IcepakPackager.GetSolutionIds(file.FileName);
@@ -391,7 +391,7 @@ namespace aedt_launcher
             this.textBlock_Output.ToolTip = output;
         }
 
-        private void button_CreateTzr_Click(object sender, RoutedEventArgs e)
+        private void button_PackTzr_Click(object sender, RoutedEventArgs e)
         {
             if (SelectedFile is not { FileType: FileKind.Icepak } file
                 || this.comboBox_SolutionId.SelectedItem is not string solutionId)
@@ -401,40 +401,40 @@ namespace aedt_launcher
 
             try
             {
-                IReadOnlyList<string> outputs = IcepakPackager.Create(file.FileName, solutionId);
+                IReadOnlyList<string> outputs = IcepakPackager.Pack(file.FileName, solutionId);
                 this.textBlock_Status.Text = outputs.Count == 1
-                    ? $"Created: {Path.GetFileName(outputs[0])}"
-                    : $"Created {outputs.Count} tzr files.";
+                    ? $"Packed: {Path.GetFileName(outputs[0])}"
+                    : $"Packed {outputs.Count} tzr files.";
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
-                this.textBlock_Status.Text = $"Failed to create tzr: {ex.Message}";
+                this.textBlock_Status.Text = $"Failed to pack tzr: {ex.Message}";
             }
         }
 
-        private void expander_CreateTzr_Loaded(object sender, RoutedEventArgs e)
+        private void expander_PackTzr_Loaded(object sender, RoutedEventArgs e)
         {
             UpdateExpanderChevron();
         }
 
-        private void expander_CreateTzr_Expanded(object sender, RoutedEventArgs e)
+        private void expander_PackTzr_Expanded(object sender, RoutedEventArgs e)
         {
             UpdateExpanderChevron();
         }
 
-        private void expander_CreateTzr_Collapsed(object sender, RoutedEventArgs e)
+        private void expander_PackTzr_Collapsed(object sender, RoutedEventArgs e)
         {
             UpdateExpanderChevron();
         }
 
         private void UpdateExpanderChevron()
         {
-            if (FindNamedVisualChild<System.Windows.Shapes.Path>(expander_CreateTzr, "arrow") is not { } arrow)
+            if (FindNamedVisualChild<System.Windows.Shapes.Path>(expander_PackTzr, "arrow") is not { } arrow)
             {
                 return;
             }
 
-            arrow.RenderTransform = new RotateTransform(expander_CreateTzr.IsExpanded ? 180 : 0, 4, 4);
+            arrow.RenderTransform = new RotateTransform(expander_PackTzr.IsExpanded ? 180 : 0, 4, 4);
         }
 
         private static T? FindNamedVisualChild<T>(DependencyObject parent, string name) where T : FrameworkElement

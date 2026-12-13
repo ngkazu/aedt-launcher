@@ -180,14 +180,14 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void Extract_NonGzipTgz_SetsTypeToError()
+        public void Unpack_NonGzipTgz_SetsTypeToError()
         {
             string path = Path.Combine(tempDir, "broken.tgz");
             File.WriteAllText(path, "not a gzip file");
 
             var file = new FileClass();
             file.CheckFile(path);
-            file.Extract();
+            file.Unpack();
 
             Assert.Equal(FileKind.Error, file.FileType);
         }
@@ -277,7 +277,7 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void Create_SolutionPackfile_RenamesModelAndProblemWithoutChangingSources()
+        public void Pack_SolutionPackfile_RenamesModelAndProblemWithoutChangingSources()
         {
             string dir = Path.Combine(tempDir, "project");
             Directory.CreateDirectory(dir);
@@ -289,7 +289,7 @@ namespace aedt_launcher.Tests
             File.WriteAllText(Path.Combine(dir, "mesh.bool"), "bool-data");
             File.WriteAllText(Path.Combine(dir, "notes.txt"), "excluded");
 
-            string output = Assert.Single(IcepakPackager.Create(dir, "solution"));
+            string output = Assert.Single(IcepakPackager.Pack(dir, "solution"));
 
             Assert.Equal(Path.Combine(tempDir, "project_solution.tzr"), output);
             Assert.Equal("solution-model", File.ReadAllText(Path.Combine(dir, "solution.model")));
@@ -303,7 +303,7 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void Create_All_CreatesMainAndEachPairedSolution()
+        public void Pack_All_CreatesMainAndEachPairedSolution()
         {
             string dir = Path.Combine(tempDir, "project");
             Directory.CreateDirectory(dir);
@@ -314,7 +314,7 @@ namespace aedt_launcher.Tests
             File.WriteAllText(Path.Combine(dir, "b.model"), "b-model");
             File.WriteAllText(Path.Combine(dir, "b.problem"), "b-problem");
 
-            string[] outputs = IcepakPackager.Create(dir, IcepakPackager.All).ToArray();
+            string[] outputs = IcepakPackager.Pack(dir, IcepakPackager.All).ToArray();
 
             Assert.Equal(new[]
             {

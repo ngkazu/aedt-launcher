@@ -139,13 +139,13 @@
                           VerticalContentAlignment="Center"
                           DisplayMemberPath="Display"
                           IsEnabled="False"/>
-                <Button x:Name="button_Extract"
+                <Button x:Name="button_Unpack"
                         Grid.Column="2"
                         Width="34"
                         Height="28"
                         Margin="0,0,8,0"
-                        Click="button_Extract_Click"
-                        ToolTip="Extract"
+                        Click="button_Unpack_Click"
+                        ToolTip="Unpack"
                         Visibility="Collapsed">
                     <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets"/>
                 </Button>
@@ -159,14 +159,14 @@
                         IsEnabled="False"/>
             </Grid>
 
-            <Expander x:Name="expander_CreateTzr"
-                      Header="Create tzr"
+            <Expander x:Name="expander_PackTzr"
+                      Header="Pack tzr"
                       Margin="0,8,0,0"
                       Visibility="Collapsed"
                       IsExpanded="False"
-                      Loaded="expander_CreateTzr_Loaded"
-                      Expanded="expander_CreateTzr_Expanded"
-                      Collapsed="expander_CreateTzr_Collapsed">
+                      Loaded="expander_PackTzr_Loaded"
+                      Expanded="expander_PackTzr_Expanded"
+                      Collapsed="expander_PackTzr_Collapsed">
                 <Grid Margin="8,8,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -197,9 +197,8 @@
                             Width="42"
                             VerticalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
-                            Click="button_CreateTzr_Click"
-                            ToolTip="Create">
-                        <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets"/>
+                            Click="button_PackTzr_Click"
+                            ToolTip="Pack">                        <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets"/>
                     </Button>
                 </Grid>
             </Expander>

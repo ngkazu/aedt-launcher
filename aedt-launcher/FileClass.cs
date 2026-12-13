@@ -20,7 +20,7 @@ namespace aedt_launcher
         SIwaveArchive
     }
 
-    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsExtracted)
+    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked)
     {
         public static DetectedFile None(string fileName) => new(fileName, FileKind.None, "None", "None", false);
     }
@@ -66,7 +66,7 @@ namespace aedt_launcher
 
         public bool HasKnownDisplayVersion => FileReleaseVersion is not null;
 
-        public void Extract()
+        public void Unpack()
         {
             string folder = Path.GetDirectoryName(_detected.FileName) ?? string.Empty;
 
@@ -77,7 +77,7 @@ namespace aedt_launcher
                 {
                     reader.WriteAllToDirectory(folder, new ExtractionOptions { ExtractFullPath = true, Overwrite = true });
                 }
-                _detected = _detected with { IsExtracted = true };
+                _detected = _detected with { IsUnpacked = true };
             }
             catch (Exception ex) when (FileDetector.IsParseException(ex))
             {
@@ -100,7 +100,7 @@ namespace aedt_launcher
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.IcepakPackfile:
-                    if (!_detected.IsExtracted) Extract();
+                    if (!_detected.IsUnpacked) Unpack();
                     if (_detected.FileType == FileKind.Error) return _detected.FileVersion;
                     myPath = _detected.FilePath;
                     break;

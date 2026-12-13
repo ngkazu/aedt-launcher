@@ -36,16 +36,16 @@ namespace aedt_launcher
             return Path.Combine(parent, $"{folderName}_{solutionId}.tzr");
         }
 
-        public static IReadOnlyList<string> Create(string directory, string selection)
+        public static IReadOnlyList<string> Pack(string directory, string selection)
         {
             string[] solutionIds = selection == All
                 ? new[] { Main }.Concat(GetSolutionIds(directory)).ToArray()
                 : new[] { selection };
 
-            return solutionIds.Select(id => CreateOne(directory, id)).ToList();
+            return solutionIds.Select(id => PackOne(directory, id)).ToList();
         }
 
-        private static string CreateOne(string directory, string solutionId)
+        private static string PackOne(string directory, string solutionId)
         {
             string folderName = GetFolderName(directory);
             string outputPath = GetOutputPath(directory, solutionId);
