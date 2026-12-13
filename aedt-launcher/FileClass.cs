@@ -20,7 +20,7 @@ namespace aedt_launcher
         SIwaveArchive
     }
 
-    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsExtracted)
+    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked)
     {
         public static DetectedFile None(string fileName) => new(fileName, FileKind.None, "None", "None", false);
     }
@@ -41,6 +41,9 @@ namespace aedt_launcher
 
         public string FileName => _detected.FileName;
 
+        // The editable ComboBox uses ToString() for its text when an item is selected.
+        public override string ToString() => FileName;
+
         public FileKind FileType => _detected.FileType;
 
         public ReleaseVersion? FileReleaseVersion => ReleaseVersion.Parse(_detected.FileVersion);
@@ -51,18 +54,19 @@ namespace aedt_launcher
         public static string GetTypeName(FileKind kind) => kind switch
         {
             FileKind.Error => "Error",
-            FileKind.Icepak => "ICEPAK",
-            FileKind.IcepakPackfile => "ICEPAK Packfile",
+            FileKind.Icepak or FileKind.IcepakPackfile => "Classic Icepak",
             FileKind.Aedt => "AEDT",
-            FileKind.AedtArchive => "AEDT Archive File",
+            FileKind.AedtArchive => "AEDT",
             FileKind.SIwave => "SIwave",
-            FileKind.SIwaveArchive => "SIwave Archive File",
+            FileKind.SIwaveArchive => "SIwave",
             _ => "None",
         };
 
         public string FileVersion => _detected.FileVersion;
 
-        public void Extract()
+        public bool HasKnownDisplayVersion => FileReleaseVersion is not null;
+
+        public void Unpack()
         {
             string folder = Path.GetDirectoryName(_detected.FileName) ?? string.Empty;
 
@@ -73,7 +77,7 @@ namespace aedt_launcher
                 {
                     reader.WriteAllToDirectory(folder, new ExtractionOptions { ExtractFullPath = true, Overwrite = true });
                 }
-                _detected = _detected with { IsExtracted = true };
+                _detected = _detected with { IsUnpacked = true };
             }
             catch (Exception ex) when (FileDetector.IsParseException(ex))
             {
@@ -96,7 +100,7 @@ namespace aedt_launcher
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.IcepakPackfile:
-                    if (!_detected.IsExtracted) Extract();
+                    if (!_detected.IsUnpacked) Unpack();
                     if (_detected.FileType == FileKind.Error) return _detected.FileVersion;
                     myPath = _detected.FilePath;
                     break;

@@ -1,10 +1,16 @@
 ﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace aedt_launcher
 {
@@ -15,17 +21,35 @@ namespace aedt_launcher
     {
         public static readonly RoutedUICommand AboutCommand = new RoutedUICommand("About", "AboutCommand", typeof(MainWindow));
 
+        private const int MaximumHistoryItems = 50;
+        private readonly ObservableCollection<FileClass> history = new();
+        private readonly ICollectionView historyView;
+        private readonly CompositeCollection comboItems = new();
+        private FileClass? selectedFile;
+        private bool filtering;
+        private bool synchronizingSelection;
+        private string searchText = string.Empty;
+
         public MainWindow()
         {
             InitializeComponent();
+            historyView = CollectionViewSource.GetDefaultView(history);
+            historyView.Filter = FilterHistoryItem;
+            comboItems.Add(new ClearHistoryEntry());
+            comboItems.Add(new CollectionContainer { Collection = historyView });
+            comboBox_Filename.ItemsSource = comboItems;
+            comboBox_Filename.AddHandler(
+                TextBoxBase.TextChangedEvent,
+                new TextChangedEventHandler(comboBox_Filename_TextChanged));
         }
 
-        private FileClass? SelectedFile => this.comboBox_Filename.SelectedItem as FileClass;
+        private FileClass? SelectedFile => selectedFile;
 
         private string? latestReleaseUrl;
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            AttachSearchEditorHandlers();
             string[] args = System.Environment.GetCommandLineArgs();
 
             if (args.Length > 1)
@@ -92,12 +116,12 @@ namespace aedt_launcher
             e.Handled = true;
         }
 
-        private void button_Extract_Click(object sender, RoutedEventArgs e)
+        private void button_Unpack_Click(object sender, RoutedEventArgs e)
         {
             FileClass? file = SelectedFile;
             if (file == null) return;
 
-            file.Extract();
+            file.Unpack();
             ShowFile(file);
         }
 
@@ -114,8 +138,89 @@ namespace aedt_launcher
 
         private void comboBox_Filename_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (e.AddedItems.OfType<ClearHistoryEntry>().Any())
+            {
+                synchronizingSelection = true;
+                comboBox_Filename.SelectedItem = selectedFile;
+                comboBox_Filename.Text = selectedFile?.FileName ?? string.Empty;
+                synchronizingSelection = false;
+                return;
+            }
+
+            FileClass? file = e.AddedItems.OfType<FileClass>().FirstOrDefault();
+            if (file is null) return;
+
+            selectedFile = file;
+            filtering = false;
+            synchronizingSelection = true;
+            historyView.Refresh();
+            synchronizingSelection = false;
             this.textBlock_Status.Text = string.Empty;
-            ShowFile(SelectedFile);
+            ShowFile(file);
+        }
+
+        private void comboBox_Filename_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (synchronizingSelection || selectedFile is null) return;
+            if (comboBox_Filename.SelectedItem is ClearHistoryEntry) return;
+            TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
+            if (editor is null || !editor.IsKeyboardFocused) return;
+            if (comboBox_Filename.SelectedItem is FileClass chosen
+                && string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            searchText = editor.Text;
+            filtering = true;
+            historyView.Refresh();
+            if (historyView.Cast<FileClass>().Any())
+            {
+                comboBox_Filename.IsDropDownOpen = true;
+            }
+        }
+
+        private void comboBox_Filename_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter) return;
+
+            FileClass? match = historyView.Cast<FileClass>().FirstOrDefault();
+            if (match is null)
+            {
+                match = selectedFile;
+            }
+            if (match is not null)
+            {
+                SelectFile(match);
+            }
+            comboBox_Filename.IsDropDownOpen = false;
+            e.Handled = true;
+        }
+
+        private void clearHistoryBorder_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClearHistory();
+        }
+
+        private void ClearHistory()
+        {
+            synchronizingSelection = true;
+            history.Clear();
+            comboBox_Filename.SelectedItem = null;
+            comboBox_Filename.Text = string.Empty;
+            selectedFile = null;
+            searchText = string.Empty;
+            filtering = false;
+            synchronizingSelection = false;
+            historyView.Refresh();
+            comboBox_Filename.IsDropDownOpen = false;
+            ShowFile(null);
+
+            if (comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) is TextBox editor)
+            {
+                editor.Focus();
+                editor.CaretIndex = 0;
+            }
         }
 
         private void ShowFile(FileClass? file)
@@ -124,9 +229,9 @@ namespace aedt_launcher
 
             if (file == null)
             {
-                this.textBox_Type.Text = string.Empty;
-                this.textBox_Version.Text = string.Empty;
-                this.button_Extract.IsEnabled = false;
+                this.grid_EmptyHint.Visibility = Visibility.Visible;
+                this.grid_Actions.Visibility = Visibility.Collapsed;
+                this.expander_PackTzr.Visibility = Visibility.Collapsed;
                 this.comboBox_Version.ItemsSource = null;
                 this.comboBox_Version.IsEnabled = false;
                 this.comboBox_Version.ToolTip = null;
@@ -134,9 +239,18 @@ namespace aedt_launcher
                 return;
             }
 
-            this.textBox_Type.Text = FileClass.GetTypeName(file.FileType);
-            this.textBox_Version.Text = file.FileVersion;
-            this.button_Extract.IsEnabled = file.FileType == FileKind.IcepakPackfile;
+            this.grid_EmptyHint.Visibility = Visibility.Collapsed;
+            this.grid_Actions.Visibility = Visibility.Visible;
+            this.textBlock_Status.Text = file.FileType switch
+            {
+                FileKind.Error => $"Could not read file: {file.FileVersion}",
+                FileKind.None => "Unsupported file or folder",
+                _ => string.Empty,
+            };
+            this.button_Unpack.Visibility = file.FileType == FileKind.IcepakPackfile
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            UpdateFileBadge(file);
 
             IReadOnlyList<InstalledApp> candidates = file.LaunchCandidates;
             this.comboBox_Version.ItemsSource = candidates;
@@ -146,22 +260,210 @@ namespace aedt_launcher
                 ? "No matching ANSYS version is installed"
                 : null;
             this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
+            ShowPackager(file);
         }
 
         private void CheckFiles(string[] files)
         {
             this.textBlock_Status.Text = string.Empty;
 
-            List<FileClass> detected = files.Select(path =>
+            List<FileClass> detected = files.Distinct(System.StringComparer.OrdinalIgnoreCase).Select(path =>
             {
                 var file = new FileClass();
                 file.CheckFile(path);
                 return file;
             }).ToList();
 
-            this.comboBox_Filename.ItemsSource = detected;
-            this.comboBox_Filename.SelectedIndex = detected.Count > 0 ? 0 : -1;
-            ShowFile(SelectedFile);
+            foreach (FileClass file in detected)
+            {
+                for (int i = history.Count - 1; i >= 0; i--)
+                {
+                    if (string.Equals(history[i].FileName, file.FileName, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        history.RemoveAt(i);
+                    }
+                }
+            }
+            for (int i = 0; i < detected.Count && i < MaximumHistoryItems; i++)
+            {
+                history.Insert(i, detected[i]);
+            }
+            while (history.Count > MaximumHistoryItems)
+            {
+                history.RemoveAt(history.Count - 1);
+            }
+
+            if (detected.Count > 0)
+            {
+                SelectFile(detected[0]);
+            }
+        }
+
+        private bool FilterHistoryItem(object item)
+        {
+            if (!filtering || string.IsNullOrEmpty(searchText)) return true;
+            return item is FileClass file
+                && file.FileName.Contains(searchText, System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void SelectFile(FileClass file)
+        {
+            selectedFile = file;
+            filtering = false;
+            searchText = string.Empty;
+            synchronizingSelection = true;
+            historyView.Refresh();
+            comboBox_Filename.SelectedItem = file;
+            comboBox_Filename.Text = file.FileName;
+            synchronizingSelection = false;
+            this.textBlock_Status.Text = string.Empty;
+            ShowFile(file);
+        }
+
+        private void AttachSearchEditorHandlers()
+        {
+            comboBox_Filename.ApplyTemplate();
+            if (comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) is not TextBox editor)
+            {
+                return;
+            }
+
+            editor.PreviewMouseLeftButtonDown += (_, _) =>
+            {
+                Dispatcher.BeginInvoke(() => editor.SelectAll());
+            };
+            editor.GotKeyboardFocus += (_, _) =>
+            {
+                Dispatcher.BeginInvoke(() => editor.SelectAll());
+            };
+        }
+
+        private void UpdateFileBadge(FileClass file)
+        {
+            string typeName = FileClass.GetTypeName(file.FileType);
+            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave";
+            this.border_FileBadge.Visibility = hasKnownType ? Visibility.Visible : Visibility.Collapsed;
+            if (!hasKnownType) return;
+
+            string version = file.HasKnownDisplayVersion ? file.FileReleaseVersion!.Value.Display : "Version unknown";
+            this.textBlock_FileBadge.Text = $"{typeName}  ·  {version}";
+            this.border_FileBadge.Background = new SolidColorBrush(file.HasKnownDisplayVersion
+                ? System.Windows.Media.Color.FromRgb(218, 235, 255)
+                : System.Windows.Media.Color.FromRgb(92, 98, 108));
+            this.border_FileBadge.BorderBrush = new SolidColorBrush(file.HasKnownDisplayVersion
+                ? System.Windows.Media.Color.FromRgb(59, 130, 246)
+                : System.Windows.Media.Color.FromRgb(110, 116, 126));
+            this.textBlock_FileBadge.Foreground = new SolidColorBrush(file.HasKnownDisplayVersion
+                ? System.Windows.Media.Color.FromRgb(26, 50, 82)
+                : Colors.White);
+        }
+
+        private void ShowPackager(FileClass file)
+        {
+            bool visible = file.FileType == FileKind.Icepak;
+            this.expander_PackTzr.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            if (!visible) return;
+
+            IReadOnlyList<string> ids = IcepakPackager.GetSolutionIds(file.FileName);
+            this.comboBox_SolutionId.ItemsSource = new[] { IcepakPackager.Main, IcepakPackager.All }.Concat(ids).ToList();
+            this.comboBox_SolutionId.SelectedIndex = 0;
+            UpdatePackagerOutput();
+        }
+
+        private void comboBox_SolutionId_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdatePackagerOutput();
+        }
+
+        private void UpdatePackagerOutput()
+        {
+            if (SelectedFile is not { FileType: FileKind.Icepak } file
+                || this.comboBox_SolutionId.SelectedItem is not string solutionId)
+            {
+                this.textBlock_Output.Text = string.Empty;
+                return;
+            }
+
+            if (solutionId == IcepakPackager.All)
+            {
+                int count = IcepakPackager.GetSolutionIds(file.FileName).Count + 1;
+                this.textBlock_Output.Text = $"Output: {Path.GetFileName(IcepakPackager.GetOutputPath(file.FileName, IcepakPackager.Main))} (+{count - 1} files)";
+                this.textBlock_Output.ToolTip = string.Join(
+                    System.Environment.NewLine,
+                    new[] { IcepakPackager.Main }.Concat(IcepakPackager.GetSolutionIds(file.FileName))
+                        .Select(id => IcepakPackager.GetOutputPath(file.FileName, id)));
+                return;
+            }
+
+            string output = IcepakPackager.GetOutputPath(file.FileName, solutionId);
+            this.textBlock_Output.Text = $"Output: {Path.GetFileName(output)}";
+            this.textBlock_Output.ToolTip = output;
+        }
+
+        private void button_PackTzr_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedFile is not { FileType: FileKind.Icepak } file
+                || this.comboBox_SolutionId.SelectedItem is not string solutionId)
+            {
+                return;
+            }
+
+            try
+            {
+                IReadOnlyList<string> outputs = IcepakPackager.Pack(file.FileName, solutionId);
+                this.textBlock_Status.Text = outputs.Count == 1
+                    ? $"Packed: {Path.GetFileName(outputs[0])}"
+                    : $"Packed {outputs.Count} tzr files.";
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+            {
+                this.textBlock_Status.Text = $"Failed to pack tzr: {ex.Message}";
+            }
+        }
+
+        private void expander_PackTzr_Loaded(object sender, RoutedEventArgs e)
+        {
+            UpdateExpanderChevron();
+        }
+
+        private void expander_PackTzr_Expanded(object sender, RoutedEventArgs e)
+        {
+            UpdateExpanderChevron();
+        }
+
+        private void expander_PackTzr_Collapsed(object sender, RoutedEventArgs e)
+        {
+            UpdateExpanderChevron();
+        }
+
+        private void UpdateExpanderChevron()
+        {
+            if (FindNamedVisualChild<System.Windows.Shapes.Path>(expander_PackTzr, "arrow") is not { } arrow)
+            {
+                return;
+            }
+
+            arrow.RenderTransform = new RotateTransform(expander_PackTzr.IsExpanded ? 180 : 0, 4, 4);
+        }
+
+        private static T? FindNamedVisualChild<T>(DependencyObject parent, string name) where T : FrameworkElement
+        {
+            int childCount = VisualTreeHelper.GetChildrenCount(parent);
+            for (int index = 0; index < childCount; index++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(parent, index);
+                if (child is T { Name: var childName } element && childName == name)
+                {
+                    return element;
+                }
+
+                T? descendant = FindNamedVisualChild<T>(child, name);
+                if (descendant is not null)
+                {
+                    return descendant;
+                }
+            }
+            return null;
         }
 
 #pragma warning disable WPF0001 // ThemeMode is marked as evaluation-only in .NET 10.

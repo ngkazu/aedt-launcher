@@ -42,15 +42,17 @@
                 <TextBlock Text="AEDT Launcher"
                            FontSize="24"
                            FontWeight="Bold" />
-                <Border Background="#FFE9E6FC"
-                        CornerRadius="12"
-                        Padding="10,3"
+                <Border Background="#FFDAEBFF"
+                        BorderBrush="#FF3B82F6"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="9,3"
                         Margin="0,5,0,0"
                         HorizontalAlignment="Left">
                     <TextBlock x:Name="versionText"
                                FontSize="13"
                                FontWeight="SemiBold"
-                               Foreground="#FF40358C" />
+                               Foreground="#FF1A3252" />
                 </Border>
                 <TextBlock Text="A lightweight launcher for Ansys Electronics Desktop workflows."
                            FontSize="13"
@@ -102,7 +104,9 @@
                       Stretch="Uniform"
                       VerticalAlignment="Center" />
                 <TextBlock Grid.Row="2" Grid.Column="1" Text="Developer" Style="{StaticResource InfoLabelStyle}" />
-                <TextBlock Grid.Row="2" Grid.Column="2" Text="ngkazu" Style="{StaticResource InfoValueStyle}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource InfoValueStyle}">
+                    <Hyperlink Click="developerLink_Click" Foreground="#FF0759D6" FontWeight="SemiBold" TextDecorations="{x:Null}">ngkazu <Run FontFamily="Segoe MDL2 Assets" FontSize="12">&#xE8A7;</Run></Hyperlink>
+                </TextBlock>
 
                 <Path Grid.Row="3"
                       Data="M3,22 L3,3 L14,3 L14,22 M14,9 L20,9 L20,22 M2,22 L21,22 M6,6 L8,6 M10,6 L11,6 M6,10 L8,10 M10,10 L11,10 M6,14 L8,14 M10,14 L11,14 M7,22 L7,18 L10,18 L10,22 M17,12 L17,14 M17,17 L17,19"
@@ -141,7 +145,9 @@
         </Border>
         <StackPanel Grid.Row="2">
             <Button HorizontalAlignment="Left"
-                    Padding="10,4"
+                    Height="30"
+                    Padding="12,0"
+                    VerticalContentAlignment="Center"
                     Cursor="Hand"
                     Click="GitHubButton_Click">
                 <StackPanel Orientation="Horizontal">
@@ -159,7 +165,7 @@
                 Width="86"
                 Height="30"
                 HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
+                VerticalAlignment="Top"
                 IsDefault="True"
                 IsCancel="True" />
     </Grid>

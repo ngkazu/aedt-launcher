@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using aedt_launcher;
 using SharpCompress.Common;
+using SharpCompress.Readers.Tar;
 using SharpCompress.Writers;
 using SharpCompress.Writers.Tar;
 using Xunit;
@@ -179,16 +180,42 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void Extract_NonGzipTgz_SetsTypeToError()
+        public void Unpack_NonGzipTgz_SetsTypeToError()
         {
             string path = Path.Combine(tempDir, "broken.tgz");
             File.WriteAllText(path, "not a gzip file");
 
             var file = new FileClass();
             file.CheckFile(path);
-            file.Extract();
+            file.Unpack();
 
             Assert.Equal(FileKind.Error, file.FileType);
+        }
+
+        [Fact]
+        public void Unpack_ValidPackfile_ExtractsEntriesNextToPackfile()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("job/model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.IcepakPackfile, file.FileType);
+            Assert.Equal("ICEPAK 2019 Icepak 19.0\n", File.ReadAllText(Path.Combine(tempDir, "job", "model")));
+        }
+
+        [Fact]
+        public void ToString_AfterCheckFile_ReturnsFileName()
+        {
+            string path = Path.Combine(tempDir, "project.aedt");
+            File.WriteAllText(path, "begin 'Desktop'\n\t2019,1\n");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(path, file.ToString());
         }
 
         [Fact]
@@ -248,6 +275,83 @@ namespace aedt_launcher.Tests
             file.CheckFile(path);
 
             Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Theory]
+        [InlineData("Icepak", "Classic Icepak")]
+        [InlineData("IcepakPackfile", "Classic Icepak")]
+        [InlineData("AedtArchive", "AEDT")]
+        [InlineData("SIwaveArchive", "SIwave")]
+        public void GetTypeName_UsesGuiDisplayNames(string kind, string expected)
+        {
+            Assert.Equal(expected, FileClass.GetTypeName(Enum.Parse<FileKind>(kind)));
+        }
+
+        [Fact]
+        public void GetSolutionIds_ReturnsOnlyPairedModelsInNameOrder()
+        {
+            string dir = Path.Combine(tempDir, "project");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "model"), "main-model");
+            File.WriteAllText(Path.Combine(dir, "z.model"), "z-model");
+            File.WriteAllText(Path.Combine(dir, "z.problem"), "z-problem");
+            File.WriteAllText(Path.Combine(dir, "a.model"), "a-model");
+            File.WriteAllText(Path.Combine(dir, "a.problem"), "a-problem");
+            File.WriteAllText(Path.Combine(dir, "unpaired.model"), "unpaired");
+
+            Assert.Equal(new[] { "a", "z" }, IcepakPackager.GetSolutionIds(dir));
+        }
+
+        [Fact]
+        public void Pack_SolutionPackfile_RenamesModelAndProblemWithoutChangingSources()
+        {
+            string dir = Path.Combine(tempDir, "project");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "model"), "main-model");
+            File.WriteAllText(Path.Combine(dir, "problem"), "main-problem");
+            File.WriteAllText(Path.Combine(dir, "solution.model"), "solution-model");
+            File.WriteAllText(Path.Combine(dir, "solution.problem"), "solution-problem");
+            File.WriteAllText(Path.Combine(dir, "job"), "job-data");
+            File.WriteAllText(Path.Combine(dir, "mesh.bool"), "bool-data");
+            File.WriteAllText(Path.Combine(dir, "notes.txt"), "excluded");
+
+            string output = Assert.Single(IcepakPackager.Pack(dir, "solution"));
+
+            Assert.Equal(Path.Combine(tempDir, "project_solution.tzr"), output);
+            Assert.Equal("solution-model", File.ReadAllText(Path.Combine(dir, "solution.model")));
+            Assert.Equal("solution-problem", File.ReadAllText(Path.Combine(dir, "solution.problem")));
+            Dictionary<string, string> entries = ReadPackfileEntries(output);
+            Assert.Equal("solution-model", entries["project_solution/model"]);
+            Assert.Equal("solution-problem", entries["project_solution/problem"]);
+            Assert.Equal("job-data", entries["project_solution/job"]);
+            Assert.Equal("bool-data", entries["project_solution/mesh.bool"]);
+            Assert.DoesNotContain("project_solution/notes.txt", entries.Keys);
+        }
+
+        [Fact]
+        public void Pack_All_CreatesMainAndEachPairedSolution()
+        {
+            string dir = Path.Combine(tempDir, "project");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "model"), "main-model");
+            File.WriteAllText(Path.Combine(dir, "problem"), "main-problem");
+            File.WriteAllText(Path.Combine(dir, "a.model"), "a-model");
+            File.WriteAllText(Path.Combine(dir, "a.problem"), "a-problem");
+            File.WriteAllText(Path.Combine(dir, "b.model"), "b-model");
+            File.WriteAllText(Path.Combine(dir, "b.problem"), "b-problem");
+
+            string[] outputs = IcepakPackager.Pack(dir, IcepakPackager.All).ToArray();
+
+            Assert.Equal(new[]
+            {
+                Path.Combine(tempDir, "project_main.tzr"),
+                Path.Combine(tempDir, "project_a.tzr"),
+                Path.Combine(tempDir, "project_b.tzr"),
+            }, outputs);
+            Assert.All(outputs, output => Assert.True(File.Exists(output)));
+            Assert.Equal("main-model", ReadPackfileEntries(outputs[0])["project_main/model"]);
+            Assert.Equal("a-model", ReadPackfileEntries(outputs[1])["project_a/model"]);
+            Assert.Equal("b-model", ReadPackfileEntries(outputs[2])["project_b/model"]);
         }
 
         [Theory]
@@ -343,6 +447,20 @@ namespace aedt_launcher.Tests
                 using var data = new MemoryStream(Encoding.UTF8.GetBytes(content));
                 tarWriter.Write(name, data, DateTime.Now);
             }
+        }
+
+        private static Dictionary<string, string> ReadPackfileEntries(string path)
+        {
+            var entries = new Dictionary<string, string>(StringComparer.Ordinal);
+            using var fileStream = File.OpenRead(path);
+            using var reader = TarReader.OpenReader(fileStream);
+            while (reader.MoveToNextEntry())
+            {
+                using var entryStream = reader.OpenEntryStream();
+                using var streamReader = new StreamReader(entryStream);
+                entries[reader.Entry.Key ?? string.Empty] = streamReader.ReadToEnd();
+            }
+            return entries;
         }
     }
 }
