@@ -95,7 +95,7 @@
                         </Style>
                     </StackPanel.Style>
                     <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="0,0,6,0" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
-                    <TextBlock Text="Search full path&#x2026;" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                    <TextBlock Text="Select a file&#x2026;" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
                 </StackPanel>
             </Grid>
 
