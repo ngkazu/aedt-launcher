@@ -24,6 +24,7 @@ namespace aedt_launcher
         private const int MaximumHistoryItems = 50;
         private readonly ObservableCollection<FileClass> history = new();
         private readonly ICollectionView historyView;
+        private readonly CompositeCollection comboItems = new();
         private FileClass? selectedFile;
         private bool filtering;
         private bool synchronizingSelection;
@@ -34,7 +35,9 @@ namespace aedt_launcher
             InitializeComponent();
             historyView = CollectionViewSource.GetDefaultView(history);
             historyView.Filter = FilterHistoryItem;
-            comboBox_Filename.ItemsSource = historyView;
+            comboItems.Add(new ClearHistoryEntry());
+            comboItems.Add(new CollectionContainer { Collection = historyView });
+            comboBox_Filename.ItemsSource = comboItems;
             comboBox_Filename.AddHandler(
                 TextBoxBase.TextChangedEvent,
                 new TextChangedEventHandler(comboBox_Filename_TextChanged));
@@ -135,6 +138,12 @@ namespace aedt_launcher
 
         private void comboBox_Filename_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (e.AddedItems.OfType<ClearHistoryEntry>().Any())
+            {
+                ClearHistory();
+                return;
+            }
+
             FileClass? file = e.AddedItems.OfType<FileClass>().FirstOrDefault();
             if (file is null) return;
 
@@ -184,7 +193,7 @@ namespace aedt_launcher
             e.Handled = true;
         }
 
-        private void button_ClearHistory_Click(object sender, RoutedEventArgs e)
+        private void ClearHistory()
         {
             synchronizingSelection = true;
             history.Clear();

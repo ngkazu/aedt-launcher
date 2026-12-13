@@ -12,6 +12,21 @@
     <Window.InputBindings>
         <KeyBinding Key="F1" Command="{x:Static local:MainWindow.AboutCommand}"/>
     </Window.InputBindings>
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type local:FileClass}">
+            <TextBlock Text="{Binding FileName}"/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type local:ClearHistoryEntry}">
+            <Border x:Name="clearHistoryBorder" Background="Transparent" Padding="0,2">
+                <TextBlock x:Name="clearHistoryText" Text="Clear History..." FontWeight="Normal"/>
+            </Border>
+            <DataTemplate.Triggers>
+                <Trigger SourceName="clearHistoryBorder" Property="IsMouseOver" Value="True">
+                    <Setter TargetName="clearHistoryText" Property="FontWeight" Value="Bold"/>
+                </Trigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
     <DockPanel>
         <StatusBar x:Name="statusBar" DockPanel.Dock="Bottom" Height="22" Padding="0" FontSize="12">
             <StatusBarItem DockPanel.Dock="Right" Padding="0">
@@ -53,11 +68,16 @@
                           StaysOpenOnEdit="True"
                           MinHeight="28"
                           VerticalContentAlignment="Center"
-                          DisplayMemberPath="FileName"
                           ToolTip="Search history by full path"
                           SelectionChanged="comboBox_Filename_SelectionChanged"
-                          PreviewKeyDown="comboBox_Filename_PreviewKeyDown"/>
-                <StackPanel Orientation="Horizontal" Margin="8,0,50,0" IsHitTestVisible="False" VerticalAlignment="Center">
+                          PreviewKeyDown="comboBox_Filename_PreviewKeyDown">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentPresenter Content="{Binding}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <StackPanel Orientation="Horizontal" Margin="8,0,8,0" IsHitTestVisible="False" VerticalAlignment="Center">
                     <StackPanel.Style>
                         <Style TargetType="StackPanel">
                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -77,30 +97,6 @@
                     <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="0,0,6,0" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
                     <TextBlock Text="Search full path&#x2026;" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
                 </StackPanel>
-                <Button x:Name="button_ClearSearch"
-                        Width="22"
-                        Height="22"
-                        Margin="0,0,22,0"
-                        Padding="0"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Cursor="Hand"
-                        Click="button_ClearHistory_Click"
-                        ToolTip="Clear history">
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasItems, ElementName=comboBox_Filename}" Value="True">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10"/>
-                </Button>
             </Grid>
 
             <Grid x:Name="grid_EmptyHint" MinHeight="116" Margin="0,8,0,0">
