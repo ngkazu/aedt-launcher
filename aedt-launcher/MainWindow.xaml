@@ -56,7 +56,7 @@
                           ToolTip="Search history by full path"
                           SelectionChanged="comboBox_Filename_SelectionChanged"
                           PreviewKeyDown="comboBox_Filename_PreviewKeyDown"/>
-                <StackPanel Orientation="Horizontal" Margin="8,0,28,0" IsHitTestVisible="False" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Margin="8,0,50,0" IsHitTestVisible="False" VerticalAlignment="Center">
                     <StackPanel.Style>
                         <Style TargetType="StackPanel">
                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -76,6 +76,30 @@
                     <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="0,0,6,0" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
                     <TextBlock Text="Search full path&#x2026;" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
                 </StackPanel>
+                <Button x:Name="button_ClearSearch"
+                        Width="22"
+                        Height="22"
+                        Margin="0,0,22,0"
+                        Padding="0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="button_ClearHistory_Click"
+                        ToolTip="Clear history">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasItems, ElementName=comboBox_Filename}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10"/>
+                </Button>
             </Grid>
 
             <Grid x:Name="grid_EmptyHint" MinHeight="116" Margin="0,8,0,0">

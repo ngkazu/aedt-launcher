@@ -184,6 +184,27 @@ namespace aedt_launcher
             e.Handled = true;
         }
 
+        private void button_ClearHistory_Click(object sender, RoutedEventArgs e)
+        {
+            synchronizingSelection = true;
+            history.Clear();
+            comboBox_Filename.SelectedItem = null;
+            comboBox_Filename.Text = string.Empty;
+            selectedFile = null;
+            searchText = string.Empty;
+            filtering = false;
+            synchronizingSelection = false;
+            historyView.Refresh();
+            comboBox_Filename.IsDropDownOpen = false;
+            ShowFile(null);
+
+            if (comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) is TextBox editor)
+            {
+                editor.Focus();
+                editor.CaretIndex = 0;
+            }
+        }
+
         private void ShowFile(FileClass? file)
         {
             this.comboBox_Filename.ToolTip = file?.FileName;
