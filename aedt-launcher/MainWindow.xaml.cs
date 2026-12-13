@@ -403,6 +403,51 @@ namespace aedt_launcher
             }
         }
 
+        private void expander_CreateTzr_Loaded(object sender, RoutedEventArgs e)
+        {
+            UpdateExpanderChevron();
+        }
+
+        private void expander_CreateTzr_Expanded(object sender, RoutedEventArgs e)
+        {
+            UpdateExpanderChevron();
+        }
+
+        private void expander_CreateTzr_Collapsed(object sender, RoutedEventArgs e)
+        {
+            UpdateExpanderChevron();
+        }
+
+        private void UpdateExpanderChevron()
+        {
+            if (FindNamedVisualChild<System.Windows.Shapes.Path>(expander_CreateTzr, "arrow") is not { } arrow)
+            {
+                return;
+            }
+
+            arrow.RenderTransform = new RotateTransform(expander_CreateTzr.IsExpanded ? 180 : 0, 4, 4);
+        }
+
+        private static T? FindNamedVisualChild<T>(DependencyObject parent, string name) where T : FrameworkElement
+        {
+            int childCount = VisualTreeHelper.GetChildrenCount(parent);
+            for (int index = 0; index < childCount; index++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(parent, index);
+                if (child is T { Name: var childName } element && childName == name)
+                {
+                    return element;
+                }
+
+                T? descendant = FindNamedVisualChild<T>(child, name);
+                if (descendant is not null)
+                {
+                    return descendant;
+                }
+            }
+            return null;
+        }
+
 #pragma warning disable WPF0001 // ThemeMode is marked as evaluation-only in .NET 10.
         private void button_Settings_Click(object sender, RoutedEventArgs e)
         {

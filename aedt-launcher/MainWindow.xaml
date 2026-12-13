@@ -167,7 +167,10 @@
                       Header="Create tzr"
                       Margin="0,8,0,0"
                       Visibility="Collapsed"
-                      IsExpanded="False">
+                      IsExpanded="False"
+                      Loaded="expander_CreateTzr_Loaded"
+                      Expanded="expander_CreateTzr_Expanded"
+                      Collapsed="expander_CreateTzr_Collapsed">
                 <Grid Margin="8,8,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
