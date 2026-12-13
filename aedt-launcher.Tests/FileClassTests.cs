@@ -193,6 +193,32 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void Unpack_ValidPackfile_ExtractsEntriesNextToPackfile()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("job/model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.IcepakPackfile, file.FileType);
+            Assert.Equal("ICEPAK 2019 Icepak 19.0\n", File.ReadAllText(Path.Combine(tempDir, "job", "model")));
+        }
+
+        [Fact]
+        public void ToString_AfterCheckFile_ReturnsFileName()
+        {
+            string path = Path.Combine(tempDir, "project.aedt");
+            File.WriteAllText(path, "begin 'Desktop'\n\t2019,1\n");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(path, file.ToString());
+        }
+
+        [Fact]
         public void CheckFile_MissingPath_LeavesTypeNone()
         {
             var file = new FileClass();
