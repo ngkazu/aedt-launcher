@@ -2,104 +2,90 @@
 
 English | [日本語](./README.ja.md)
 
-A WPF launcher for ANSYS project files (Icepak / AEDT / SIwave). Drop a file or folder onto the window, or pass it as a command-line argument. The launcher detects the file type and version, then starts the matching ANSYS product.
+aedt-launcher is a Windows launcher for ANSYS project files (Icepak / AEDT / SIwave). Drop a file or folder onto the window, or pass it as a command-line argument. The launcher detects the file type and version, then starts the matching ANSYS product.
 
-## Purpose
+## Features
 
-When several ANSYS versions are installed, you must pick the right one for each file. This tool removes that step by:
+- Detects the file type and version automatically
+- Launches the ANSYS version that matches the file
+- Unpacks Icepak Packfiles (`.tzr` / `.tgz`)
+- Packs an Icepak project folder into `.tzr` Packfiles
+- Light and dark themes
+- Checks GitHub for new releases
 
-- Detecting the file type and version automatically
-- Launching the executable that matches the detected version
-- Unpacking Icepak Packfiles (`.tzr` / `.tgz`) from the window
-- Packing an Icepak project folder into `.tzr` Packfiles from the window
+## Requirements
 
-## Supported Files
+- Windows
+- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- One or more ANSYS installations (AEDT, SIwave, or Icepak)
 
-| Type | Detection | Where the version comes from |
-| --- | --- | --- |
-| AEDT | `.aedt` extension | The line after `begin 'Desktop'` in the file body |
-| AEDT Archive File | `.aedtz` extension (ZIP) | The same as AEDT, using the `$PROJECTDIR/*.aedt` entry inside the archive. Encrypted archives are not detected |
-| SIwave Archive File | `.siwz` extension (ZIP) | The same as SIwave, using the first `.siw` entry inside the archive. Encrypted archives are not detected |
-| SIwave | `.siw` extension | The line containing `DB_VERSION` |
-| ICEPAK Packfile | `.tzr` / `.tgz` extension | The `model` entry inside the archive |
-| ICEPAK | Folder containing `model` | The `model` file directly under the folder |
+## Installation
+
+1. Download `aedt-launcher-<version>.zip` from the [Releases](https://github.com/ngkazu/aedt-launcher/releases) page.
+2. Extract the zip to any folder.
+3. Run `aedt-launcher.exe`.
 
 ## Usage
 
 1. Drag and drop a file or folder onto the window. You can also pass it as a command-line argument.
-2. The file name, type, and version are displayed. When several files are dropped, all of them are listed in the File Name drop-down (full paths shown); select one to see its details.
+2. The file name, type, and version are displayed. When several files are dropped, all of them are listed in the File Name drop-down. Select one to see its details.
 3. Choose the version to launch in the drop-down next to the version. By default, the file's version is selected if it is installed.
 4. Click **Launch** to start the selected version.
-5. For an Icepak Packfile, click the **Unpack** button to unpack the archive into the folder that contains it.
-6. For an Icepak folder, expand **Pack tzr** and click the pack button to create a Packfile (see below).
 
-If the type cannot be detected, the type and version show `None`, and the buttons stay disabled.
+If the type or version cannot be detected, both show `None`, and the buttons stay disabled.
 
-The File Name drop-down also has a **Clear History...** entry at the bottom, which removes all files from the list.
+### Supported files
 
-### Pack tzr
+| Type | Extension |
+| --- | --- |
+| AEDT | `.aedt`, `.aedtz` |
+| SIwave | `.siw`, `.siwz` |
+| Icepak Packfile | `.tzr`, `.tgz` |
+| Icepak folder | A folder that contains `model` |
 
-For an Icepak folder (a folder containing `model`), the **Pack tzr** expander appears below the buttons.
+Encrypted `.aedtz` and `.siwz` archives cannot be detected.
 
-- **Solution ID**: `main` packs `model` and `problem`. Each `<id>.model` / `<id>.problem` pair in the folder is a separate solution. `ALL` packs `main` and every solution.
-- The output is written to the parent folder as `<folder name>_<solution ID>.tzr` (for example, `Box_main.tzr`). The output path is shown in the Pack tzr section.
-- Each Packfile contains `model` and `problem` (required), plus `job`, `image.ppm`, `materials_from_libraries`, `*.bool`, and `*.info` when they exist.
+### Unpacking an Icepak Packfile
+
+For an Icepak Packfile, click **Unpack** to extract the archive into the folder that contains it.
+
+### Packing an Icepak folder
+
+For an Icepak folder, expand **Pack tzr** below the buttons.
+
+- **Solution ID**: `main` packs `model` and `problem`. `ALL` packs `main` and every solution in the folder.
+- The output is written to the parent folder as `<folder name>_<solution ID>.tzr` (for example, `Box_main.tzr`).
 
 ### Settings
 
 Click the gear icon in the status bar.
 
 - **Theme**: System, Light, or Dark.
-- **Check for updates**: checks the latest release on GitHub. The launcher also checks once at startup. When an update is available, a link appears in the status bar.
-- **About**: shows version information (also opened with F1).
+- **Check for updates**: Checks the latest release on GitHub. The launcher also checks once at startup. When an update is available, a link appears in the status bar.
+- **About**: Shows version information. You can also press F1.
 
-## Executable Configuration
+### Clearing the history
 
-The launcher finds installed ANSYS versions from environment variables when it starts. Installations made after the launcher starts are not detected until it is restarted.
+Click **Clear History...** at the bottom of the File Name drop-down to remove all files from the list.
 
-| Type | Environment variable | Executable |
-|------|----------------------|------------|
-| AEDT | `ANSYSEM_ROOT<xxx>` | `<value>\ansysedt.exe` |
-| SIwave | `ANSYSEM_ROOT<xxx>` | `<value>\siwave.exe` |
-| Icepak | `AWP_ROOT<xxx>` | `<value>\Icepak\bin\icepak<yy.r>win64.bat` |
+## Troubleshooting
 
-- `<xxx>` is the last two digits of the year followed by the release number (2024.1 → `241`, 2025.2 → `252`).
-- `<yy.r>` is the Icepak batch name version (2024.2 → `24.2`). The drop-down shows it as `2024.2`.
-- Only installed versions are listed.
+**The type or version shows `None`.**
+The file may not be a supported type, or its version cannot be read. Encrypted archives are not supported.
 
-Version choices by file type:
+**The version drop-down or Launch button is disabled.**
+The version cannot be read from the file, or no installed version matches. Hover over the drop-down to see the reason.
 
-- AEDT files before 2024.1: installed 2024.x and older only (AEDT 2024.1 and earlier files cannot be opened in 2025.1 or later).
-- AEDT files from 2025.1: installed 2025.1 and later only.
-- AEDT files from 2024.1 to 2024.2: all installed versions.
-- Icepak: installed 2024.2 and older only (Icepak ended at 2024.2).
-- SIwave: all installed versions.
+**A newly installed ANSYS version does not appear.**
+The launcher reads installed versions at startup. Restart the launcher.
 
-The default selection is the file's version if it is installed. If not, it is the highest installed version up to 2024.2 when the file is 2024.2 or older, or the highest installed version otherwise.
+**Which versions can I choose?**
+The choices depend on the file type and version. See [Version choices](https://github.com/ngkazu/aedt-launcher/blob/main/docs/technical-details.md#version-choices).
 
-If the version cannot be read from the file, the drop-down is disabled and **Launch** stays disabled. If no installed version matches, the drop-down is disabled and the tooltip explains why.
+## More information
 
-## Build
-
-- .NET 10 (`net10.0-windows`)
-- Build with Visual Studio or `dotnet build`.
-
-```powershell
-dotnet build .\aedt-launcher\aedt-launcher.csproj -c Release
-```
-
-### Single-file publish
-
-To distribute the launcher as a single executable with its dependencies embedded, use `dotnet publish`.
-
-```powershell
-dotnet publish .\aedt-launcher\aedt-launcher.csproj -c Release -r win-x64 --self-contained false `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Platform=x64 -o .\publish
-```
-
-The output folder contains `aedt-launcher.exe`. Environment variables are read from the system, so no config file needs to be edited.
-
-The target machine needs the .NET 10 Desktop Runtime. Add `--self-contained true` to bundle the runtime instead (larger output).
+- [Technical details](https://github.com/ngkazu/aedt-launcher/blob/main/docs/technical-details.md): detection rules, installation lookup, and version selection
+- [CONTRIBUTING.md](https://github.com/ngkazu/aedt-launcher/blob/main/CONTRIBUTING.md): building, testing, and releasing
 
 ## Dependencies
 
