@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:aedt_launcher"
         mc:Ignorable="d"
-        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Width="543" Height="320" SizeToContent="Manual" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" AllowDrop="True" ResizeMode="CanMinimize">
+        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Width="555" Height="320" SizeToContent="Manual" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" AllowDrop="True" ResizeMode="CanMinimize">
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.AboutCommand}" Executed="AboutCommand_Executed"/>
     </Window.CommandBindings>
@@ -198,8 +198,9 @@
                     <Button Grid.Row="0"
                             Grid.RowSpan="2"
                             Grid.Column="2"
-                            Width="34"
+                            Width="42"
                             VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
                             Click="button_CreateTzr_Click"
                             ToolTip="Create">
                         <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets"/>
