@@ -32,7 +32,7 @@
             <StatusBarItem DockPanel.Dock="Right" Padding="0">
                 <Button x:Name="button_Settings" Click="button_Settings_Click" ToolTip="Settings" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="8,0" MinHeight="22">
                     <Button.Content>
-                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="11"/>
+                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/>
                     </Button.Content>
                     <Button.ContextMenu>
                         <ContextMenu Placement="Top">
