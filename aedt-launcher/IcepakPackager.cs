@@ -69,7 +69,7 @@ namespace aedt_launcher
             foreach ((string sourcePath, string archiveName) in inputs)
             {
                 using var source = File.OpenRead(sourcePath);
-                string entryName = $"{folderName}/{archiveName}";
+                string entryName = $"{folderName}_{solutionId}/{archiveName}";
                 tarWriter.Write(entryName, source, File.GetLastWriteTimeUtc(sourcePath));
             }
 

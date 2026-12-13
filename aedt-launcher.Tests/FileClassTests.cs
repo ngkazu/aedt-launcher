@@ -295,11 +295,11 @@ namespace aedt_launcher.Tests
             Assert.Equal("solution-model", File.ReadAllText(Path.Combine(dir, "solution.model")));
             Assert.Equal("solution-problem", File.ReadAllText(Path.Combine(dir, "solution.problem")));
             Dictionary<string, string> entries = ReadPackfileEntries(output);
-            Assert.Equal("solution-model", entries["project/model"]);
-            Assert.Equal("solution-problem", entries["project/problem"]);
-            Assert.Equal("job-data", entries["project/job"]);
-            Assert.Equal("bool-data", entries["project/mesh.bool"]);
-            Assert.DoesNotContain("project/notes.txt", entries.Keys);
+            Assert.Equal("solution-model", entries["project_solution/model"]);
+            Assert.Equal("solution-problem", entries["project_solution/problem"]);
+            Assert.Equal("job-data", entries["project_solution/job"]);
+            Assert.Equal("bool-data", entries["project_solution/mesh.bool"]);
+            Assert.DoesNotContain("project_solution/notes.txt", entries.Keys);
         }
 
         [Fact]
@@ -323,9 +323,9 @@ namespace aedt_launcher.Tests
                 Path.Combine(tempDir, "project_b.tzr"),
             }, outputs);
             Assert.All(outputs, output => Assert.True(File.Exists(output)));
-            Assert.Equal("main-model", ReadPackfileEntries(outputs[0])["project/model"]);
-            Assert.Equal("a-model", ReadPackfileEntries(outputs[1])["project/model"]);
-            Assert.Equal("b-model", ReadPackfileEntries(outputs[2])["project/model"]);
+            Assert.Equal("main-model", ReadPackfileEntries(outputs[0])["project_main/model"]);
+            Assert.Equal("a-model", ReadPackfileEntries(outputs[1])["project_a/model"]);
+            Assert.Equal("b-model", ReadPackfileEntries(outputs[2])["project_b/model"]);
         }
 
         [Theory]
