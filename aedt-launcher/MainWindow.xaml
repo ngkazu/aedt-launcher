@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:aedt_launcher"
         mc:Ignorable="d"
-        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Width="543" SizeToContent="Height" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" AllowDrop="True" ResizeMode="CanMinimize">
+        Title="AEDT Launcher" Icon="Images/aedt_launcher.ico" Width="543" Height="320" SizeToContent="Manual" Loaded="Window_Loaded" Drop="Window_Drop" PreviewDragOver="Window_PreviewDragOver" AllowDrop="True" ResizeMode="CanMinimize">
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.AboutCommand}" Executed="AboutCommand_Executed"/>
     </Window.CommandBindings>
@@ -44,6 +44,7 @@
                 </TextBlock>
             </StatusBarItem>
         </StatusBar>
+        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="10,8,10,10">
             <Grid>
                 <ComboBox x:Name="comboBox_Filename"
@@ -203,5 +204,6 @@
                 </Grid>
             </Expander>
         </StackPanel>
+        </ScrollViewer>
     </DockPanel>
 </Window>
