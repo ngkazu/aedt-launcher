@@ -41,6 +41,9 @@ namespace aedt_launcher
 
         public string FileName => _detected.FileName;
 
+        // The editable ComboBox uses ToString() for its text when an item is selected.
+        public override string ToString() => FileName;
+
         public FileKind FileType => _detected.FileType;
 
         public ReleaseVersion? FileReleaseVersion => ReleaseVersion.Parse(_detected.FileVersion);
