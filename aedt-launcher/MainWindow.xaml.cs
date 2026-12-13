@@ -140,7 +140,10 @@ namespace aedt_launcher
         {
             if (e.AddedItems.OfType<ClearHistoryEntry>().Any())
             {
-                ClearHistory();
+                synchronizingSelection = true;
+                comboBox_Filename.SelectedItem = selectedFile;
+                comboBox_Filename.Text = selectedFile?.FileName ?? string.Empty;
+                synchronizingSelection = false;
                 return;
             }
 
@@ -159,6 +162,7 @@ namespace aedt_launcher
         private void comboBox_Filename_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (synchronizingSelection || selectedFile is null) return;
+            if (comboBox_Filename.SelectedItem is ClearHistoryEntry) return;
             TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
             if (editor is null || !editor.IsKeyboardFocused) return;
             if (comboBox_Filename.SelectedItem is FileClass chosen
@@ -191,6 +195,11 @@ namespace aedt_launcher
             }
             comboBox_Filename.IsDropDownOpen = false;
             e.Handled = true;
+        }
+
+        private void clearHistoryBorder_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            ClearHistory();
         }
 
         private void ClearHistory()

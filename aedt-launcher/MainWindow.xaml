@@ -17,7 +17,7 @@
             <TextBlock Text="{Binding FileName}"/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type local:ClearHistoryEntry}">
-            <Border x:Name="clearHistoryBorder" Background="Transparent" Padding="0,2">
+            <Border x:Name="clearHistoryBorder" Background="Transparent" Padding="0,2" MouseLeftButtonUp="clearHistoryBorder_MouseLeftButtonUp">
                 <TextBlock x:Name="clearHistoryText" Text="Clear History..." FontWeight="Normal"/>
             </Border>
             <DataTemplate.Triggers>
