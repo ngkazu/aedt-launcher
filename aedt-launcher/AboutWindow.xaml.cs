@@ -28,5 +28,10 @@ namespace aedt_launcher
         {
             Process.Start(new ProcessStartInfo("https://github.com/ngkazu/aedt-launcher") { UseShellExecute = true });
         }
+
+        private void developerLink_Click(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo("https://github.com/ngkazu") { UseShellExecute = true });
+        }
     }
 }
