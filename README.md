@@ -10,7 +10,8 @@ When several ANSYS versions are installed, you must pick the right one for each 
 
 - Detecting the file type and version automatically
 - Launching the executable that matches the detected version
-- Extracting Icepak Packfiles (`.tzr` / `.tgz`) from the window
+- Unpacking Icepak Packfiles (`.tzr` / `.tgz`) from the window
+- Packing an Icepak project folder into `.tzr` Packfiles from the window
 
 ## Supported Files
 
@@ -29,9 +30,28 @@ When several ANSYS versions are installed, you must pick the right one for each 
 2. The file name, type, and version are displayed. When several files are dropped, all of them are listed in the File Name drop-down (full paths shown); select one to see its details.
 3. Choose the version to launch in the drop-down next to the version. By default, the file's version is selected if it is installed.
 4. Click **Launch** to start the selected version.
-5. For an Icepak Packfile, click **Extract** to unpack the archive.
+5. For an Icepak Packfile, click the **Unpack** button to unpack the archive into the folder that contains it.
+6. For an Icepak folder, expand **Pack tzr** and click the pack button to create a Packfile (see below).
 
 If the type cannot be detected, the type and version show `None`, and the buttons stay disabled.
+
+The File Name drop-down also has a **Clear History...** entry at the bottom, which removes all files from the list.
+
+### Pack tzr
+
+For an Icepak folder (a folder containing `model`), the **Pack tzr** expander appears below the buttons.
+
+- **Solution ID**: `main` packs `model` and `problem`. Each `<id>.model` / `<id>.problem` pair in the folder is a separate solution. `ALL` packs `main` and every solution.
+- The output is written to the parent folder as `<folder name>_<solution ID>.tzr` (for example, `Box_main.tzr`). The output path is shown in the Pack tzr section.
+- Each Packfile contains `model` and `problem` (required), plus `job`, `image.ppm`, `materials_from_libraries`, `*.bool`, and `*.info` when they exist.
+
+### Settings
+
+Click the gear icon in the status bar.
+
+- **Theme**: System, Light, or Dark.
+- **Check for updates**: checks the latest release on GitHub. The launcher also checks once at startup. When an update is available, a link appears in the status bar.
+- **About**: shows version information (also opened with F1).
 
 ## Executable Configuration
 
