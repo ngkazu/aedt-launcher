@@ -51,16 +51,17 @@ namespace aedt_launcher
         public static string GetTypeName(FileKind kind) => kind switch
         {
             FileKind.Error => "Error",
-            FileKind.Icepak => "ICEPAK",
-            FileKind.IcepakPackfile => "ICEPAK Packfile",
+            FileKind.Icepak or FileKind.IcepakPackfile => "Classic Icepak",
             FileKind.Aedt => "AEDT",
-            FileKind.AedtArchive => "AEDT Archive File",
+            FileKind.AedtArchive => "AEDT",
             FileKind.SIwave => "SIwave",
-            FileKind.SIwaveArchive => "SIwave Archive File",
+            FileKind.SIwaveArchive => "SIwave",
             _ => "None",
         };
 
         public string FileVersion => _detected.FileVersion;
+
+        public bool HasKnownDisplayVersion => FileReleaseVersion is not null;
 
         public void Extract()
         {
