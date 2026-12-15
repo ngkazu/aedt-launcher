@@ -37,14 +37,3 @@
 - 対応案: 捕捉対象に加えるかを決めてから、再現するかを確認する。
 - 終了フラグ: [ ]
 
-## ファイル分割の見直し (検討事項)
-
-- 場所: `aedt-launcher/`、`aedt-launcher.Tests/`
-
-### テストファイルが分割されていない (#68)
-
-- 場所: `aedt-launcher.Tests/FileClassTests.cs`
-- 内容: `FileClass` だけでなく `FileDetector`、`IcepakPackager`、`InstalledApps`、`ReleaseVersion` のテストもこのファイルに入っている。
-- 対応案: `FileDetectorTests.cs`、`IcepakPackagerTests.cs`、`InstalledAppsTests.cs` などに分ける。本体の分割に合わせて行う。
-- 終了フラグ: [ ]
-
