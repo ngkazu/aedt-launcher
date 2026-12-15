@@ -8,23 +8,6 @@ using SharpCompress.Readers.Tar;
 
 namespace aedt_launcher
 {
-    internal enum FileKind
-    {
-        None,
-        Error,
-        Icepak,
-        IcepakPackfile,
-        Aedt,
-        AedtArchive,
-        SIwave,
-        SIwaveArchive
-    }
-
-    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked)
-    {
-        public static DetectedFile None(string fileName) => new(fileName, FileKind.None, "None", "None", false);
-    }
-
     class FileClass
     {
         private DetectedFile _detected = DetectedFile.None(string.Empty);
