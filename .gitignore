@@ -243,3 +243,6 @@ ModelManifest.xml
 
 # VS Code
 .vscode/
+
+# Private memos (not shared)
+memo/_*.md
