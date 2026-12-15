@@ -38,6 +38,20 @@ namespace aedt_launcher.Tests
             }, apps);
         }
 
+        [Fact]
+        public void InstalledApps_Detect_SkipsEmptyRootVariables()
+        {
+            var variables = new[]
+            {
+                ("ANSYSEM_ROOT242", string.Empty),
+                ("AWP_ROOT242", "   "),
+            };
+
+            var apps = InstalledApps.Detect(variables, _ => true);
+
+            Assert.Empty(apps);
+        }
+
         [Theory]
         [InlineData("Aedt", "2023.1", new[] { "2024.2" })]
         [InlineData("Aedt", "2024.1", new[] { "2025.1", "2024.2" })]

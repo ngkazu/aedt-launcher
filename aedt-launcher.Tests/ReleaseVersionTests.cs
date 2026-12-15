@@ -13,5 +13,13 @@ namespace aedt_launcher.Tests
         {
             Assert.Equal(new ReleaseVersion(year, release), ReleaseVersion.Parse(text));
         }
+
+        [Theory]
+        [InlineData("None")]
+        [InlineData("")]
+        public void ReleaseVersion_Parse_ReturnsNullForNonVersionText(string text)
+        {
+            Assert.Null(ReleaseVersion.Parse(text));
+        }
     }
 }

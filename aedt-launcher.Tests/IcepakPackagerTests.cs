@@ -88,6 +88,16 @@ namespace aedt_launcher.Tests
             Assert.Equal("b-model", ReadPackfileEntries(outputs[2])["project_b/model"]);
         }
 
+        [Fact]
+        public void Pack_MissingModel_ThrowsInvalidDataException()
+        {
+            string dir = Path.Combine(tempDir, "project");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "problem"), "main-problem");
+
+            Assert.Throws<InvalidDataException>(() => IcepakPackager.Pack(dir, IcepakPackager.Main));
+        }
+
         private static Dictionary<string, string> ReadPackfileEntries(string path)
         {
             var entries = new Dictionary<string, string>(StringComparer.Ordinal);
