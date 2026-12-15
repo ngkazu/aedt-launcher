@@ -41,21 +41,14 @@
 
 - 場所: `aedt-launcher/`、`aedt-launcher.Tests/`
 
-### FileClass.cs に別の型が同居している
+### FileClass.cs に別の型が同居している (#66)
 
 - 場所: `FileClass.cs`（`FileKind` 列挙体、`DetectedFile` レコード、`FileClass` クラス）
 - 内容: 検出の中核となる `FileKind` と `DetectedFile` が、`FileClass` と同じファイルにある。`FileDetector.cs` はこの 2 つを使って検出結果を返す。
 - 対応案: `DetectedFile.cs` に移す。名前空間は変わらないため、呼び出し側の修正は不要。
 - 終了フラグ: [ ]
 
-### ReleaseVersion が InstalledApps.cs にある
-
-- 場所: `InstalledApps.cs`（`ReleaseVersion` 構造体）
-- 内容: `ReleaseVersion` は `FileClass` やテストでも使う汎用的なバージョン型で、`InstalledApps` の一部ではない。
-- 対応案: `ReleaseVersion.cs` に分ける。`AppKind` と `InstalledApp` は `InstalledApps.cs` に残す。
-- 終了フラグ: [ ]
-
-### テストファイルが分割されていない
+### テストファイルが分割されていない (#68)
 
 - 場所: `aedt-launcher.Tests/FileClassTests.cs`
 - 内容: `FileClass` だけでなく `FileDetector`、`IcepakPackager`、`InstalledApps`、`ReleaseVersion` のテストもこのファイルに入っている。
