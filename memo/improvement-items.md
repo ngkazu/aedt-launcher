@@ -16,14 +16,14 @@
 
 - 場所: `aedt-launcher/FileDetector.cs`
 
-### ルート直下の `model` でフォルダが誤判定される
+### ルート直下の `model` でフォルダが誤判定される (#72)
 
 - 場所: `CheckSAversion` の `folder` の算出（`entryKey.Split('/')[0]`）
 - 内容: tzr/tgz のエントリがフォルダなし（`model` が直下）の場合、フォルダが `<tzrのフォルダ>\model` になる。`Unpack()` は tzr の親フォルダに展開するため、`FilePath` がファイルを指してしまう。
 - 対応案: `/` を含まないエントリでは `Path.GetDirectoryName(path)` を使う。テストは直下に `model` を持つパッケージを追加する。
 - 終了フラグ: [ ]
 
-### バージョンに空文字が入る
+### バージョンに空文字が入る (#73)
 
 - 場所: `ParseIcepakVersion`、`ParseAEDTversion`、`ParseSIversion`
 - 内容: `ParseIcepakVersion` は連続スペースで空要素を返し、`?? "None"` が効かない。`ParseAEDTversion` と `ParseSIversion` は数字が無くても `""` を返す。
