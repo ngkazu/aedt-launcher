@@ -56,7 +56,8 @@
 ### Layout Component ファイル (.aedbcomp) の対応 (#77)
 
 - 場所: `aedt-launcher/FileDetector.cs`、`FileClass`
-- 内容: ファイルの中身は調査中。
-- 対応案: まず中身を調査し、その結果をもとに対応内容を決める。
+- 内容: ファイルは ZIP 形式（バイナリ）。中に `<name>.aedb/edb.def` を含む。
+- 調査結果: `edb.def` の先頭に `$begin 'Hdr'` ブロックがあり、`Version='14.2'`、`Encrypted=false` を含む。ファイル内の他の `Version`（`'1.0'`、`2`）は内部用と思われる。`14.2` が AEDT のどのリリースに対応するかは未確認。
+- 対応案: ZIP を開き、`edb.def` の `Hdr` からバージョンを読む。`Encrypted=true` の場合の扱いは要検討。テキスト先頭を読む `a3dcomp` とは方式が異なる。
 - 終了フラグ: [ ]
 
