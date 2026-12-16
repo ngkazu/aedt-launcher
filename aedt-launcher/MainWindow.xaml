@@ -99,13 +99,14 @@
                 </StackPanel>
             </Grid>
 
-            <Grid x:Name="grid_EmptyHint" MinHeight="116" Margin="0,8,0,0">
+            <Grid x:Name="grid_Body" MinHeight="140" Margin="0,8,0,0">
+            <Grid x:Name="grid_EmptyHint" IsHitTestVisible="False">
                 <TextBlock Text="&#xE896;"
                            FontFamily="Segoe MDL2 Assets"
                            FontSize="42"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Top"
-                           Margin="0,18,0,0"
+                           Margin="0,40,0,0"
                            Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
                 <TextBlock Text="Drop files or folders here"
                            FontSize="18"
@@ -114,7 +115,7 @@
                            Margin="0,0,0,18"/>
             </Grid>
 
-            <Grid x:Name="grid_Actions" Margin="0,8,0,0" Visibility="Collapsed">
+            <Grid x:Name="grid_Actions" VerticalAlignment="Top" Margin="0,0,0,0" Visibility="Collapsed">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -161,7 +162,8 @@
 
             <Expander x:Name="expander_PackTzr"
                       Header="Pack tzr"
-                      Margin="0,8,0,0"
+                      VerticalAlignment="Top"
+                      Margin="0,44,0,0"
                       Visibility="Collapsed"
                       IsExpanded="False"
                       Loaded="expander_PackTzr_Loaded"
@@ -202,6 +204,7 @@
                     </Button>
                 </Grid>
             </Expander>
+            </Grid>
         </StackPanel>
         </ScrollViewer>
     </DockPanel>

@@ -229,7 +229,6 @@ namespace aedt_launcher
 
             if (file == null)
             {
-                this.grid_EmptyHint.Visibility = Visibility.Visible;
                 this.grid_Actions.Visibility = Visibility.Collapsed;
                 this.expander_PackTzr.Visibility = Visibility.Collapsed;
                 this.comboBox_Version.ItemsSource = null;
@@ -239,7 +238,6 @@ namespace aedt_launcher
                 return;
             }
 
-            this.grid_EmptyHint.Visibility = Visibility.Collapsed;
             this.grid_Actions.Visibility = Visibility.Visible;
             this.textBlock_Status.Text = file.FileType switch
             {
