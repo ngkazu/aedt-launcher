@@ -231,6 +231,7 @@ namespace aedt_launcher
             {
                 this.grid_Actions.Visibility = Visibility.Collapsed;
                 this.expander_PackTzr.Visibility = Visibility.Collapsed;
+                this.grid_EmptyHint.Visibility = Visibility.Visible;
                 this.comboBox_Version.ItemsSource = null;
                 this.comboBox_Version.IsEnabled = false;
                 this.comboBox_Version.ToolTip = null;
@@ -360,6 +361,7 @@ namespace aedt_launcher
         {
             bool visible = file.FileType == FileKind.Icepak;
             this.expander_PackTzr.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            this.grid_EmptyHint.Visibility = visible ? Visibility.Collapsed : Visibility.Visible;
             if (!visible) return;
 
             IReadOnlyList<string> ids = IcepakPackager.GetSolutionIds(file.FileName);
