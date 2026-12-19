@@ -32,7 +32,7 @@ namespace aedt_launcher
         }
 
         public static bool IsParseException(Exception ex) =>
-            ex is IOException or InvalidDataException or NotSupportedException or ArchiveException;
+            ex is IOException or InvalidDataException or NotSupportedException or ArchiveException or SharpCompressException;
 
         internal static string? ParseIcepakVersion(string[] parts)
         {

@@ -179,6 +179,21 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void Unpack_PackfileWithPathTraversalEntry_SetsTypeToErrorAndWritesNothingOutside()
+        {
+            string escapedName = "escaped-" + Guid.NewGuid().ToString("N") + ".txt";
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("../" + escapedName, "outside"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.Error, file.FileType);
+            Assert.False(File.Exists(Path.Combine(tempDir, "..", escapedName)));
+        }
+
+        [Fact]
         public void Unpack_ValidPackfile_ExtractsEntriesNextToPackfile()
         {
             string path = Path.Combine(tempDir, "packfile.tzr");

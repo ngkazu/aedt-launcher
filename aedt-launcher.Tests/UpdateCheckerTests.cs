@@ -28,5 +28,19 @@ namespace aedt_launcher.Tests
             Assert.Equal("0.2.5", result.LatestVersion);
             Assert.Equal(ReleaseUrl, result.ReleaseUrl);
         }
+
+        [Theory]
+        [InlineData("http://github.com/ngkazu/aedt-launcher/releases/tag/v0.2.5")]
+        [InlineData("https://github.com/someone/aedt-launcher/releases/tag/v0.2.5")]
+        [InlineData("https://evil.example/ngkazu/aedt-launcher/releases/tag/v0.2.5")]
+        [InlineData("javascript:alert(1)")]
+        [InlineData("")]
+        public void Evaluate_UntrustedReleaseUrl_DropsUrlButKeepsStatus(string releaseUrl)
+        {
+            UpdateCheckResult result = UpdateChecker.Evaluate("0.2.4", "v0.2.5", releaseUrl);
+
+            Assert.Equal(UpdateStatus.Available, result.Status);
+            Assert.Null(result.ReleaseUrl);
+        }
     }
 }
