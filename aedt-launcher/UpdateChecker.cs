@@ -20,6 +20,9 @@ namespace aedt_launcher
     {
         private const string LatestReleaseUrl = "https://api.github.com/repos/ngkazu/aedt-launcher/releases/latest";
 
+        // The release link is opened with ShellExecute, so only this project's GitHub pages are accepted.
+        private const string TrustedReleaseUrlPrefix = "https://github.com/ngkazu/aedt-launcher/";
+
         private static readonly HttpClient HttpClient = CreateHttpClient();
 
         public static async Task<UpdateCheckResult> CheckAsync(string currentVersion)
@@ -55,7 +58,8 @@ namespace aedt_launcher
             }
 
             UpdateStatus status = latest > current ? UpdateStatus.Available : UpdateStatus.UpToDate;
-            return new UpdateCheckResult(status, latest.ToString(), releaseUrl);
+            string? trustedUrl = releaseUrl.StartsWith(TrustedReleaseUrlPrefix, StringComparison.OrdinalIgnoreCase) ? releaseUrl : null;
+            return new UpdateCheckResult(status, latest.ToString(), trustedUrl);
         }
 
         private static HttpClient CreateHttpClient()
