@@ -193,6 +193,33 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void Unpack_UnsafeTopLevelFolderName_DoesNotExtract()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("a&echo X&b/model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.Error, file.FileType);
+            Assert.False(Directory.Exists(Path.Combine(tempDir, "a&echo X&b")));
+        }
+
+        [Theory]
+        [InlineData(@"C:\Ansys\run.bat", @"C:\work\a&calc&b", true)]
+        [InlineData(@"C:\Ansys\run.bat", @"C:\work\50%PATH%", true)]
+        [InlineData(@"C:\Ansys\run.bat", "C:\\work\\bad\"name", true)]
+        [InlineData(@"C:\Ansys\ansysedt.exe", @"C:\work\a&calc&b", false)]
+        [InlineData(@"C:\Ansys\run.bat", @"C:\work\My Project 日本語", false)]
+        [InlineData(@"C:\Ansys\ansysedt.exe", "-RunScript", true)]
+        [InlineData(@"C:\Ansys\ansysedt.exe", "/tmp/x", true)]
+        public void ValidateLaunchPath_RejectsUnsafeInput(string executable, string path, bool rejected)
+        {
+            Assert.Equal(rejected, FileClass.ValidateLaunchPath(executable, path) is not null);
+        }
+
+        [Fact]
         public void ToString_AfterCheckFile_ReturnsFileName()
         {
             string path = Path.Combine(tempDir, "project.aedt");
