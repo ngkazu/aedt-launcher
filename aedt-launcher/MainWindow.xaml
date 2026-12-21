@@ -70,7 +70,7 @@
                           VerticalContentAlignment="Center"
                           ToolTip="Search history by full path"
                           SelectionChanged="comboBox_Filename_SelectionChanged"
-                          PreviewKeyDown="comboBox_Filename_PreviewKeyDown"
+                          KeyDown="comboBox_Filename_KeyDown"
                           PreviewTextInput="comboBox_Filename_PreviewTextInput">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>

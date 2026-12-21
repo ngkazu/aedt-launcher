@@ -192,24 +192,38 @@ namespace aedt_launcher
         }
 
         // Typing over a displayed selected path starts a fresh search instead of inserting into the path.
+        // The typed text is written directly so WPF's own insertion (which can leave the text selected) is skipped.
         private void comboBox_Filename_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            if (comboBox_Filename.SelectedItem is not FileClass chosen) return;
             TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
             if (editor is null || !editor.IsKeyboardFocused) return;
-            if (!string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal)) return;
+            if (comboBox_Filename.SelectedItem is not FileClass chosen
+                || !string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal)) return;
 
+            e.Handled = true;
             synchronizingSelection = true;
             comboBox_Filename.SelectedItem = null;
-            editor.Text = string.Empty;
+            editor.Text = e.Text;
+            editor.CaretIndex = editor.Text.Length;
             synchronizingSelection = false;
+            RefreshHistoryView(true, editor.Text);
+            if (historyView.Cast<FileClass>().Any())
+            {
+                comboBox_Filename.IsDropDownOpen = true;
+            }
+            Dispatcher.BeginInvoke(new System.Action(() => editor.Select(editor.Text.Length, 0)),
+                System.Windows.Threading.DispatcherPriority.Background);
         }
 
-        private void comboBox_Filename_PreviewKeyDown(object sender, KeyEventArgs e)
+        private void comboBox_Filename_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Enter) return;
 
-            FileClass? match = historyView.Cast<FileClass>().FirstOrDefault();
+            string typed = comboBox_Filename.Text;
+            FileClass? match = comboBox_Filename.SelectedItem is FileClass chosen
+                && string.Equals(typed, chosen.FileName, System.StringComparison.Ordinal)
+                ? chosen
+                : history.FirstOrDefault(file => file.FileName.Contains(typed, System.StringComparison.OrdinalIgnoreCase));
             if (match is null)
             {
                 match = selectedFile;
