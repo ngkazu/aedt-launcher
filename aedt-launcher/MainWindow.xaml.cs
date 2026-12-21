@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -21,22 +19,16 @@ namespace aedt_launcher
     {
         public static readonly RoutedUICommand AboutCommand = new RoutedUICommand("About", "AboutCommand", typeof(MainWindow));
 
-        private const int MaximumHistoryItems = 50;
-        private readonly ObservableCollection<FileClass> history = new();
-        private readonly ICollectionView historyView;
+        private readonly FileHistory history = new();
         private readonly CompositeCollection comboItems = new();
         private FileClass? selectedFile;
-        private bool filtering;
         private bool synchronizingSelection;
-        private string searchText = string.Empty;
 
         public MainWindow()
         {
             InitializeComponent();
-            historyView = CollectionViewSource.GetDefaultView(history);
-            historyView.Filter = FilterHistoryItem;
             comboItems.Add(new ClearHistoryEntry());
-            comboItems.Add(new CollectionContainer { Collection = historyView });
+            comboItems.Add(new CollectionContainer { Collection = history.View });
             comboBox_Filename.ItemsSource = comboItems;
             comboBox_Filename.AddHandler(
                 TextBoxBase.TextChangedEvent,
@@ -176,7 +168,7 @@ namespace aedt_launcher
                 Dispatcher.BeginInvoke(new System.Action(() => RestoreSearchText(editor, typed, caret)),
                     System.Windows.Threading.DispatcherPriority.Background);
             }
-            if (historyView.Cast<FileClass>().Any())
+            if (history.HasVisibleItems)
             {
                 comboBox_Filename.IsDropDownOpen = true;
             }
@@ -207,7 +199,7 @@ namespace aedt_launcher
             editor.CaretIndex = editor.Text.Length;
             synchronizingSelection = false;
             RefreshHistoryView(true, editor.Text);
-            if (historyView.Cast<FileClass>().Any())
+            if (history.HasVisibleItems)
             {
                 comboBox_Filename.IsDropDownOpen = true;
             }
@@ -223,7 +215,7 @@ namespace aedt_launcher
             FileClass? match = comboBox_Filename.SelectedItem is FileClass chosen
                 && string.Equals(typed, chosen.FileName, System.StringComparison.Ordinal)
                 ? chosen
-                : history.FirstOrDefault(file => file.FileName.Contains(typed, System.StringComparison.OrdinalIgnoreCase));
+                : history.FindFirstMatch(typed);
             if (match is null)
             {
                 match = selectedFile;
@@ -266,16 +258,27 @@ namespace aedt_launcher
 
             if (file == null)
             {
-                this.grid_EmptyHint.Visibility = Visibility.Visible;
-                this.grid_Actions.Visibility = Visibility.Collapsed;
-                this.expander_PackTzr.Visibility = Visibility.Collapsed;
-                this.comboBox_Version.ItemsSource = null;
-                this.comboBox_Version.IsEnabled = false;
-                this.comboBox_Version.ToolTip = null;
-                this.button_Launch.IsEnabled = false;
+                ShowEmptyState();
                 return;
             }
 
+            ShowFileDetails(file);
+            ShowPackager(file);
+        }
+
+        private void ShowEmptyState()
+        {
+            this.grid_EmptyHint.Visibility = Visibility.Visible;
+            this.grid_Actions.Visibility = Visibility.Collapsed;
+            this.expander_PackTzr.Visibility = Visibility.Collapsed;
+            this.comboBox_Version.ItemsSource = null;
+            this.comboBox_Version.IsEnabled = false;
+            this.comboBox_Version.ToolTip = null;
+            this.button_Launch.IsEnabled = false;
+        }
+
+        private void ShowFileDetails(FileClass file)
+        {
             this.grid_EmptyHint.Visibility = Visibility.Collapsed;
             this.grid_Actions.Visibility = Visibility.Visible;
             this.textBlock_Status.Text = file.FileType switch
@@ -288,7 +291,11 @@ namespace aedt_launcher
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             UpdateFileBadge(file);
+            UpdateVersionChoices(file);
+        }
 
+        private void UpdateVersionChoices(FileClass file)
+        {
             IReadOnlyList<InstalledApp> candidates = file.LaunchCandidates;
             this.comboBox_Version.ItemsSource = candidates;
             this.comboBox_Version.SelectedItem = InstalledApps.SelectDefault(file.FileReleaseVersion, candidates);
@@ -297,7 +304,6 @@ namespace aedt_launcher
                 ? "No matching ANSYS version is installed"
                 : null;
             this.button_Launch.IsEnabled = this.comboBox_Version.SelectedItem != null;
-            ShowPackager(file);
         }
 
         public void ReceiveFiles(string[] files)
@@ -325,24 +331,7 @@ namespace aedt_launcher
                 return file;
             }).ToList();
 
-            foreach (FileClass file in detected)
-            {
-                for (int i = history.Count - 1; i >= 0; i--)
-                {
-                    if (string.Equals(history[i].FileName, file.FileName, System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        history.RemoveAt(i);
-                    }
-                }
-            }
-            for (int i = 0; i < detected.Count && i < MaximumHistoryItems; i++)
-            {
-                history.Insert(i, detected[i]);
-            }
-            while (history.Count > MaximumHistoryItems)
-            {
-                history.RemoveAt(history.Count - 1);
-            }
+            history.AddRecent(detected);
 
             if (detected.Count > 0)
             {
@@ -350,23 +339,13 @@ namespace aedt_launcher
             }
         }
 
-        private bool FilterHistoryItem(object item)
-        {
-            if (!filtering || string.IsNullOrEmpty(searchText)) return true;
-            return item is FileClass file
-                && file.FileName.Contains(searchText, System.StringComparison.OrdinalIgnoreCase);
-        }
-
         private void RefreshHistoryView(bool isFiltering, string search)
         {
-            filtering = isFiltering;
-            searchText = search;
             bool previous = synchronizingSelection;
             synchronizingSelection = true;
-            historyView.Refresh();
+            history.Refresh(isFiltering, search);
             synchronizingSelection = previous;
         }
-
         private void SelectFile(FileClass file)
         {
             selectedFile = file;
