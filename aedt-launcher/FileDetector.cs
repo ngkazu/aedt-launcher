@@ -90,7 +90,8 @@ namespace aedt_launcher
             {
                 if (line.Contains("DB_VERSION"))
                 {
-                    return Regex.Replace(line, @"[^0-9.]", "");
+                    string version = Regex.Replace(line, @"[^0-9.]", "");
+                    return string.IsNullOrEmpty(version) ? null : version;
                 }
             }
             return null;
@@ -104,7 +105,7 @@ namespace aedt_launcher
                 if (line.Contains("begin 'Desktop'") && (line = reader.ReadLine()) != null)
                 {
                     var versionText = Regex.Replace(line, @"[^0-9,]", "");
-                    return versionText.Replace(',', '.');
+                    return string.IsNullOrEmpty(versionText) ? null : versionText.Replace(',', '.');
                 }
             }
             return null;
@@ -118,7 +119,7 @@ namespace aedt_launcher
                 string? line = File.ReadLines(modelPath, Encoding.UTF8).FirstOrDefault();
                 if (line == null) return null;
 
-                return new DetectedFile(path, FileKind.Icepak, ParseIcepakVersion(line.Split(' ')) ?? "None", path, false);
+                return new DetectedFile(path, FileKind.Icepak, ParseIcepakVersion(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)) ?? "None", path, false);
             }
             return null;
         }
@@ -143,8 +144,11 @@ namespace aedt_launcher
                         string firstLine = streamReader.ReadLine() ?? string.Empty;
                         string head = firstLine.Substring(0, Math.Min(100, firstLine.Length));
 
-                        string folder = Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, entryKey.Split('/')[0]);
-                        var detected = new DetectedFile(path, FileKind.IcepakPackfile, ParseIcepakVersion(head.Split(' ')) ?? "None", folder, false);
+                        string? parentDirectory = Path.GetDirectoryName(path);
+                        string folder = entryKey.Contains('/')
+                            ? Path.Combine(parentDirectory ?? string.Empty, entryKey.Split('/')[0])
+                            : parentDirectory ?? string.Empty;
+                        var detected = new DetectedFile(path, FileKind.IcepakPackfile, ParseIcepakVersion(head.Split(' ', StringSplitOptions.RemoveEmptyEntries)) ?? "None", folder, false);
                         if (isModel) return detected;
                         fallback = detected;
                     }

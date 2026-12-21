@@ -141,6 +141,57 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void CheckFile_IcepakDirectoryWithRepeatedSpaces_ReadsVersionFromModelFile()
+        {
+            string dir = Path.Combine(tempDir, "packfolder");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "model"), "ICEPAK  2019 Icepak  19.0\n");
+
+            var file = new FileClass();
+            file.CheckFile(dir);
+
+            Assert.Equal("19.0", file.FileVersion);
+        }
+
+        [Fact]
+        public void CheckFile_PackfileWithRootLevelModel_UsesPackfileDirectory()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            DetectedFile? detected = FileDetector.Detect(path);
+
+            Assert.NotNull(detected);
+            Assert.Equal(tempDir, detected.FilePath);
+        }
+
+        [Fact]
+        public void CheckFile_PackfileModelWithRepeatedSpaces_ReadsVersion()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("job/model", "ICEPAK  2019 Icepak  19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal("19.0", file.FileVersion);
+        }
+
+        [Theory]
+        [InlineData("project.aedt", "begin 'Desktop'\nno version\n")]
+        [InlineData("board.siw", "DB_VERSION no version\n")]
+        public void CheckFile_FileWithoutNumericVersion_LeavesTypeNone(string name, string content)
+        {
+            string path = Path.Combine(tempDir, name);
+            File.WriteAllText(path, content);
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Fact]
         public void CheckFile_UnsupportedExtension_LeavesTypeNone()
         {
             string path = Path.Combine(tempDir, "readme.txt");
