@@ -2,21 +2,11 @@
 
 対象: `aedt-launcher/` (WPF / .NET 10, `net10.0-windows`)
 
-## GUI のデザイン改善 (検討事項)
-
-- 場所: `MainWindow.xaml`
-
-### Version の表示を分ける (#53)
-
-- 内容: 「Version」が 2 行あり、ファイルのバージョン（左の入力欄）と起動するバージョン（右のプルダウン）の区別がつきにくい。
-- 対応案: 左の入力欄は「File Version:」、右のプルダウンは「Launch:」などにラベルを分ける。
-- 終了フラグ: [ ]
-
 ## FileDetector.cs の見直し (検討事項)
 
 - 場所: `aedt-launcher/FileDetector.cs`
 
-### 権限エラーが例外として伝播する可能性
+### 権限エラーが例外として伝播する可能性 (#89)
 
 - 場所: `Detect` の `catch` 句（`IsParseException`）
 - 内容: `File.OpenText` などで権限がないファイルを開くと `UnauthorizedAccessException` が発生し、`FileClass.CheckFile` まで伝播する可能性がある（コードからの推測で、未検証）。
@@ -31,6 +21,19 @@
 - 内容: ファイルは ZIP 形式（バイナリ）。中に `<name>.aedb/edb.def` を含む。
 - 調査結果: `edb.def` の先頭に `$begin 'Hdr'` ブロックがあり、`Version='14.2'`、`Encrypted=false` を含む。ファイル内の他の `Version`（`'1.0'`、`2`）は内部用と思われる。`14.2` が AEDT のどのリリースに対応するかは未確認。
 - 対応案: ZIP を開き、`edb.def` の `Hdr` からバージョンを読む。`Encrypted=true` の場合の扱いは要検討。テキスト先頭を読む `a3dcomp` とは方式が異なる。
+- 終了フラグ: [ ]
+
+### 既存の Unpack ボタンで zip / 7z / tar.gz を展開できるようにする (#65)
+
+- 場所: `FileClass.Unpack()`、`MainWindow`（Unpack ボタンの表示条件）
+- 内容: 現在は SharpCompress を Tar / GZip（`.tzr` / `.tgz`）の読み書きにのみ使用している。他の対応形式も既存の Unpack ボタンから展開できるようにする。
+- 対応案:
+  - 対象形式は zip / 7z / tar.gz（tgz）。
+  - 展開先はアーカイブと同じフォルダ（既存の Unpack と同じ）。
+  - 既存ファイルの確認ダイアログやスキップは設けず、クリック数を増やさない。
+  - Unpack ボタンの表示条件を対応形式に広げる。
+- 対象外: `.aedtz` / `.siwz` の展開（別途検討）。rar は読み取りのみの対応のため対象外。
+- 補足: SharpCompress の `ReaderFactory` / `ReaderOptions` で対応できる見込み（未検証）。
 - 終了フラグ: [ ]
 
 
