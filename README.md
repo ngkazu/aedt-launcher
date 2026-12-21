@@ -42,8 +42,11 @@ If the type or version cannot be detected, both show `None`, and the buttons sta
 | SIwave | `.siw`, `.siwz` |
 | Icepak Packfile | `.tzr`, `.tgz` |
 | Icepak folder | A folder that contains `model` |
+| 3D Component | `.a3dcomp` |
 
 Encrypted `.aedtz` and `.siwz` archives cannot be detected.
+
+3D Component files are shown with their type and version, but cannot be launched.
 
 ### Unpacking an Icepak Packfile
 
