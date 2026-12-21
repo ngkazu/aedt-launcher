@@ -36,7 +36,7 @@
                     </Button.Content>
                     <Button.ContextMenu>
                         <ContextMenu Placement="Top">
-                            <MenuItem Header="Theme">
+                            <MenuItem x:Name="menuItem_Theme" Header="Theme">
                                 <MenuItem Header="System" Tag="System" IsCheckable="True" Click="themeMenuItem_Click"/>
                                 <MenuItem Header="Light" Tag="Light" IsCheckable="True" Click="themeMenuItem_Click"/>
                                 <MenuItem Header="Dark" Tag="Dark" IsCheckable="True" Click="themeMenuItem_Click"/>
