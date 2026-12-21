@@ -151,10 +151,7 @@ namespace aedt_launcher
             if (file is null) return;
 
             selectedFile = file;
-            filtering = false;
-            synchronizingSelection = true;
-            historyView.Refresh();
-            synchronizingSelection = false;
+            RefreshHistoryView(false, string.Empty);
             this.textBlock_Status.Text = string.Empty;
             ShowFile(file);
         }
@@ -171,13 +168,9 @@ namespace aedt_launcher
                 return;
             }
 
-            searchText = editor.Text;
-            filtering = true;
             string typed = editor.Text;
             int caret = editor.CaretIndex;
-            synchronizingSelection = true;
-            historyView.Refresh();
-            synchronizingSelection = false;
+            RefreshHistoryView(true, typed);
             if (editor.Text != typed)
             {
                 Dispatcher.BeginInvoke(new System.Action(() => RestoreSearchText(editor, typed, caret)),
@@ -241,10 +234,8 @@ namespace aedt_launcher
             comboBox_Filename.SelectedItem = null;
             comboBox_Filename.Text = string.Empty;
             selectedFile = null;
-            searchText = string.Empty;
-            filtering = false;
+            RefreshHistoryView(false, string.Empty);
             synchronizingSelection = false;
-            historyView.Refresh();
             comboBox_Filename.IsDropDownOpen = false;
             ShowFile(null);
 
@@ -352,13 +343,21 @@ namespace aedt_launcher
                 && file.FileName.Contains(searchText, System.StringComparison.OrdinalIgnoreCase);
         }
 
+        private void RefreshHistoryView(bool isFiltering, string search)
+        {
+            filtering = isFiltering;
+            searchText = search;
+            bool previous = synchronizingSelection;
+            synchronizingSelection = true;
+            historyView.Refresh();
+            synchronizingSelection = previous;
+        }
+
         private void SelectFile(FileClass file)
         {
             selectedFile = file;
-            filtering = false;
-            searchText = string.Empty;
             synchronizingSelection = true;
-            historyView.Refresh();
+            RefreshHistoryView(false, string.Empty);
             comboBox_Filename.SelectedItem = file;
             comboBox_Filename.Text = file.FileName;
             synchronizingSelection = false;
