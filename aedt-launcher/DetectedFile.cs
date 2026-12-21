@@ -9,7 +9,9 @@ namespace aedt_launcher
         Aedt,
         AedtArchive,
         SIwave,
-        SIwaveArchive
+        SIwaveArchive,
+        ThreeDComp,
+        EncryptedThreeDComp
     }
 
     internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked)

@@ -48,8 +48,31 @@ namespace aedt_launcher
             ".aedtz" => ParseZipEntry(path, IsProjectAedtEntry, FileKind.AedtArchive, ParseAEDTversion),
             ".siw" => ParseTextFile(path, FileKind.SIwave, ParseSIversion),
             ".siwz" => ParseZipEntry(path, IsSiwEntry, FileKind.SIwaveArchive, ParseSIversion),
+            ".a3dcomp" => ParseThreeDComponent(path),
             _ => null,
         };
+
+        private static DetectedFile? ParseThreeDComponent(string path)
+        {
+            using var reader = File.OpenText(path);
+            string? version = null;
+            bool encrypted = false;
+            string? line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                version ??= ParseComponentVersion(line);
+                // IsEncrypted is searched in the whole file because it also appears outside the header.
+                encrypted |= line.Contains("IsEncrypted=true");
+            }
+            FileKind kind = encrypted ? FileKind.EncryptedThreeDComp : FileKind.ThreeDComp;
+            return ToDetected(path, kind, version);
+        }
+
+        private static string? ParseComponentVersion(string line)
+        {
+            Match match = Regex.Match(line, @"^\s*Version\((\d{4}),\s*(\d+)\)");
+            return match.Success ? $"{match.Groups[1].Value}.{match.Groups[2].Value}" : null;
+        }
 
         private static DetectedFile? ParseTextFile(string path, FileKind kind, Func<TextReader, string?> readVersion)
         {
