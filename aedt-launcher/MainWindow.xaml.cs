@@ -173,11 +173,43 @@ namespace aedt_launcher
 
             searchText = editor.Text;
             filtering = true;
+            string typed = editor.Text;
+            int caret = editor.CaretIndex;
+            synchronizingSelection = true;
             historyView.Refresh();
+            synchronizingSelection = false;
+            if (editor.Text != typed)
+            {
+                Dispatcher.BeginInvoke(new System.Action(() => RestoreSearchText(editor, typed, caret)),
+                    System.Windows.Threading.DispatcherPriority.Background);
+            }
             if (historyView.Cast<FileClass>().Any())
             {
                 comboBox_Filename.IsDropDownOpen = true;
             }
+        }
+
+        // Deferred so that WPF finishes applying the keystroke before the text is rewritten.
+        private void RestoreSearchText(TextBox editor, string typed, int caret)
+        {
+            synchronizingSelection = true;
+            editor.Text = typed;
+            editor.CaretIndex = System.Math.Min(caret, typed.Length);
+            synchronizingSelection = false;
+        }
+
+        // Typing over a displayed selected path starts a fresh search instead of inserting into the path.
+        private void comboBox_Filename_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            if (comboBox_Filename.SelectedItem is not FileClass chosen) return;
+            TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
+            if (editor is null || !editor.IsKeyboardFocused) return;
+            if (!string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal)) return;
+
+            synchronizingSelection = true;
+            comboBox_Filename.SelectedItem = null;
+            editor.Text = string.Empty;
+            synchronizingSelection = false;
         }
 
         private void comboBox_Filename_PreviewKeyDown(object sender, KeyEventArgs e)
