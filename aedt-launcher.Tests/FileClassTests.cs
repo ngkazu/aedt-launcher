@@ -387,8 +387,8 @@ namespace aedt_launcher.Tests
         [InlineData("IcepakPackfile", "Classic Icepak")]
         [InlineData("AedtArchive", "AEDT")]
         [InlineData("SIwaveArchive", "SIwave")]
-        [InlineData("ThreeDComp", "3D Comp")]
-        [InlineData("EncryptedThreeDComp", "Encrypted 3D Comp")]
+        [InlineData("ThreeDComp", "3D Component")]
+        [InlineData("EncryptedThreeDComp", "Encrypted 3D Component")]
         public void GetTypeName_UsesGuiDisplayNames(string kind, string expected)
         {
             Assert.Equal(expected, FileClass.GetTypeName(Enum.Parse<FileKind>(kind)));

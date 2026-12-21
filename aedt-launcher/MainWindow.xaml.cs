@@ -355,7 +355,7 @@ namespace aedt_launcher
         private void UpdateFileBadge(FileClass file)
         {
             string typeName = FileClass.GetTypeName(file.FileType);
-            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Comp" or "Encrypted 3D Comp";
+            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component";
             this.border_FileBadge.Visibility = hasKnownType ? Visibility.Visible : Visibility.Collapsed;
             if (!hasKnownType) return;
 
