@@ -356,11 +356,39 @@ namespace aedt_launcher.Tests
             Assert.Equal(FileKind.None, file.FileType);
         }
 
+        [Fact]
+        public void CheckFile_UnencryptedThreeDComponent_ReadsVersionFromVersionLine()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestData", "IcepakDesign1.a3dcomp");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.ThreeDComp, file.FileType);
+            Assert.Equal("2027.1", file.FileVersion);
+            Assert.Empty(file.LaunchCandidates);
+        }
+
+        [Fact]
+        public void CheckFile_EncryptedThreeDComponent_ReadsVersionFromVersionLine()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestData", "IcepakDesign1_with_enc.a3dcomp");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.EncryptedThreeDComp, file.FileType);
+            Assert.Equal("2027.1", file.FileVersion);
+            Assert.Empty(file.LaunchCandidates);
+        }
+
         [Theory]
         [InlineData("Icepak", "Classic Icepak")]
         [InlineData("IcepakPackfile", "Classic Icepak")]
         [InlineData("AedtArchive", "AEDT")]
         [InlineData("SIwaveArchive", "SIwave")]
+        [InlineData("ThreeDComp", "3D Comp")]
+        [InlineData("EncryptedThreeDComp", "Encrypted 3D Comp")]
         public void GetTypeName_UsesGuiDisplayNames(string kind, string expected)
         {
             Assert.Equal(expected, FileClass.GetTypeName(Enum.Parse<FileKind>(kind)));

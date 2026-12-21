@@ -16,20 +16,6 @@
 
 - 場所: `aedt-launcher/FileDetector.cs`
 
-### ルート直下の `model` でフォルダが誤判定される (#72)
-
-- 場所: `CheckSAversion` の `folder` の算出（`entryKey.Split('/')[0]`）
-- 内容: tzr/tgz のエントリがフォルダなし（`model` が直下）の場合、フォルダが `<tzrのフォルダ>\model` になる。`Unpack()` は tzr の親フォルダに展開するため、`FilePath` がファイルを指してしまう。
-- 対応案: `/` を含まないエントリでは `Path.GetDirectoryName(path)` を使う。テストは直下に `model` を持つパッケージを追加する。
-- 終了フラグ: [ ]
-
-### バージョンに空文字が入る (#73)
-
-- 場所: `ParseIcepakVersion`、`ParseAEDTversion`、`ParseSIversion`
-- 内容: `ParseIcepakVersion` は連続スペースで空要素を返し、`?? "None"` が効かない。`ParseAEDTversion` と `ParseSIversion` は数字が無くても `""` を返す。
-- 対応案: `Split(' ')` に `StringSplitOptions.RemoveEmptyEntries` を指定する。空の結果は `null` を返す。テストは連続スペースと空バージョンのケースを `FileClassTests.cs` に追加する。
-- 終了フラグ: [ ]
-
 ### 権限エラーが例外として伝播する可能性
 
 - 場所: `Detect` の `catch` 句（`IsParseException`）
@@ -61,13 +47,4 @@
 - 対応案: ZIP を開き、`edb.def` の `Hdr` からバージョンを読む。`Encrypted=true` の場合の扱いは要検討。テキスト先頭を読む `a3dcomp` とは方式が異なる。
 - 終了フラグ: [ ]
 
-## バグ (要確認)
-
-### Classic Icepak の起動でプロジェクト読み込み時にエラーが発生する (#83)
-
-- トリガー: Classic Icepak の起動ボタンをクリック
-- 事象: プロジェクトを読み込んで起動する際にエラーが発生する。
-- 原因（推測、要確認）: Icepak 起動時の引数の間違い。
-- 対応案: エラーメッセージと Icepak に渡しているコマンドライン引数を確認し、手動で同じプロジェクトを起動した場合と比較する。
-- 終了フラグ: [ ]
 

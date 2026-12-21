@@ -42,6 +42,8 @@ namespace aedt_launcher
             FileKind.AedtArchive => "AEDT",
             FileKind.SIwave => "SIwave",
             FileKind.SIwaveArchive => "SIwave",
+            FileKind.ThreeDComp => "3D Comp",
+            FileKind.EncryptedThreeDComp => "Encrypted 3D Comp",
             _ => "None",
         };
 
