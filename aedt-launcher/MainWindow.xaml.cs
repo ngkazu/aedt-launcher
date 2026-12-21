@@ -263,6 +263,20 @@ namespace aedt_launcher
             ShowPackager(file);
         }
 
+        public void ReceiveFiles(string[] files)
+        {
+            if (WindowState == WindowState.Minimized)
+            {
+                WindowState = WindowState.Normal;
+            }
+            Activate();
+
+            if (files.Length > 0)
+            {
+                CheckFiles(files);
+            }
+        }
+
         private void CheckFiles(string[] files)
         {
             this.textBlock_Status.Text = string.Empty;
