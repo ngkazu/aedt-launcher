@@ -21,7 +21,7 @@ namespace aedt_launcher
                 }
                 if (Directory.Exists(path))
                 {
-                    return CheckSAdirectory(path);
+                    return IsEdbFolder(path) ? CheckEdbFolder(path) : CheckSAdirectory(path);
                 }
                 return null;
             }
@@ -49,8 +49,40 @@ namespace aedt_launcher
             ".siw" => ParseTextFile(path, FileKind.SIwave, ParseSIversion),
             ".siwz" => ParseZipEntry(path, IsSiwEntry, FileKind.SIwaveArchive, ParseSIversion),
             ".a3dcomp" => ParseThreeDComponent(path),
+            ".aedbcomp" => ParseZipEntry(path, IsEdbDefEntry, FileKind.LayoutComponent, ParseEdbVersion),
             _ => null,
         };
+
+        private static bool IsEdbFolder(string path) =>
+            string.Equals(Path.GetExtension(path), ".aedb", StringComparison.OrdinalIgnoreCase);
+
+        private static DetectedFile? CheckEdbFolder(string path)
+        {
+            string defPath = Path.Combine(path, "edb.def");
+            if (!File.Exists(defPath)) return null;
+
+            using var defStream = File.OpenRead(defPath);
+            using var reader = new StreamReader(defStream, Encoding.UTF8);
+            return ToDetected(path, FileKind.EcadDatabase, ParseEdbVersion(reader));
+        }
+
+        private static bool IsEdbDefEntry(ZipArchiveEntry entry) =>
+            entry.FullName.EndsWith(".aedb/edb.def", StringComparison.OrdinalIgnoreCase);
+
+        // edb.def is mostly binary, so only the head is read. The Hdr block appears near the start of the file.
+        private const int EdbHeaderReadLength = 4096;
+
+        private static readonly Regex EdbHeaderVersion = new(
+            @"\$begin 'Hdr'(?:(?!\$end 'Hdr').)*?Version='([0-9][0-9.]*)'",
+            RegexOptions.Singleline);
+
+        private static string? ParseEdbVersion(TextReader reader)
+        {
+            var buffer = new char[EdbHeaderReadLength];
+            int read = reader.ReadBlock(buffer, 0, buffer.Length);
+            Match match = EdbHeaderVersion.Match(new string(buffer, 0, read));
+            return match.Success ? match.Groups[1].Value : null;
+        }
 
         private static DetectedFile? ParseThreeDComponent(string path)
         {

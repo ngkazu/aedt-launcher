@@ -44,12 +44,21 @@ namespace aedt_launcher
             FileKind.SIwaveArchive => "SIwave",
             FileKind.ThreeDComp => "3D Component",
             FileKind.EncryptedThreeDComp => "Encrypted 3D Component",
+            FileKind.LayoutComponent => "Layout Component",
+            FileKind.EcadDatabase => "ECAD Database",
             _ => "None",
         };
 
         public string FileVersion => _detected.FileVersion;
 
-        public bool HasKnownDisplayVersion => FileReleaseVersion is not null;
+        public bool HasKnownDisplayVersion => FileReleaseVersion is not null || FileType is FileKind.LayoutComponent or FileKind.EcadDatabase;
+
+        // EDB versions (e.g. 14.2) use a different numbering from AEDT releases, so they are shown as-is and never parsed as ReleaseVersion.
+        public string DisplayVersion => FileType switch
+        {
+            FileKind.LayoutComponent or FileKind.EcadDatabase => $"EDB {FileVersion}",
+            _ => FileReleaseVersion?.Display ?? "Version unknown",
+        };
 
         public void Unpack()
         {

@@ -379,12 +379,11 @@ namespace aedt_launcher
         private void UpdateFileBadge(FileClass file)
         {
             string typeName = FileClass.GetTypeName(file.FileType);
-            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component";
+            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component" or "Layout Component" or "ECAD Database";
             this.border_FileBadge.Visibility = hasKnownType ? Visibility.Visible : Visibility.Collapsed;
             if (!hasKnownType) return;
 
-            string version = file.HasKnownDisplayVersion ? file.FileReleaseVersion!.Value.Display : "Version unknown";
-            this.textBlock_FileBadge.Text = $"{typeName}  ·  {version}";
+            this.textBlock_FileBadge.Text = $"{typeName}  ·  {file.DisplayVersion}";
             this.border_FileBadge.Background = new SolidColorBrush(file.HasKnownDisplayVersion
                 ? System.Windows.Media.Color.FromRgb(218, 235, 255)
                 : System.Windows.Media.Color.FromRgb(92, 98, 108));
