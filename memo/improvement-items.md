@@ -33,6 +33,12 @@
 - 内容: ファイルは ZIP 形式（バイナリ）。中に `<name>.aedb/edb.def` を含む。
 - 調査結果: `edb.def` の先頭に `$begin 'Hdr'` ブロックがあり、`Version='14.2'`、`Encrypted=false` を含む。ファイル内の他の `Version`（`'1.0'`、`2`）は内部用と思われる。`14.2` が AEDT のどのリリースに対応するかは未確認。
 - 対応案: ZIP を開き、`edb.def` の `Hdr` からバージョンを読む。`Encrypted=true` の場合の扱いは要検討。テキスト先頭を読む `a3dcomp` とは方式が異なる。
+- 実装方法（`.aedbcomp` / `.aedb` フォルダの D&D 両対応）:
+  - `.aedb` フォルダ: 直下の `edb.def` を直接開く。`.aedbcomp`: ZIP 内の `*.aedb/edb.def` エントリを開く。どちらも以降は同じ処理。
+  - `edb.def` はバイナリ混在だが、先頭は `<数バイトのバイナリ>$begin 'Hdr' ... $end 'Hdr'` のテキスト。先頭 4KB 程度を読めば足りる。全体は読まない（約 4MB 以上ある）。
+  - 4KB を Latin1 等で 1 バイト 1 文字にデコードし、正規表現 `\$begin 'Hdr'[\s\S]*?Version='([^']+)'[\s\S]*?\$end 'Hdr'` で `Hdr` ブロック内の `Version` を取得する（`Hdr` 外の `Version` を拾わないこと）。`Encrypted=(true|false)` も同様に取得できる。
+  - `Version` は EDB フォーマット固有の番号（実測: `.aedb` で `12.1`、`.aedbcomp` で `14.2`）。AEDT / SIwave のバージョンとは別体系と思われ、公式の対応表も見つからなかった。まずは `EDB 12.1` のように表示し、対応表は複数バージョンのサンプルで実測してから検討する。
+  - `FileKind` に `Aedb` / `AedbComp` を追加し、`DetectedFile.FileVersion` に EDB バージョンを入れる想定。`Encrypted=true` や `Hdr` が無い場合はエラー扱いにするか要検討。
 - 終了フラグ: [ ]
 
 ### 既存の Unpack ボタンで zip / 7z / tar.gz を展開できるようにする (#65)
