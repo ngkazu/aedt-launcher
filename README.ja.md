@@ -43,10 +43,12 @@ aedt-launcher は、ANSYS の解析ファイル（Icepak / AEDT / SIwave）用�
 | Icepak Packfile | `.tzr`、`.tgz` |
 | Icepak フォルダ | `model` を含むフォルダ |
 | 3D Component | `.a3dcomp` |
+| Layout Component | `.aedbcomp` |
+| ECAD Database | `.aedb` フォルダ、または `edb.def` |
 
 暗号化された `.aedtz` / `.siwz` は判定できません。
 
-3D Component ファイルは種類とバージョンを表示しますが、起動はできません。
+3D Component、Layout Component、ECAD Database ファイルは種類とバージョン（後者 2 つは EDB のバージョン）を表示しますが、起動はできません。
 
 ### Packfile の展開
 

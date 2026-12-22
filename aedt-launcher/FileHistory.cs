@@ -37,7 +37,7 @@ namespace aedt_launcher
             {
                 for (int i = items.Count - 1; i >= 0; i--)
                 {
-                    if (string.Equals(items[i].FileName, file.FileName, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(items[i].HistoryPath, file.HistoryPath, StringComparison.OrdinalIgnoreCase))
                     {
                         items.RemoveAt(i);
                     }
@@ -63,7 +63,7 @@ namespace aedt_launcher
         /// </summary>
         public FileClass? FindFirstMatch(string text)
         {
-            return items.FirstOrDefault(file => file.FileName.Contains(text, StringComparison.OrdinalIgnoreCase));
+            return items.FirstOrDefault(file => file.HistoryPath.Contains(text, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace aedt_launcher
         {
             if (!filtering || string.IsNullOrEmpty(searchText)) return true;
             return item is FileClass file
-                && file.FileName.Contains(searchText, StringComparison.OrdinalIgnoreCase);
+                && file.HistoryPath.Contains(searchText, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

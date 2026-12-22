@@ -11,6 +11,7 @@ namespace aedt_launcher
     class FileClass
     {
         private DetectedFile _detected = DetectedFile.None(string.Empty);
+        private string _historyPath = string.Empty;
         private readonly IReadOnlyList<InstalledApp> _installed;
 
         public FileClass() : this(InstalledApps.FromEnvironment())
@@ -24,8 +25,11 @@ namespace aedt_launcher
 
         public string FileName => _detected.FileName;
 
+        // The path that was dropped or entered. It can differ from FileName, e.g. dropping edb.def detects the parent .aedb folder.
+        public string HistoryPath => _historyPath;
+
         // The editable ComboBox uses ToString() for its text when an item is selected.
-        public override string ToString() => FileName;
+        public override string ToString() => HistoryPath;
 
         public FileKind FileType => _detected.FileType;
 
@@ -44,12 +48,21 @@ namespace aedt_launcher
             FileKind.SIwaveArchive => "SIwave",
             FileKind.ThreeDComp => "3D Component",
             FileKind.EncryptedThreeDComp => "Encrypted 3D Component",
+            FileKind.LayoutComponent => "Layout Component",
+            FileKind.EcadDatabase => "ECAD Database",
             _ => "None",
         };
 
         public string FileVersion => _detected.FileVersion;
 
-        public bool HasKnownDisplayVersion => FileReleaseVersion is not null;
+        public bool HasKnownDisplayVersion => FileReleaseVersion is not null || FileType is FileKind.LayoutComponent or FileKind.EcadDatabase;
+
+        // EDB versions (e.g. 14.2) use a different numbering from AEDT releases, so they are shown as-is and never parsed as ReleaseVersion.
+        public string DisplayVersion => FileType switch
+        {
+            FileKind.LayoutComponent or FileKind.EcadDatabase => $"EDB {FileVersion}",
+            _ => FileReleaseVersion?.Display ?? "Version unknown",
+        };
 
         public void Unpack()
         {
@@ -79,6 +92,7 @@ namespace aedt_launcher
 
         public void CheckFile(string path)
         {
+            _historyPath = path;
             _detected = FileDetector.Detect(path) ?? DetectedFile.None(path);
         }
 

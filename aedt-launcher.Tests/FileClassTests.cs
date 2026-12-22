@@ -382,6 +382,74 @@ namespace aedt_launcher.Tests
             Assert.Empty(file.LaunchCandidates);
         }
 
+        [Fact]
+        public void CheckFile_LayoutComponentArchive_ReadsEdbVersionFromHeader()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestData", "Wide_PCB_EMDesign1.aedbcomp");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.LayoutComponent, file.FileType);
+            Assert.Equal("EDB 14.2", file.DisplayVersion);
+            Assert.Empty(file.LaunchCandidates);
+        }
+
+        [Fact]
+        public void CheckFile_LayoutComponentFolder_ReadsEdbVersionFromEdbDef()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestData", "bd-sample.aedb");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.EcadDatabase, file.FileType);
+            Assert.Equal("EDB 12.1", file.DisplayVersion);
+        }
+
+        [Fact]
+        public void CheckFile_EdbDefFileOutsideAedbFolder_DetectsContainingFolder()
+        {
+            string dir = Path.Combine(tempDir, "plain");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "edb.def");
+            File.WriteAllText(path, "$begin 'Hdr'\nVersion='14.2'\n$end 'Hdr'\n");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.EcadDatabase, file.FileType);
+            Assert.Equal(dir, file.FileName);
+            Assert.Equal(path, file.HistoryPath);
+            Assert.Equal("EDB 14.2", file.DisplayVersion);
+        }
+
+        [Fact]
+        public void CheckFile_EdbDefFile_DetectsParentAedbFolder()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestData", "bd-sample.aedb", "edb.def");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.EcadDatabase, file.FileType);
+            Assert.Equal(Path.GetDirectoryName(path), file.FileName);
+            Assert.Equal(path, file.HistoryPath);
+            Assert.Equal("EDB 12.1", file.DisplayVersion);
+        }
+
+        [Fact]
+        public void CheckFile_LayoutComponentArchiveWithoutEdbDef_IsNotDetected()
+        {
+            string path = Path.Combine(tempDir, "empty.aedbcomp");
+            CreateZip(path, ("readme.txt", "x"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
         [Theory]
         [InlineData("Icepak", "Classic Icepak")]
         [InlineData("IcepakPackfile", "Classic Icepak")]
@@ -389,6 +457,8 @@ namespace aedt_launcher.Tests
         [InlineData("SIwaveArchive", "SIwave")]
         [InlineData("ThreeDComp", "3D Component")]
         [InlineData("EncryptedThreeDComp", "Encrypted 3D Component")]
+        [InlineData("LayoutComponent", "Layout Component")]
+        [InlineData("EcadDatabase", "ECAD Database")]
         public void GetTypeName_UsesGuiDisplayNames(string kind, string expected)
         {
             Assert.Equal(expected, FileClass.GetTypeName(Enum.Parse<FileKind>(kind)));

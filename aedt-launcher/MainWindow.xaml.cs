@@ -134,7 +134,7 @@ namespace aedt_launcher
             {
                 synchronizingSelection = true;
                 comboBox_Filename.SelectedItem = selectedFile;
-                comboBox_Filename.Text = selectedFile?.FileName ?? string.Empty;
+                comboBox_Filename.Text = selectedFile?.HistoryPath ?? string.Empty;
                 synchronizingSelection = false;
                 return;
             }
@@ -155,7 +155,7 @@ namespace aedt_launcher
             TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
             if (editor is null || !editor.IsKeyboardFocused) return;
             if (comboBox_Filename.SelectedItem is FileClass chosen
-                && string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal))
+                && string.Equals(editor.Text, chosen.HistoryPath, System.StringComparison.Ordinal))
             {
                 return;
             }
@@ -190,7 +190,7 @@ namespace aedt_launcher
             TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
             if (editor is null || !editor.IsKeyboardFocused) return;
             if (comboBox_Filename.SelectedItem is not FileClass chosen
-                || !string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal)) return;
+                || !string.Equals(editor.Text, chosen.HistoryPath, System.StringComparison.Ordinal)) return;
 
             e.Handled = true;
             synchronizingSelection = true;
@@ -213,7 +213,7 @@ namespace aedt_launcher
 
             string typed = comboBox_Filename.Text;
             FileClass? match = comboBox_Filename.SelectedItem is FileClass chosen
-                && string.Equals(typed, chosen.FileName, System.StringComparison.Ordinal)
+                && string.Equals(typed, chosen.HistoryPath, System.StringComparison.Ordinal)
                 ? chosen
                 : history.FindFirstMatch(typed);
             if (match is null)
@@ -254,7 +254,7 @@ namespace aedt_launcher
 
         private void ShowFile(FileClass? file)
         {
-            this.comboBox_Filename.ToolTip = file?.FileName;
+            this.comboBox_Filename.ToolTip = file?.HistoryPath;
 
             if (file == null)
             {
@@ -352,7 +352,7 @@ namespace aedt_launcher
             synchronizingSelection = true;
             RefreshHistoryView(false, string.Empty);
             comboBox_Filename.SelectedItem = file;
-            comboBox_Filename.Text = file.FileName;
+            comboBox_Filename.Text = file.HistoryPath;
             synchronizingSelection = false;
             this.textBlock_Status.Text = string.Empty;
             ShowFile(file);
@@ -379,12 +379,11 @@ namespace aedt_launcher
         private void UpdateFileBadge(FileClass file)
         {
             string typeName = FileClass.GetTypeName(file.FileType);
-            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component";
+            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component" or "Layout Component" or "ECAD Database";
             this.border_FileBadge.Visibility = hasKnownType ? Visibility.Visible : Visibility.Collapsed;
             if (!hasKnownType) return;
 
-            string version = file.HasKnownDisplayVersion ? file.FileReleaseVersion!.Value.Display : "Version unknown";
-            this.textBlock_FileBadge.Text = $"{typeName}  ·  {version}";
+            this.textBlock_FileBadge.Text = $"{typeName}  ·  {file.DisplayVersion}";
             this.border_FileBadge.Background = new SolidColorBrush(file.HasKnownDisplayVersion
                 ? System.Windows.Media.Color.FromRgb(218, 235, 255)
                 : System.Windows.Media.Color.FromRgb(92, 98, 108));

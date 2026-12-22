@@ -43,10 +43,12 @@ If the type or version cannot be detected, both show `None`, and the buttons sta
 | Icepak Packfile | `.tzr`, `.tgz` |
 | Icepak folder | A folder that contains `model` |
 | 3D Component | `.a3dcomp` |
+| Layout Component | `.aedbcomp` |
+| ECAD Database | `.aedb` フォルダ、または `edb.def` |
 
 Encrypted `.aedtz` and `.siwz` archives cannot be detected.
 
-3D Component files are shown with their type and version, but cannot be launched.
+3D Component, Layout Component, and ECAD Database files are shown with their type and version (EDB version for the last two), but cannot be launched.
 
 ### Unpacking an Icepak Packfile
 
