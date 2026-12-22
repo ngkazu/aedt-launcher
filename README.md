@@ -44,7 +44,7 @@ If the type or version cannot be detected, both show `None`, and the buttons sta
 | Icepak folder | A folder that contains `model` |
 | 3D Component | `.a3dcomp` |
 | Layout Component | `.aedbcomp` |
-| ECAD Database | `.aedb` フォルダ、または `edb.def` |
+| ECAD Database | `.aedb` folder, or `edb.def` |
 
 Encrypted `.aedtz` and `.siwz` archives cannot be detected.
 
