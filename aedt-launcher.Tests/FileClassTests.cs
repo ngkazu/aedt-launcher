@@ -408,6 +408,23 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void CheckFile_EdbDefFileOutsideAedbFolder_DetectsContainingFolder()
+        {
+            string dir = Path.Combine(tempDir, "plain");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "edb.def");
+            File.WriteAllText(path, "$begin 'Hdr'\nVersion='14.2'\n$end 'Hdr'\n");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.EcadDatabase, file.FileType);
+            Assert.Equal(dir, file.FileName);
+            Assert.Equal(path, file.HistoryPath);
+            Assert.Equal("EDB 14.2", file.DisplayVersion);
+        }
+
+        [Fact]
         public void CheckFile_EdbDefFile_DetectsParentAedbFolder()
         {
             string path = Path.Combine(AppContext.BaseDirectory, "TestData", "bd-sample.aedb", "edb.def");

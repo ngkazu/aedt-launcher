@@ -18,7 +18,7 @@ namespace aedt_launcher
                 if (File.Exists(path))
                 {
                     string? folder = Path.GetDirectoryName(path);
-                    if (IsEdbDefFile(path) && folder is not null && IsEdbFolder(folder))
+                    if (IsEdbDefFile(path) && folder is not null)
                     {
                         return CheckEdbFolder(folder);
                     }
