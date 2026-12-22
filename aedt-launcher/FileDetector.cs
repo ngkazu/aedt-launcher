@@ -17,6 +17,11 @@ namespace aedt_launcher
             {
                 if (File.Exists(path))
                 {
+                    string? folder = Path.GetDirectoryName(path);
+                    if (IsEdbDefFile(path) && folder is not null && IsEdbFolder(folder))
+                    {
+                        return CheckEdbFolder(folder);
+                    }
                     return DetectFile(path);
                 }
                 if (Directory.Exists(path))
@@ -55,6 +60,9 @@ namespace aedt_launcher
 
         private static bool IsEdbFolder(string path) =>
             string.Equals(Path.GetExtension(path), ".aedb", StringComparison.OrdinalIgnoreCase);
+
+        private static bool IsEdbDefFile(string path) =>
+            string.Equals(Path.GetFileName(path), "edb.def", StringComparison.OrdinalIgnoreCase);
 
         private static DetectedFile? CheckEdbFolder(string path)
         {

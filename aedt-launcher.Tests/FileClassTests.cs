@@ -408,6 +408,20 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void CheckFile_EdbDefFile_DetectsParentAedbFolder()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestData", "bd-sample.aedb", "edb.def");
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.EcadDatabase, file.FileType);
+            Assert.Equal(Path.GetDirectoryName(path), file.FileName);
+            Assert.Equal(path, file.HistoryPath);
+            Assert.Equal("EDB 12.1", file.DisplayVersion);
+        }
+
+        [Fact]
         public void CheckFile_LayoutComponentArchiveWithoutEdbDef_IsNotDetected()
         {
             string path = Path.Combine(tempDir, "empty.aedbcomp");

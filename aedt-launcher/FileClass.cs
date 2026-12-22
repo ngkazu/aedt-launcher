@@ -11,6 +11,7 @@ namespace aedt_launcher
     class FileClass
     {
         private DetectedFile _detected = DetectedFile.None(string.Empty);
+        private string _historyPath = string.Empty;
         private readonly IReadOnlyList<InstalledApp> _installed;
 
         public FileClass() : this(InstalledApps.FromEnvironment())
@@ -24,8 +25,11 @@ namespace aedt_launcher
 
         public string FileName => _detected.FileName;
 
+        // The path that was dropped or entered. It can differ from FileName, e.g. dropping edb.def detects the parent .aedb folder.
+        public string HistoryPath => _historyPath;
+
         // The editable ComboBox uses ToString() for its text when an item is selected.
-        public override string ToString() => FileName;
+        public override string ToString() => HistoryPath;
 
         public FileKind FileType => _detected.FileType;
 
@@ -88,6 +92,7 @@ namespace aedt_launcher
 
         public void CheckFile(string path)
         {
+            _historyPath = path;
             _detected = FileDetector.Detect(path) ?? DetectedFile.None(path);
         }
 

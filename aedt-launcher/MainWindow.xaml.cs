@@ -134,7 +134,7 @@ namespace aedt_launcher
             {
                 synchronizingSelection = true;
                 comboBox_Filename.SelectedItem = selectedFile;
-                comboBox_Filename.Text = selectedFile?.FileName ?? string.Empty;
+                comboBox_Filename.Text = selectedFile?.HistoryPath ?? string.Empty;
                 synchronizingSelection = false;
                 return;
             }
@@ -155,7 +155,7 @@ namespace aedt_launcher
             TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
             if (editor is null || !editor.IsKeyboardFocused) return;
             if (comboBox_Filename.SelectedItem is FileClass chosen
-                && string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal))
+                && string.Equals(editor.Text, chosen.HistoryPath, System.StringComparison.Ordinal))
             {
                 return;
             }
@@ -190,7 +190,7 @@ namespace aedt_launcher
             TextBox? editor = comboBox_Filename.Template.FindName("PART_EditableTextBox", comboBox_Filename) as TextBox;
             if (editor is null || !editor.IsKeyboardFocused) return;
             if (comboBox_Filename.SelectedItem is not FileClass chosen
-                || !string.Equals(editor.Text, chosen.FileName, System.StringComparison.Ordinal)) return;
+                || !string.Equals(editor.Text, chosen.HistoryPath, System.StringComparison.Ordinal)) return;
 
             e.Handled = true;
             synchronizingSelection = true;
@@ -213,7 +213,7 @@ namespace aedt_launcher
 
             string typed = comboBox_Filename.Text;
             FileClass? match = comboBox_Filename.SelectedItem is FileClass chosen
-                && string.Equals(typed, chosen.FileName, System.StringComparison.Ordinal)
+                && string.Equals(typed, chosen.HistoryPath, System.StringComparison.Ordinal)
                 ? chosen
                 : history.FindFirstMatch(typed);
             if (match is null)
@@ -254,7 +254,7 @@ namespace aedt_launcher
 
         private void ShowFile(FileClass? file)
         {
-            this.comboBox_Filename.ToolTip = file?.FileName;
+            this.comboBox_Filename.ToolTip = file?.HistoryPath;
 
             if (file == null)
             {
@@ -352,7 +352,7 @@ namespace aedt_launcher
             synchronizingSelection = true;
             RefreshHistoryView(false, string.Empty);
             comboBox_Filename.SelectedItem = file;
-            comboBox_Filename.Text = file.FileName;
+            comboBox_Filename.Text = file.HistoryPath;
             synchronizingSelection = false;
             this.textBlock_Status.Text = string.Empty;
             ShowFile(file);
