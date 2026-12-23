@@ -1,6 +1,8 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Security.Principal;
 using System.Text;
 using aedt_launcher;
 using SharpCompress.Common;
@@ -272,6 +274,47 @@ namespace aedt_launcher.Tests
             Assert.False(Directory.Exists(Path.Combine(tempDir, "a&echo X&b")));
         }
 
+        [Fact]
+        public void CheckFile_UnreadableAedtFile_LeavesTypeNoneWithoutThrowing()
+        {
+            string path = Path.Combine(tempDir, "project.aedt");
+            File.WriteAllText(path, "begin 'Desktop'\n\t2019,1\n");
+
+            SetReadDenied(path, denied: true);
+            try
+            {
+                var file = new FileClass();
+                file.CheckFile(path);
+
+                Assert.Equal(FileKind.None, file.FileType);
+            }
+            finally
+            {
+                SetReadDenied(path, denied: false);
+            }
+        }
+
+        [Fact]
+        public void Unpack_UnreadablePackfile_SetsTypeToError()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("job/model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            SetReadDenied(path, denied: true);
+            try
+            {
+                file.Unpack();
+
+                Assert.Equal(FileKind.Error, file.FileType);
+            }
+            finally
+            {
+                SetReadDenied(path, denied: false);
+            }
+        }
+
         [Theory]
         [InlineData(@"C:\Ansys\run.bat", @"C:\work\a&calc&b", true)]
         [InlineData(@"C:\Ansys\run.bat", @"C:\work\50%PATH%", true)]
@@ -472,6 +515,30 @@ namespace aedt_launcher.Tests
             {
                 using var entryStream = zip.CreateEntry(name).Open();
                 entryStream.Write(Encoding.UTF8.GetBytes(content));
+            }
+        }
+
+        private static void SetReadDenied(string path, bool denied)
+        {
+            string sid = "*" + WindowsIdentity.GetCurrent().User!.Value;
+            var psi = new ProcessStartInfo("icacls") { UseShellExecute = false, CreateNoWindow = true };
+            psi.ArgumentList.Add(path);
+            if (denied)
+            {
+                psi.ArgumentList.Add("/deny");
+                psi.ArgumentList.Add(sid + ":(R)");
+            }
+            else
+            {
+                psi.ArgumentList.Add("/remove:d");
+                psi.ArgumentList.Add(sid);
+            }
+
+            using Process process = Process.Start(psi)!;
+            process.WaitForExit();
+            if (process.ExitCode != 0)
+            {
+                throw new InvalidOperationException($"icacls failed with exit code {process.ExitCode}.");
             }
         }
 
