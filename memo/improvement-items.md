@@ -2,17 +2,6 @@
 
 対象: `aedt-launcher/` (WPF / .NET 10, `net10.0-windows`)
 
-## FileDetector.cs の見直し (検討事項)
-
-- 場所: `aedt-launcher/FileDetector.cs`
-
-### 権限エラーが例外として伝播する可能性 (#89)
-
-- 場所: `Detect` の `catch` 句（`IsParseException`）
-- 内容: `File.OpenText` などで権限がないファイルを開くと `UnauthorizedAccessException` が発生し、`FileClass.CheckFile` まで伝播する可能性がある（コードからの推測で、未検証）。
-- 対応案: 捕捉対象に加えるかを決めてから、再現するかを確認する。
-- 終了フラグ: [ ]
-
 ## リファクタリング (検討事項)
 
 ### FileClass / FileDetector / IcepakPackager の整理 (#94)
