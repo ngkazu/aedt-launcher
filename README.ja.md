@@ -91,6 +91,7 @@ Icepak のフォルダの場合は、ボタンの下の **Pack tzr** を開き�
 
 - [技術的な詳細](https://github.com/ngkazu/aedt-launcher/blob/main/docs/technical-details.ja.md): 判定ルール、インストール済みバージョンの取得、起動バージョンの選択
 - [CONTRIBUTING.md](https://github.com/ngkazu/aedt-launcher/blob/main/CONTRIBUTING.md)（英語）: ビルド、テスト、リリース
+- [リリースノート](https://github.com/ngkazu/aedt-launcher/blob/main/RELEASE.ja.md): バージョンごとの変更内容
 
 ## 依存パッケージ
 

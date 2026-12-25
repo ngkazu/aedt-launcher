@@ -29,6 +29,19 @@
 
 ## 機能追加 (検討事項)
 
+### アプリ内でリリースノートを表示する (#105)
+
+- 背景: main ブランチとリリース済みバージョンの間に差があり、今動いているバージョンで何が実装済みかを把握しにくい。リポジトリ直下に `RELEASE.md` / `RELEASE.ja.md`（タグ別・新しい順のリリースノート）は用意済みだが、GitHub 上でしか見られない。
+- 対応案:
+  - `RELEASE.md` / `RELEASE.ja.md` をビルド時にアプリへ埋め込む（`aedt-launcher.csproj` に `EmbeddedResource` として追加。ファイル自体はリポジトリ直下に置いたまま）。
+  - 軽量な Markdown → `FlowDocument` 変換処理を実装する（見出し `#`/`##`/`###`、箇条書き `-`、インラインコード `` ` ``、リンク `[text](url)` のみ対応。外部 Markdown ライブラリは導入しない）。
+  - `ReleaseNotesWindow` を新規作成し `RichTextBox` で表示（`AboutWindow` と同様のモーダルウィンドウ）。既定は英語表示、先頭行の `[日本語]` / `[English]` リンクのクリックでウィンドウ内の表示言語を切り替える（ブラウザは開かない）。外部リンク(`http`〜)は既存の `GitHubButton_Click` と同様にブラウザで開く。
+  - `AboutWindow` に「Release Notes」ボタンを追加。
+  - Markdown 変換処理のユニットテストを `aedt-launcher.Tests` に追加。
+- 対象外: 新バージョン起動時の自動表示（設定の永続化の仕組みが無いため別タスク）。
+- 補足: 実現した場合、`RELEASE.md` / `RELEASE.ja.md` は「ビルド入力の一部」になるため、リリース手順（`memo/github-workflow.md`）への追記が別途必要。
+- 終了フラグ: [ ]
+
 ### 既存の Unpack ボタンで zip / 7z / tar.gz を展開できるようにする (#65)
 
 - 場所: `FileClass.Unpack()`、`MainWindow`（Unpack ボタンの表示条件）

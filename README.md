@@ -91,6 +91,7 @@ The choices depend on the file type and version. See [Version choices](https://g
 
 - [Technical details](https://github.com/ngkazu/aedt-launcher/blob/main/docs/technical-details.md): detection rules, installation lookup, and version selection
 - [CONTRIBUTING.md](https://github.com/ngkazu/aedt-launcher/blob/main/CONTRIBUTING.md): building, testing, and releasing
+- [Release notes](https://github.com/ngkazu/aedt-launcher/blob/main/RELEASE.md): what's new in each version
 
 ## Dependencies
 
