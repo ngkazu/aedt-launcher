@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace aedt_launcher
@@ -11,6 +12,7 @@ namespace aedt_launcher
     public partial class ReleaseNotesWindow : Window
     {
         private const string EnglishDocumentName = "RELEASE.md";
+        private const double BodyFontSize = 11;
 
         public ReleaseNotesWindow()
         {
@@ -20,7 +22,7 @@ namespace aedt_launcher
 
         private void ShowDocument(string documentName)
         {
-            var document = new FlowDocument { PagePadding = new Thickness(4) };
+            var document = new FlowDocument { PagePadding = new Thickness(4), FontSize = BodyFontSize };
             List? currentList = null;
 
             foreach (ReleaseNoteBlock block in ReleaseNotesParser.Parse(LoadEmbeddedText(documentName)))
@@ -52,9 +54,9 @@ namespace aedt_launcher
                 paragraph.FontWeight = FontWeights.Bold;
                 paragraph.FontSize = block.Level switch
                 {
-                    1 => 20,
-                    2 => 16,
-                    _ => 14,
+                    1 => 18,
+                    2 => 14,
+                    _ => 12,
                 };
                 paragraph.Margin = new Thickness(0, block.Level == 1 ? 4 : 12, 0, 4);
             }
@@ -74,21 +76,44 @@ namespace aedt_launcher
                 case ReleaseNoteInlineKind.Code:
                     return new Run(inline.Text) { FontFamily = new FontFamily("Consolas") };
                 case ReleaseNoteInlineKind.Link:
-                    var hyperlink = new Hyperlink(new Run(inline.Text)) { Tag = inline.Url, Foreground = new SolidColorBrush(Color.FromRgb(0x07, 0x59, 0xD6)) };
-                    hyperlink.Click += Hyperlink_Click;
-                    return hyperlink;
+                    return new Hyperlink(new Run(inline.Text)) { Tag = inline.Url, Foreground = new SolidColorBrush(Color.FromRgb(0x07, 0x59, 0xD6)) };
                 default:
                     return new Run(inline.Text);
             }
         }
 
-        private void Hyperlink_Click(object sender, RoutedEventArgs e)
+        // Hit-testing on mouse up instead of Hyperlink.Click, because Click is not raised reliably for
+        // hyperlinks without NavigateUri inside a RichTextBox.
+        private void releaseNotesRichTextBox_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (sender is not Hyperlink { Tag: string url })
+            TextPointer? position = releaseNotesRichTextBox.GetPositionFromPoint(e.GetPosition(releaseNotesRichTextBox), true);
+            Hyperlink? hyperlink = FindHyperlink(position?.Parent);
+            if (hyperlink is not { Tag: string url })
             {
                 return;
             }
 
+            OpenLink(url);
+            e.Handled = true;
+        }
+
+        private static Hyperlink? FindHyperlink(DependencyObject? element)
+        {
+            while (element is not null)
+            {
+                if (element is Hyperlink hyperlink)
+                {
+                    return hyperlink;
+                }
+
+                element = (element as FrameworkContentElement)?.Parent;
+            }
+
+            return null;
+        }
+
+        private void OpenLink(string url)
+        {
             ReleaseNoteLink link = ReleaseNotesLinks.Resolve(url);
             switch (link.Action)
             {
