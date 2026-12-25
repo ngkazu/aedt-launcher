@@ -207,8 +207,10 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void CheckFile_NonGzipTgz_LeavesTypeNone()
+        public void CheckFile_Tgz_LeavesTypeNone()
         {
+            // .tgz is no longer routed to CheckSAversion, so detection never
+            // even attempts to read the file; any .tgz is left untyped.
             string path = Path.Combine(tempDir, "broken.tgz");
             File.WriteAllText(path, "not a gzip file");
 
@@ -219,8 +221,24 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void CheckFile_ValidTgzPackfile_LeavesTypeNone()
+        {
+            // Even a .tgz file that is a well-formed Icepak packfile (contains
+            // a "model" entry) is left untyped, since .tgz is no longer detected.
+            string path = Path.Combine(tempDir, "packfile.tgz");
+            CreatePackfile(path, ("model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.None, file.FileType);
+        }
+
+        [Fact]
         public void Unpack_NonGzipTgz_SetsTypeToError()
         {
+            // Unpack() does not gate on FileType, so it still attempts to
+            // extract the file and reports the failure independent of detection.
             string path = Path.Combine(tempDir, "broken.tgz");
             File.WriteAllText(path, "not a gzip file");
 

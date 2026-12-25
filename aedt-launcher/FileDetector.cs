@@ -48,7 +48,7 @@ namespace aedt_launcher
 
         private static DetectedFile? DetectFile(string path) => Path.GetExtension(path).ToLowerInvariant() switch
         {
-            ".tzr" or ".tgz" => CheckSAversion(path),
+            ".tzr" => CheckSAversion(path),
             ".aedt" => ParseTextFile(path, FileKind.Aedt, ParseAEDTversion),
             ".aedtz" => ParseZipEntry(path, IsProjectAedtEntry, FileKind.AedtArchive, ParseAEDTversion),
             ".siw" => ParseTextFile(path, FileKind.SIwave, ParseSIversion),
