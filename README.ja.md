@@ -8,8 +8,9 @@ aedt-launcher は、ANSYS の解析ファイル（Icepak / AEDT / SIwave）用�
 
 - ファイルの種類とバージョンを自動判定
 - ファイルに対応するバージョンの ANSYS を起動
-- Icepak Packfile（`.tzr` / `.tgz`）を展開
+- Icepak Packfile やその他の対応アーカイブ（ZIP、Tar 系、RAR、ACE、ARC、ARJ、LZW など）を展開
 - Icepak のプロジェクトフォルダを `.tzr` Packfile にまとめる
+- 任意のファイルやフォルダを ZIP / Tar アーカイブに圧縮
 - ライト / ダーク テーマに対応
 - GitHub で新しいリリースを確認
 
@@ -40,19 +41,22 @@ aedt-launcher は、ANSYS の解析ファイル（Icepak / AEDT / SIwave）用�
 | --- | --- |
 | AEDT | `.aedt`、`.aedtz` |
 | SIwave | `.siw`、`.siwz` |
-| Icepak Packfile | `.tzr`、`.tgz` |
+| Icepak Packfile | `.tzr` |
 | Icepak フォルダ | `model` を含むフォルダ |
 | 3D Component | `.a3dcomp` |
 | Layout Component | `.aedbcomp` |
 | ECAD Database | `.aedb` フォルダ、または `edb.def` |
+| Archive | 上記以外で、ZIP、Tar（単体、または GZip/BZip2/LZip/XZ でラップ）、GZip、RAR、ACE、ARC、ARJ、LZW のいずれかとして認識できるファイル |
+| Folder | 上記以外のフォルダ |
+| File | 上記以外のファイル |
 
 暗号化された `.aedtz` / `.siwz` は判定できません。
 
-3D Component、Layout Component、ECAD Database ファイルは種類とバージョン（後者 2 つは EDB のバージョン）を表示しますが、起動はできません。
+3D Component、Layout Component、ECAD Database ファイルは種類とバージョン（後者 2 つは EDB のバージョン）を表示しますが、起動はできません。Archive、Folder、File は種類のみ表示され、起動はできません。
 
-### Packfile の展開
+### アーカイブの展開
 
-Icepak Packfile の場合は **Unpack** をクリックすると、アーカイブをそのファイルがあるフォルダに展開します。
+Icepak Packfile、またはその他の対応アーカイブの場合は **Unpack** をクリックすると、そのファイルがあるフォルダに内容を展開します。同名のファイルやフォルダが既にある場合は上書きされます。
 
 ### Icepak フォルダのパック
 
@@ -60,6 +64,13 @@ Icepak のフォルダの場合は、ボタンの下の **Pack tzr** を開き�
 
 - **Solution ID**: `main` は `model` と `problem` をパックします。`ALL` は `main` とフォルダ内のすべてのソリューションをパックします。
 - 出力先は親フォルダで、ファイル名は `<フォルダ名>_<Solution ID>.tzr` です（例: `Box_main.tzr`）。
+
+### ファイル・フォルダの圧縮
+
+Folder または File の場合は、ボタンの下の **Compression** を開きます。
+
+- **Compression Format**: 作成するアーカイブ形式を選びます（ZIP、Tar Only、Tar + GZip、Tar + BZip2、Tar + LZip。ファイル単体の場合は GZip Only も選べます）。
+- 出力先は元のファイル・フォルダと同じ場所で、ファイル名は `<名前><選択した形式の既定拡張子>` です（例: `Box.zip`、`data.txt.gz`）。
 
 ### 設定
 
@@ -95,7 +106,7 @@ Icepak のフォルダの場合は、ボタンの下の **Pack tzr** を開き�
 
 ## 依存パッケージ
 
-- [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12（Tar / GZip の読み取りと展開に使用）
+- [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12（ZIP、Tar 系、GZip、RAR、ACE、ARC、ARJ、LZW の読み取り・展開と、ZIP、Tar 系、GZip の書き込みに使用）
 
 ## ライセンス
 

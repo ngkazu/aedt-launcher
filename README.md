@@ -8,8 +8,9 @@ aedt-launcher is a Windows launcher for ANSYS project files (Icepak / AEDT / SIw
 
 - Detects the file type and version automatically
 - Launches the ANSYS version that matches the file
-- Unpacks Icepak Packfiles (`.tzr` / `.tgz`)
+- Unpacks Icepak Packfiles and other recognized archives (ZIP, Tar variants, RAR, ACE, ARC, ARJ, LZW, ...)
 - Packs an Icepak project folder into `.tzr` Packfiles
+- Compresses any other file or folder into a ZIP or Tar archive
 - Light and dark themes
 - Checks GitHub for new releases
 
@@ -40,19 +41,22 @@ If the type or version cannot be detected, both show `None`, and the buttons sta
 | --- | --- |
 | AEDT | `.aedt`, `.aedtz` |
 | SIwave | `.siw`, `.siwz` |
-| Icepak Packfile | `.tzr`, `.tgz` |
+| Icepak Packfile | `.tzr` |
 | Icepak folder | A folder that contains `model` |
 | 3D Component | `.a3dcomp` |
 | Layout Component | `.aedbcomp` |
 | ECAD Database | `.aedb` folder, or `edb.def` |
+| Archive | Any other file recognized as a ZIP, Tar (plain or wrapped in GZip/BZip2/LZip/XZ), GZip, RAR, ACE, ARC, ARJ, or LZW archive |
+| Folder | Any other folder |
+| File | Any other file |
 
 Encrypted `.aedtz` and `.siwz` archives cannot be detected.
 
-3D Component, Layout Component, and ECAD Database files are shown with their type and version (EDB version for the last two), but cannot be launched.
+3D Component, Layout Component, and ECAD Database files are shown with their type and version (EDB version for the last two), but cannot be launched. Archive, Folder, and File entries are shown with their type only and cannot be launched.
 
-### Unpacking an Icepak Packfile
+### Unpacking an archive
 
-For an Icepak Packfile, click **Unpack** to extract the archive into the folder that contains it.
+For an Icepak Packfile or any other recognized archive, click **Unpack** to extract its contents into the folder that contains it. Existing files and folders with the same name are overwritten.
 
 ### Packing an Icepak folder
 
@@ -60,6 +64,13 @@ For an Icepak folder, expand **Pack tzr** below the buttons.
 
 - **Solution ID**: `main` packs `model` and `problem`. `ALL` packs `main` and every solution in the folder.
 - The output is written to the parent folder as `<folder name>_<solution ID>.tzr` (for example, `Box_main.tzr`).
+
+### Compressing a file or folder
+
+For a Folder or File entry, expand **Compression** below the buttons.
+
+- **Compression Format**: choose the archive format to create (ZIP, Tar Only, Tar + GZip, Tar + BZip2, Tar + LZip; GZip Only is also offered for a single file).
+- The output is written next to the source as `<name><default extension for the format>` (for example, `Box.zip` or `data.txt.gz`).
 
 ### Settings
 
@@ -95,7 +106,7 @@ The choices depend on the file type and version. See [Version choices](https://g
 
 ## Dependencies
 
-- [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12 (used to read and extract Tar / GZip archives)
+- [SharpCompress](https://github.com/adamhathcock/sharpcompress) 0.50.12 (used to read/extract ZIP, Tar variants, GZip, RAR, ACE, ARC, ARJ, and LZW archives, and to write ZIP, Tar variants, and GZip archives)
 
 ## License
 
