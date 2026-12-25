@@ -7,6 +7,20 @@ English | [日本語](./RELEASE.ja.md)
 A history of feature additions, fixes, and refactoring, organized by Git tag (release version), newest first.
 PR/issue numbers were extracted from `gh pr list -R ngkazu/aedt-launcher --state merged` and `git log`.
 
+## v0.3.3 (2026-12-26)
+
+### Features
+- Generalized archive detection, unpacking, and compression for File / Folder entries (ZIP, Tar variants, GZip, and more) (#104, #65, #106).
+- Added a Release Notes window to the gear menu (#105).
+
+### Fixes
+- Fixed release notes link clicks and hand cursor, and reduced font sizes (#105).
+- Detected Icepak Packfiles by the `.tzr` extension only.
+
+### Refactoring / Other
+- Added tests for spaces and non-ASCII names in compress / extract (#108).
+- Updated README and the improvement memo, and documented the release procedure (#65, #104, #106).
+
 ## v0.3.2 (2026-12-23)
 
 ### Features
