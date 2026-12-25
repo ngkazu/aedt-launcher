@@ -284,6 +284,38 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void Unpack_GenericZipWithSpacesAndNonAsciiNames_ExtractsEntries()
+        {
+            string dir = Path.Combine(tempDir, "My Project 日本語");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "テスト ファイル.bin");
+            CreateZip(path, ("notes 日本/読み取り 1.txt", "hello"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.Archive, file.FileType);
+            Assert.Equal("hello", File.ReadAllText(Path.Combine(dir, "notes 日本", "読み取り 1.txt")));
+        }
+
+        [Fact]
+        public void Unpack_PackfileInFolderWithSpacesAndNonAsciiNames_ExtractsEntries()
+        {
+            string dir = Path.Combine(tempDir, "My Project 日本語");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, "テスト ファイル.tzr");
+            CreatePackfile(path, ("job 1/model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.IcepakPackfile, file.FileType);
+            Assert.Equal("ICEPAK 2019 Icepak 19.0\n", File.ReadAllText(Path.Combine(dir, "job 1", "model")));
+        }
+
+        [Fact]
         public void Unpack_NonGzipTgz_SetsTypeToError()
         {
             // Unpack() does not gate on FileType, so it still attempts to

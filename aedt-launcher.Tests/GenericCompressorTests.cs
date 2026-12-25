@@ -99,6 +99,43 @@ namespace aedt_launcher.Tests
             Assert.Throws<InvalidDataException>(() => GenericCompressor.Compress(dir, GenericCompressor.GZipOnly));
         }
 
+        [Theory]
+        [InlineData(GenericCompressor.Zip)]
+        [InlineData(GenericCompressor.TarOnly)]
+        [InlineData(GenericCompressor.TarGZip)]
+        [InlineData(GenericCompressor.TarBZip2)]
+        [InlineData(GenericCompressor.TarLZip)]
+        public void Compress_FolderWithSpacesAndNonAsciiNames_PreservesEntryNames(string format)
+        {
+            string dir = Path.Combine(tempDir, "テスト フォルダ (1)");
+            Directory.CreateDirectory(Path.Combine(dir, "サブ フォルダ"));
+            File.WriteAllText(Path.Combine(dir, "サブ フォルダ", "データ 1.txt"), "content-ja");
+
+            string output = GenericCompressor.Compress(dir, format);
+
+            Assert.Equal(Path.Combine(tempDir, "テスト フォルダ (1)" + GenericCompressor.GetDefaultExtension(format)), output);
+            Dictionary<string, string> entries = ReadArchiveEntries(output);
+            Assert.Equal("content-ja", entries["テスト フォルダ (1)/サブ フォルダ/データ 1.txt"]);
+        }
+
+        [Theory]
+        [InlineData(GenericCompressor.Zip)]
+        [InlineData(GenericCompressor.TarOnly)]
+        [InlineData(GenericCompressor.TarGZip)]
+        [InlineData(GenericCompressor.TarBZip2)]
+        [InlineData(GenericCompressor.TarLZip)]
+        [InlineData(GenericCompressor.GZipOnly)]
+        public void Compress_FileWithSpacesAndNonAsciiName_RoundTripsContent(string format)
+        {
+            string filePath = Path.Combine(tempDir, "データ ファイル 1.txt");
+            File.WriteAllText(filePath, "content-ja");
+
+            string output = GenericCompressor.Compress(filePath, format);
+
+            Assert.Equal(Path.Combine(tempDir, "データ ファイル 1.txt" + GenericCompressor.GetDefaultExtension(format)), output);
+            Assert.Equal("content-ja", Assert.Single(ReadArchiveEntries(output)).Value);
+        }
+
         private static Dictionary<string, string> ReadArchiveEntries(string path)
         {
             var entries = new Dictionary<string, string>(StringComparer.Ordinal);
