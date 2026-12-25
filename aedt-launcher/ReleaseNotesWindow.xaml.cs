@@ -89,12 +89,22 @@ namespace aedt_launcher
             }
         }
 
+        private void releaseNotesRichTextBox_PreviewMouseMove(object sender, MouseEventArgs e)
+        {
+            // The RichTextBox resets the cursor on every move, so the hand cursor is applied globally instead.
+            Mouse.OverrideCursor = FindHyperlinkAt(e.GetPosition(releaseNotesRichTextBox)) is null ? null : Cursors.Hand;
+        }
+
+        private void releaseNotesRichTextBox_MouseLeave(object sender, MouseEventArgs e)
+        {
+            Mouse.OverrideCursor = null;
+        }
+
         // Hit-testing on mouse up instead of Hyperlink.Click, because Click is not raised reliably for
         // hyperlinks without NavigateUri inside a RichTextBox.
         private void releaseNotesRichTextBox_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            TextPointer? position = releaseNotesRichTextBox.GetPositionFromPoint(e.GetPosition(releaseNotesRichTextBox), true);
-            Hyperlink? hyperlink = FindHyperlink(position?.Parent);
+            Hyperlink? hyperlink = FindHyperlinkAt(e.GetPosition(releaseNotesRichTextBox));
             if (hyperlink is not { Tag: string url })
             {
                 return;
@@ -102,6 +112,24 @@ namespace aedt_launcher
 
             OpenLink(url);
             e.Handled = true;
+        }
+
+        // Nearest-position hit testing also matches points beyond the end of a line, so the point must lie
+        // between the link's start and end on its line. GetCharacterRect has zero width, so only X and Y are used.
+        private Hyperlink? FindHyperlinkAt(Point point)
+        {
+            TextPointer? position = releaseNotesRichTextBox.GetPositionFromPoint(point, true);
+            Hyperlink? hyperlink = FindHyperlink(position?.Parent);
+            if (hyperlink is null)
+            {
+                return null;
+            }
+
+            Rect startRect = hyperlink.ElementStart.GetInsertionPosition(LogicalDirection.Forward).GetCharacterRect(LogicalDirection.Forward);
+            Rect endRect = hyperlink.ElementEnd.GetInsertionPosition(LogicalDirection.Backward).GetCharacterRect(LogicalDirection.Backward);
+            bool withinLine = point.Y >= startRect.Top && point.Y <= startRect.Bottom;
+            bool withinText = point.X >= startRect.Left && point.X <= endRect.Left;
+            return withinLine && withinText ? hyperlink : null;
         }
 
         private static Hyperlink? FindHyperlink(DependencyObject? element)
