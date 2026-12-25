@@ -13,7 +13,10 @@ namespace aedt_launcher
         ThreeDComp,
         EncryptedThreeDComp,
         LayoutComponent,
-        EcadDatabase
+        EcadDatabase,
+        Archive,
+        Folder,
+        File
     }
 
     internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked)

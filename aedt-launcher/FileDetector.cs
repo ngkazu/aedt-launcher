@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using SharpCompress.Common;
+using SharpCompress.Readers;
 using SharpCompress.Readers.Tar;
 
 namespace aedt_launcher
@@ -26,7 +27,7 @@ namespace aedt_launcher
                 }
                 if (Directory.Exists(path))
                 {
-                    return IsEdbFolder(path) ? CheckEdbFolder(path) : CheckSAdirectory(path);
+                    return CheckFolder(path);
                 }
                 return null;
             }
@@ -48,21 +49,67 @@ namespace aedt_launcher
 
         private static DetectedFile? DetectFile(string path) => Path.GetExtension(path).ToLowerInvariant() switch
         {
-            ".tzr" or ".tgz" => CheckSAversion(path),
+            ".tzr" => CheckSAversion(path),
             ".aedt" => ParseTextFile(path, FileKind.Aedt, ParseAEDTversion),
             ".aedtz" => ParseZipEntry(path, IsProjectAedtEntry, FileKind.AedtArchive, ParseAEDTversion),
             ".siw" => ParseTextFile(path, FileKind.SIwave, ParseSIversion),
             ".siwz" => ParseZipEntry(path, IsSiwEntry, FileKind.SIwaveArchive, ParseSIversion),
             ".a3dcomp" => ParseThreeDComponent(path),
             ".aedbcomp" => ParseZipEntry(path, IsEdbDefEntry, FileKind.LayoutComponent, ParseEdbVersion),
-            _ => null,
+            _ => DetectArchiveOrFile(path),
         };
 
-        private static bool IsEdbFolder(string path) =>
-            string.Equals(Path.GetExtension(path), ".aedb", StringComparison.OrdinalIgnoreCase);
+        // Unrecognized extensions fall back to sniffing the content with SharpCompress;
+        // files that are not a supported archive format are just labeled "File".
+        private static DetectedFile DetectArchiveOrFile(string path)
+        {
+            string? format = DetectArchiveFormat(path);
+            return format is not null
+                ? new DetectedFile(path, FileKind.Archive, format, path, false)
+                : new DetectedFile(path, FileKind.File, "None", path, false);
+        }
+
+        private static string? DetectArchiveFormat(string path)
+        {
+            try
+            {
+                using var stream = File.OpenRead(path);
+                using var reader = ReaderFactory.OpenReader(stream);
+                CompressionType compressionType = reader.MoveToNextEntry() ? reader.Entry.CompressionType : CompressionType.None;
+                return GetArchiveFormatLabel(reader.Type, compressionType);
+            }
+            catch (Exception ex) when (IsParseException(ex))
+            {
+                return null;
+            }
+        }
+
+        // Tar archives can be wrapped in different outer compressions; other formats map 1:1 to ArchiveType.
+        private static string GetArchiveFormatLabel(ArchiveType archiveType, CompressionType compressionType) => archiveType switch
+        {
+            ArchiveType.Zip => "ZIP",
+            ArchiveType.Tar => compressionType switch
+            {
+                CompressionType.GZip => "Tar + GZip",
+                CompressionType.BZip2 => "Tar + BZip2",
+                CompressionType.LZip => "Tar + LZip",
+                CompressionType.Xz => "Tar + XZ",
+                _ => "Tar Only",
+            },
+            ArchiveType.GZip => "GZip Only",
+            ArchiveType.Rar => "RAR",
+            ArchiveType.Ace => "ACE",
+            ArchiveType.Arc => "ARC",
+            ArchiveType.Arj => "ARJ",
+            ArchiveType.Lzw => "LZW",
+            _ => "Archive",
+        };
 
         private static bool IsEdbDefFile(string path) =>
             string.Equals(Path.GetFileName(path), "edb.def", StringComparison.OrdinalIgnoreCase);
+
+        private static DetectedFile? CheckFolder(string path) =>
+            CheckSAdirectory(path) ?? CheckEdbFolder(path) ?? new DetectedFile(path, FileKind.Folder, "None", path, false);
 
         private static DetectedFile? CheckEdbFolder(string path)
         {

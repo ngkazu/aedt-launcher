@@ -287,7 +287,7 @@ namespace aedt_launcher
                 FileKind.None => "Unsupported file or folder",
                 _ => string.Empty,
             };
-            this.button_Unpack.Visibility = file.FileType == FileKind.IcepakPackfile
+            this.button_Unpack.Visibility = file.FileType is FileKind.IcepakPackfile or FileKind.Archive
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             UpdateFileBadge(file);
@@ -379,11 +379,13 @@ namespace aedt_launcher
         private void UpdateFileBadge(FileClass file)
         {
             string typeName = FileClass.GetTypeName(file.FileType);
-            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component" or "Layout Component" or "ECAD Database";
+            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component" or "Layout Component" or "ECAD Database" or "Archive" or "Folder" or "File";
             this.border_FileBadge.Visibility = hasKnownType ? Visibility.Visible : Visibility.Collapsed;
             if (!hasKnownType) return;
 
-            this.textBlock_FileBadge.Text = $"{typeName}  ·  {file.DisplayVersion}";
+            this.textBlock_FileBadge.Text = file.FileType is FileKind.Folder or FileKind.File
+                ? typeName
+                : $"{typeName}  ·  {file.DisplayVersion}";
             this.border_FileBadge.Background = new SolidColorBrush(file.HasKnownDisplayVersion
                 ? System.Windows.Media.Color.FromRgb(218, 235, 255)
                 : System.Windows.Media.Color.FromRgb(92, 98, 108));
@@ -397,12 +399,26 @@ namespace aedt_launcher
 
         private void ShowPackager(FileClass file)
         {
-            bool visible = file.FileType == FileKind.Icepak;
+            bool isIcepak = file.FileType == FileKind.Icepak;
+            bool isGeneric = file.FileType is FileKind.File or FileKind.Folder;
+            bool visible = isIcepak || isGeneric;
             this.expander_PackTzr.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
             if (!visible) return;
 
-            IReadOnlyList<string> ids = IcepakPackager.GetSolutionIds(file.FileName);
-            this.comboBox_SolutionId.ItemsSource = new[] { IcepakPackager.Main, IcepakPackager.All }.Concat(ids).ToList();
+            this.expander_PackTzr.Header = isIcepak ? "Pack tzr" : "Compression";
+            this.textBlock_SolutionLabel.Text = isIcepak ? "Solution ID" : "Compression Format";
+            this.button_PackTzr.ToolTip = isIcepak ? "Pack" : "Compress";
+
+            if (isIcepak)
+            {
+                IReadOnlyList<string> ids = IcepakPackager.GetSolutionIds(file.FileName);
+                this.comboBox_SolutionId.ItemsSource = new[] { IcepakPackager.Main, IcepakPackager.All }.Concat(ids).ToList();
+            }
+            else
+            {
+                this.comboBox_SolutionId.ItemsSource = GenericCompressor.GetFormats(isFolder: file.FileType == FileKind.Folder);
+            }
+
             this.comboBox_SolutionId.SelectedIndex = 0;
             UpdatePackagerOutput();
         }
@@ -414,47 +430,67 @@ namespace aedt_launcher
 
         private void UpdatePackagerOutput()
         {
-            if (SelectedFile is not { FileType: FileKind.Icepak } file
-                || this.comboBox_SolutionId.SelectedItem is not string solutionId)
+            if (SelectedFile is not { } file || this.comboBox_SolutionId.SelectedItem is not string selection)
             {
                 this.textBlock_Output.Text = string.Empty;
                 return;
             }
 
-            if (solutionId == IcepakPackager.All)
+            if (file.FileType == FileKind.Icepak)
             {
-                int count = IcepakPackager.GetSolutionIds(file.FileName).Count + 1;
-                this.textBlock_Output.Text = $"Output: {Path.GetFileName(IcepakPackager.GetOutputPath(file.FileName, IcepakPackager.Main))} (+{count - 1} files)";
-                this.textBlock_Output.ToolTip = string.Join(
-                    System.Environment.NewLine,
-                    new[] { IcepakPackager.Main }.Concat(IcepakPackager.GetSolutionIds(file.FileName))
-                        .Select(id => IcepakPackager.GetOutputPath(file.FileName, id)));
+                if (selection == IcepakPackager.All)
+                {
+                    int count = IcepakPackager.GetSolutionIds(file.FileName).Count + 1;
+                    this.textBlock_Output.Text = $"Output: {Path.GetFileName(IcepakPackager.GetOutputPath(file.FileName, IcepakPackager.Main))} (+{count - 1} files)";
+                    this.textBlock_Output.ToolTip = string.Join(
+                        System.Environment.NewLine,
+                        new[] { IcepakPackager.Main }.Concat(IcepakPackager.GetSolutionIds(file.FileName))
+                            .Select(id => IcepakPackager.GetOutputPath(file.FileName, id)));
+                    return;
+                }
+
+                string icepakOutput = IcepakPackager.GetOutputPath(file.FileName, selection);
+                this.textBlock_Output.Text = $"Output: {Path.GetFileName(icepakOutput)}";
+                this.textBlock_Output.ToolTip = icepakOutput;
                 return;
             }
 
-            string output = IcepakPackager.GetOutputPath(file.FileName, solutionId);
-            this.textBlock_Output.Text = $"Output: {Path.GetFileName(output)}";
-            this.textBlock_Output.ToolTip = output;
+            if (file.FileType is FileKind.File or FileKind.Folder)
+            {
+                string output = GenericCompressor.GetOutputPath(file.FileName, selection);
+                this.textBlock_Output.Text = $"Output: {Path.GetFileName(output)}";
+                this.textBlock_Output.ToolTip = output;
+                return;
+            }
+
+            this.textBlock_Output.Text = string.Empty;
         }
 
         private void button_PackTzr_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedFile is not { FileType: FileKind.Icepak } file
-                || this.comboBox_SolutionId.SelectedItem is not string solutionId)
+            if (SelectedFile is not { } file || this.comboBox_SolutionId.SelectedItem is not string selection)
             {
                 return;
             }
 
             try
             {
-                IReadOnlyList<string> outputs = IcepakPackager.Pack(file.FileName, solutionId);
-                this.textBlock_Status.Text = outputs.Count == 1
-                    ? $"Packed: {Path.GetFileName(outputs[0])}"
-                    : $"Packed {outputs.Count} tzr files.";
+                if (file.FileType == FileKind.Icepak)
+                {
+                    IReadOnlyList<string> outputs = IcepakPackager.Pack(file.FileName, selection);
+                    this.textBlock_Status.Text = outputs.Count == 1
+                        ? $"Packed: {Path.GetFileName(outputs[0])}"
+                        : $"Packed {outputs.Count} tzr files.";
+                }
+                else if (file.FileType is FileKind.File or FileKind.Folder)
+                {
+                    string output = GenericCompressor.Compress(file.FileName, selection);
+                    this.textBlock_Status.Text = $"Compressed: {Path.GetFileName(output)}";
+                }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
-                this.textBlock_Status.Text = $"Failed to pack tzr: {ex.Message}";
+                this.textBlock_Status.Text = $"Failed to pack: {ex.Message}";
             }
         }
 
