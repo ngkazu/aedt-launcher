@@ -178,7 +178,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Solution ID" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="textBlock_SolutionLabel" Grid.Row="0" Grid.Column="0" Text="Solution ID" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <ComboBox x:Name="comboBox_SolutionId"
                               Grid.Row="0"
                               Grid.Column="1"
@@ -192,7 +192,8 @@
                                Margin="0,6,8,0"
                                VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis"/>
-                    <Button Grid.Row="0"
+                    <Button x:Name="button_PackTzr"
+                            Grid.Row="0"
                             Grid.RowSpan="2"
                             Grid.Column="2"
                             Width="42"
