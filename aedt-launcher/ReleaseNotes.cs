@@ -9,6 +9,7 @@ namespace aedt_launcher
         Heading,
         Paragraph,
         Bullet,
+        ThematicBreak,
     }
 
     public enum ReleaseNoteInlineKind
@@ -36,6 +37,7 @@ namespace aedt_launcher
     {
         private static readonly Regex HeadingPattern = new(@"^(#{1,3})\s+(.*)$");
         private static readonly Regex BulletPattern = new(@"^-\s+(.*)$");
+        private static readonly Regex ThematicBreakPattern = new(@"^-{3,}$");
         private static readonly Regex InlinePattern = new(@"\[(?<linkText>[^\]]+)\]\((?<url>[^)\s]+)\)|`(?<code>[^`]+)`");
 
         public static IReadOnlyList<ReleaseNoteBlock> Parse(string markdown)
@@ -53,6 +55,12 @@ namespace aedt_launcher
                 if (heading.Success)
                 {
                     blocks.Add(new ReleaseNoteBlock(ReleaseNoteBlockKind.Heading, ParseInlines(heading.Groups[2].Value), heading.Groups[1].Length));
+                    continue;
+                }
+
+                if (ThematicBreakPattern.IsMatch(line))
+                {
+                    blocks.Add(new ReleaseNoteBlock(ReleaseNoteBlockKind.ThematicBreak, []));
                     continue;
                 }
 

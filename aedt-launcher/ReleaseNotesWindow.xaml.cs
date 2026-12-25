@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Documents;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -40,6 +41,12 @@ namespace aedt_launcher
                 }
 
                 currentList = null;
+                if (block.Kind == ReleaseNoteBlockKind.ThematicBreak)
+                {
+                    document.Blocks.Add(new BlockUIContainer(new Separator { Margin = new Thickness(0, 6, 0, 6) }));
+                    continue;
+                }
+
                 document.Blocks.Add(CreateParagraph(block));
             }
 

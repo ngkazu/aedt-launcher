@@ -20,6 +20,17 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
+        public void Parse_ThematicBreak_IsSeparateFromBullets()
+        {
+            IReadOnlyList<ReleaseNoteBlock> blocks = ReleaseNotesParser.Parse("# Title\n---\n- Item");
+
+            Assert.Collection(blocks,
+                block => Assert.Equal(ReleaseNoteBlockKind.Heading, block.Kind),
+                block => Assert.Equal(ReleaseNoteBlockKind.ThematicBreak, block.Kind),
+                block => Assert.Equal(ReleaseNoteBlockKind.Bullet, block.Kind));
+        }
+
+        [Fact]
         public void Parse_InlineCodeAndLinks_SplitsIntoInlines()
         {
             IReadOnlyList<ReleaseNoteBlock> blocks = ReleaseNotesParser.Parse("- Use `code` see [docs](https://github.com/ngkazu/aedt-launcher/blob/main/README.md) (#105).");
