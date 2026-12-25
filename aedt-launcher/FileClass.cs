@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using SharpCompress.Common;
 using SharpCompress.Readers;
-using SharpCompress.Readers.Tar;
 
 namespace aedt_launcher
 {
@@ -50,6 +49,9 @@ namespace aedt_launcher
             FileKind.EncryptedThreeDComp => "Encrypted 3D Component",
             FileKind.LayoutComponent => "Layout Component",
             FileKind.EcadDatabase => "ECAD Database",
+            FileKind.Archive => "Archive",
+            FileKind.Folder => "Folder",
+            FileKind.File => "File",
             _ => "None",
         };
 
@@ -61,6 +63,7 @@ namespace aedt_launcher
         public string DisplayVersion => FileType switch
         {
             FileKind.LayoutComponent or FileKind.EcadDatabase => $"EDB {FileVersion}",
+            FileKind.Archive => FileVersion,
             _ => FileReleaseVersion?.Display ?? "Version unknown",
         };
 
@@ -77,8 +80,8 @@ namespace aedt_launcher
                     return;
                 }
 
-                using (var tzrStream = File.OpenRead(_detected.FileName))
-                using (var reader = TarReader.OpenReader(tzrStream))
+                using (var archiveStream = File.OpenRead(_detected.FileName))
+                using (var reader = ReaderFactory.OpenReader(archiveStream))
                 {
                     reader.WriteAllToDirectory(folder, new ExtractionOptions { ExtractFullPath = true, Overwrite = true });
                 }
@@ -124,7 +127,7 @@ namespace aedt_launcher
         private static string? FindUnsafeTopLevelName(string archivePath)
         {
             using var stream = File.OpenRead(archivePath);
-            using var reader = TarReader.OpenReader(stream);
+            using var reader = ReaderFactory.OpenReader(stream);
             while (reader.MoveToNextEntry())
             {
                 string topLevel = (reader.Entry.Key ?? string.Empty).Split('/', '\\')[0];

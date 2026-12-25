@@ -194,44 +194,93 @@ namespace aedt_launcher.Tests
         }
 
         [Fact]
-        public void CheckFile_UnsupportedExtension_LeavesTypeNone()
+        public void CheckFile_UnsupportedExtension_DetectsAsGenericFile()
         {
+            // Not a recognized project extension, and the content is not a
+            // supported archive format either, so it is labeled as a plain file.
             string path = Path.Combine(tempDir, "readme.txt");
             File.WriteAllText(path, "DB_VERSION 2019.1\n");
 
             var file = new FileClass();
             file.CheckFile(path);
 
-            Assert.Equal(FileKind.None, file.FileType);
+            Assert.Equal(FileKind.File, file.FileType);
             Assert.Equal("None", file.FileVersion);
         }
 
         [Fact]
-        public void CheckFile_Tgz_LeavesTypeNone()
+        public void CheckFile_InvalidTgz_DetectsAsGenericFile()
         {
-            // .tgz is no longer routed to CheckSAversion, so detection never
-            // even attempts to read the file; any .tgz is left untyped.
+            // .tgz is no longer routed to CheckSAversion by extension, so it falls back
+            // to archive-format sniffing; since the content isn't a valid archive either,
+            // it is labeled as a plain file.
             string path = Path.Combine(tempDir, "broken.tgz");
             File.WriteAllText(path, "not a gzip file");
 
             var file = new FileClass();
             file.CheckFile(path);
 
-            Assert.Equal(FileKind.None, file.FileType);
+            Assert.Equal(FileKind.File, file.FileType);
         }
 
         [Fact]
-        public void CheckFile_ValidTgzPackfile_LeavesTypeNone()
+        public void CheckFile_ValidTgzPackfile_DetectsAsArchive()
         {
-            // Even a .tgz file that is a well-formed Icepak packfile (contains
-            // a "model" entry) is left untyped, since .tgz is no longer detected.
+            // A .tgz file that happens to be a well-formed Icepak packfile is no longer
+            // auto-promoted to IcepakPackfile; it is detected as a generic Tar+GZip
+            // archive instead. Unpacking it and reopening the resulting folder is what
+            // then detects it as Classic Icepak.
             string path = Path.Combine(tempDir, "packfile.tgz");
             CreatePackfile(path, ("model", "ICEPAK 2019 Icepak 19.0\n"));
 
             var file = new FileClass();
             file.CheckFile(path);
 
-            Assert.Equal(FileKind.None, file.FileType);
+            Assert.Equal(FileKind.Archive, file.FileType);
+            Assert.Equal("Tar + GZip", file.FileVersion);
+        }
+
+        [Fact]
+        public void CheckFile_TarOnlyWithModel_DetectsAsArchiveNotIcepak()
+        {
+            // Only .tzr or content-sniffed Tar+GZip are eligible for the Icepak
+            // packfile shortcut; a plain (uncompressed) tar with a "model" entry is
+            // still just a generic archive.
+            string path = Path.Combine(tempDir, "payload.dat");
+            CreatePlainTar(path, ("model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.Archive, file.FileType);
+            Assert.Equal("Tar Only", file.FileVersion);
+        }
+
+        [Fact]
+        public void CheckFile_ZipWithUnknownExtension_DetectsAsZipArchive()
+        {
+            string path = Path.Combine(tempDir, "payload.bin");
+            CreateZip(path, ("readme.txt", "x"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+
+            Assert.Equal(FileKind.Archive, file.FileType);
+            Assert.Equal("ZIP", file.FileVersion);
+        }
+
+        [Fact]
+        public void Unpack_GenericZipArchive_ExtractsEntriesNextToArchive()
+        {
+            string path = Path.Combine(tempDir, "payload.bin");
+            CreateZip(path, ("notes/readme.txt", "hello"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            file.Unpack();
+
+            Assert.Equal(FileKind.Archive, file.FileType);
+            Assert.Equal("hello", File.ReadAllText(Path.Combine(tempDir, "notes", "readme.txt")));
         }
 
         [Fact]
@@ -247,6 +296,33 @@ namespace aedt_launcher.Tests
             file.Unpack();
 
             Assert.Equal(FileKind.Error, file.FileType);
+        }
+
+        [Fact]
+        public void CheckFile_EmptyFolder_DetectsAsFolder()
+        {
+            string dir = Path.Combine(tempDir, "plainfolder");
+            Directory.CreateDirectory(dir);
+
+            var file = new FileClass();
+            file.CheckFile(dir);
+
+            Assert.Equal(FileKind.Folder, file.FileType);
+        }
+
+        [Fact]
+        public void CheckFile_EdbDefFolderWithoutAedbExtension_DetectsAsEcadDatabase()
+        {
+            // edb.def detection no longer requires the folder to have an .aedb extension.
+            string dir = Path.Combine(tempDir, "plainfolder");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "edb.def"), "$begin 'Hdr'\nVersion='14.2'\n$end 'Hdr'\n");
+
+            var file = new FileClass();
+            file.CheckFile(dir);
+
+            Assert.Equal(FileKind.EcadDatabase, file.FileType);
+            Assert.Equal("EDB 14.2", file.DisplayVersion);
         }
 
         [Fact]
@@ -565,6 +641,17 @@ namespace aedt_launcher.Tests
             using var fileStream = File.Create(path);
             using var gzStream = new GZipStream(fileStream, CompressionLevel.Optimal);
             using var tarWriter = new TarWriter(gzStream, new TarWriterOptions(CompressionType.None, true));
+            foreach (var (name, content) in entries)
+            {
+                using var data = new MemoryStream(Encoding.UTF8.GetBytes(content));
+                tarWriter.Write(name, data, DateTime.Now);
+            }
+        }
+
+        private static void CreatePlainTar(string path, params (string Name, string Content)[] entries)
+        {
+            using var fileStream = File.Create(path);
+            using var tarWriter = new TarWriter(fileStream, new TarWriterOptions(CompressionType.None, true));
             foreach (var (name, content) in entries)
             {
                 using var data = new MemoryStream(Encoding.UTF8.GetBytes(content));

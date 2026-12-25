@@ -287,7 +287,7 @@ namespace aedt_launcher
                 FileKind.None => "Unsupported file or folder",
                 _ => string.Empty,
             };
-            this.button_Unpack.Visibility = file.FileType == FileKind.IcepakPackfile
+            this.button_Unpack.Visibility = file.FileType is FileKind.IcepakPackfile or FileKind.Archive
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             UpdateFileBadge(file);
@@ -379,11 +379,13 @@ namespace aedt_launcher
         private void UpdateFileBadge(FileClass file)
         {
             string typeName = FileClass.GetTypeName(file.FileType);
-            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component" or "Layout Component" or "ECAD Database";
+            bool hasKnownType = typeName is "Classic Icepak" or "AEDT" or "SIwave" or "3D Component" or "Encrypted 3D Component" or "Layout Component" or "ECAD Database" or "Archive" or "Folder" or "File";
             this.border_FileBadge.Visibility = hasKnownType ? Visibility.Visible : Visibility.Collapsed;
             if (!hasKnownType) return;
 
-            this.textBlock_FileBadge.Text = $"{typeName}  ·  {file.DisplayVersion}";
+            this.textBlock_FileBadge.Text = file.FileType is FileKind.Folder or FileKind.File
+                ? typeName
+                : $"{typeName}  ·  {file.DisplayVersion}";
             this.border_FileBadge.Background = new SolidColorBrush(file.HasKnownDisplayVersion
                 ? System.Windows.Media.Color.FromRgb(218, 235, 255)
                 : System.Windows.Media.Color.FromRgb(92, 98, 108));
