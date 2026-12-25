@@ -42,6 +42,7 @@
                                 <MenuItem Header="Dark" Tag="Dark" IsCheckable="True" Click="themeMenuItem_Click"/>
                             </MenuItem>
                             <MenuItem Header="Check for updates" Click="checkUpdatesMenuItem_Click"/>
+                            <MenuItem Header="Release Notes..." Click="releaseNotesMenuItem_Click"/>
                             <Separator/>
                             <MenuItem Header="About" Command="{x:Static local:MainWindow.AboutCommand}" InputGestureText="F1"/>
                         </ContextMenu>
