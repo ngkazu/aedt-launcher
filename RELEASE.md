@@ -1,5 +1,7 @@
 # aedt-launcher Release History
 
+---
+
 English | [日本語](./RELEASE.ja.md)
 
 A history of feature additions, fixes, and refactoring, organized by Git tag (release version), newest first.

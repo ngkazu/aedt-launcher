@@ -1,0 +1,32 @@
+<Window x:Class="aedt_launcher.ReleaseNotesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Release Notes"
+        Icon="Images/aedt_launcher.ico"
+        Width="600"
+        Height="520"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <RichTextBox x:Name="releaseNotesRichTextBox"
+                     IsReadOnly="True"
+                     BorderThickness="0"
+                     Padding="4"
+                     VerticalScrollBarVisibility="Auto"
+                     PreviewMouseLeftButtonUp="releaseNotesRichTextBox_PreviewMouseLeftButtonUp"
+                     PreviewMouseMove="releaseNotesRichTextBox_PreviewMouseMove"
+                     MouseLeave="releaseNotesRichTextBox_MouseLeave" />
+        <Button Grid.Row="1"
+                Content="OK"
+                Width="86"
+                Height="30"
+                Margin="0,10,0,0"
+                HorizontalAlignment="Right"
+                IsDefault="True"
+                IsCancel="True" />
+    </Grid>
+</Window>

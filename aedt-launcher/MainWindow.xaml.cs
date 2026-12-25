@@ -571,6 +571,11 @@ namespace aedt_launcher
         };
 #pragma warning restore WPF0001
 
+        private void releaseNotesMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            new ReleaseNotesWindow { Owner = this }.ShowDialog();
+        }
+
         private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             new AboutWindow { Owner = this }.ShowDialog();

@@ -57,6 +57,10 @@
     <Resource Include="Images\aedt_launcher.png" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\RELEASE.md" LogicalName="RELEASE.md" WithCulture="false" />
+    <EmbeddedResource Include="..\RELEASE.ja.md" LogicalName="RELEASE.ja.md" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="SharpCompress" Version="0.50.12" />
   </ItemGroup>
   <Target Name="GenerateBuildMetadata" BeforeTargets="CoreCompile">
