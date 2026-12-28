@@ -13,6 +13,7 @@ aedt-launcher is a Windows launcher for ANSYS project files (Icepak / AEDT / SIw
 - Compresses any other file or folder into a ZIP or Tar archive
 - Light and dark themes
 - Checks GitHub for new releases
+- Shows release notes in the app
 
 ## Requirements
 
@@ -78,6 +79,7 @@ Click the gear icon in the status bar.
 
 - **Theme**: System, Light, or Dark.
 - **Check for updates**: Checks the latest release on GitHub. The launcher also checks once at startup. When an update is available, a link appears in the status bar.
+- **Release Notes...**: Shows the release notes. Links in the window switch between the English and Japanese versions.
 - **About**: Shows version information. You can also press F1.
 
 ### Clearing the history
