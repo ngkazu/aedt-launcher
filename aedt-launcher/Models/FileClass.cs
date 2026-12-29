@@ -40,10 +40,8 @@ namespace aedt_launcher
         {
             FileKind.Error => "Error",
             FileKind.Icepak or FileKind.IcepakPackfile => "Classic Icepak",
-            FileKind.Aedt => "AEDT",
-            FileKind.AedtArchive => "AEDT",
-            FileKind.SIwave => "SIwave",
-            FileKind.SIwaveArchive => "SIwave",
+            FileKind.Aedt or FileKind.AedtArchive => "AEDT",
+            FileKind.SIwave or FileKind.SIwaveArchive => "SIwave",
             FileKind.ThreeDComp => "3D Component",
             FileKind.EncryptedThreeDComp => "Encrypted 3D Component",
             FileKind.LayoutComponent => "Layout Component",
@@ -55,6 +53,8 @@ namespace aedt_launcher
         };
 
         public string FileVersion => _detected.FileVersion;
+
+        public string? ErrorMessage => _detected.ErrorMessage;
 
         public bool HasKnownDisplayVersion => FileReleaseVersion is not null || FileType is FileKind.LayoutComponent or FileKind.EcadDatabase;
 
@@ -75,7 +75,7 @@ namespace aedt_launcher
                 string? unsafeName = FindUnsafeTopLevelName(_detected.FileName);
                 if (unsafeName is not null)
                 {
-                    _detected = new DetectedFile(_detected.FileName, FileKind.Error, $"Refusing to extract: unsafe folder name '{unsafeName}'", _detected.FilePath, false);
+                    SetError($"Refusing to extract: unsafe folder name '{unsafeName}'");
                     return;
                 }
 
@@ -88,9 +88,12 @@ namespace aedt_launcher
             }
             catch (Exception ex) when (FileDetector.IsParseException(ex))
             {
-                _detected = new DetectedFile(_detected.FileName, FileKind.Error, ex.Message, _detected.FilePath, false);
+                SetError(ex.Message);
             }
         }
+
+        private void SetError(string message) =>
+            _detected = new DetectedFile(_detected.FileName, FileKind.Error, "None", _detected.FilePath, false, message);
 
         public void CheckFile(string path)
         {
@@ -121,7 +124,7 @@ namespace aedt_launcher
                     break;
                 case FileKind.IcepakPackfile:
                     if (!_detected.IsUnpacked) Unpack();
-                    if (_detected.FileType == FileKind.Error) return _detected.FileVersion;
+                    if (_detected.FileType == FileKind.Error) return _detected.ErrorMessage;
                     myPath = _detected.FilePath;
                     break;
                 case FileKind.Aedt:

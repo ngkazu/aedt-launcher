@@ -19,7 +19,7 @@ namespace aedt_launcher
         File
     }
 
-    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked)
+    internal sealed record DetectedFile(string FileName, FileKind FileType, string FileVersion, string FilePath, bool IsUnpacked, string? ErrorMessage = null)
     {
         public static DetectedFile None(string fileName) => new(fileName, FileKind.None, "None", "None", false);
     }

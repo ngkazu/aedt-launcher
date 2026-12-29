@@ -59,6 +59,7 @@ All paths are relative to `aedt-launcher/`.
 - `Packaging/`: `IcepakPackager.cs` creates Icepak `.tzr` Packfiles from a project folder, and `GenericCompressor.cs` compresses other files and folders.
 - `Services/InstalledApps.cs`: Finds installed ANSYS products and their executables.
 - `Services/AppLauncher.cs`: Validates the launch path and starts the ANSYS executable.
+- `Services/ProjectLinks.cs`: Repository URL and the trusted URL prefix.
 - `Services/UpdateChecker.cs`: Checks GitHub for newer releases.
 - `Services/FileHistory.cs` / `Services/ReleaseNotes.cs`: Search history and release notes parsing.
 - `Views/MainWindow.xaml` / `Views/MainWindow.xaml.cs`: Main UI and its event handling.

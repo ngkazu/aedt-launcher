@@ -111,14 +111,11 @@ namespace aedt_launcher
 
     public static class ReleaseNotesLinks
     {
-        // Links are opened with ShellExecute, so only this project's GitHub pages are accepted (same policy as UpdateChecker).
-        private const string TrustedUrlPrefix = "https://github.com/ngkazu/aedt-launcher/";
-
         private static readonly string[] LocalDocumentLinks = ["./RELEASE.md", "./RELEASE.ja.md", "RELEASE.md", "RELEASE.ja.md"];
 
         public static ReleaseNoteLink Resolve(string url)
         {
-            if (url.StartsWith(TrustedUrlPrefix, StringComparison.OrdinalIgnoreCase))
+            if (url.StartsWith(ProjectLinks.TrustedUrlPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 return new ReleaseNoteLink(ReleaseNoteLinkAction.OpenExternal, url);
             }
