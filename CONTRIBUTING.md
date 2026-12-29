@@ -52,13 +52,17 @@ The tests use xUnit and cover file classification, version parsing, update check
 
 ## Code Structure
 
-- `FileClass.cs`: `FileKind`, `DetectedFile`, and the `FileClass` detection entry point.
-- `FileDetector.cs`: Detects the file type and version for each dropped path.
-- `IcepakPackager.cs`: Creates Icepak `.tzr` Packfiles from a project folder and unpacks them.
-- `InstalledApps.cs`: Finds installed ANSYS products and their executables.
-- `UpdateChecker.cs`: Checks GitHub for newer releases.
-- `MainWindow.xaml` / `MainWindow.xaml.cs`: Main UI and its event handling.
-- `MainWindow.History.cs` / `MainWindow.Packager.cs` / `MainWindow.Update.cs` / `MainWindow.Settings.cs`: `MainWindow` partial classes for search history, pack/compression, update check, and the settings menu.
+All paths are relative to `aedt-launcher/`.
+
+- `Models/`: `FileClass.cs` (file entry, unpack and launch), `DetectedFile.cs` (`FileKind` and `DetectedFile`), and `ReleaseVersion.cs`.
+- `Detection/FileDetector.cs`: Detects the file type and version for each dropped path.
+- `Packaging/`: `IcepakPackager.cs` creates Icepak `.tzr` Packfiles from a project folder, and `GenericCompressor.cs` compresses other files and folders.
+- `Services/InstalledApps.cs`: Finds installed ANSYS products and their executables.
+- `Services/UpdateChecker.cs`: Checks GitHub for newer releases.
+- `Services/FileHistory.cs` / `Services/ReleaseNotes.cs`: Search history and release notes parsing.
+- `Views/MainWindow.xaml` / `Views/MainWindow.xaml.cs`: Main UI and its event handling.
+- `Views/MainWindow.History.cs` / `MainWindow.Packager.cs` / `MainWindow.Update.cs` / `MainWindow.Settings.cs`: `MainWindow` partial classes for search history, pack/compression, update check, and the settings menu.
+- `Views/`: also `AboutWindow`, `ReleaseNotesWindow`, and `ClearHistoryEntry.cs`.
 
 ## Dependencies
 
