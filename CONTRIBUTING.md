@@ -58,6 +58,7 @@ The tests use xUnit and cover file classification, version parsing, update check
 - `InstalledApps.cs`: Finds installed ANSYS products and their executables.
 - `UpdateChecker.cs`: Checks GitHub for newer releases.
 - `MainWindow.xaml` / `MainWindow.xaml.cs`: Main UI and its event handling.
+- `MainWindow.History.cs` / `MainWindow.Packager.cs` / `MainWindow.Update.cs` / `MainWindow.Settings.cs`: `MainWindow` partial classes for search history, pack/compression, update check, and the settings menu.
 
 ## Dependencies
 
