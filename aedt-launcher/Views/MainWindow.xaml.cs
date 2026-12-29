@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
@@ -109,7 +107,7 @@ namespace aedt_launcher
             this.grid_Actions.Visibility = Visibility.Visible;
             this.textBlock_Status.Text = file.FileType switch
             {
-                FileKind.Error => $"Could not read file: {file.FileVersion}",
+                FileKind.Error => $"Could not read file: {file.ErrorMessage}",
                 FileKind.None => "Unsupported file or folder",
                 _ => string.Empty,
             };

@@ -155,7 +155,7 @@
                     <TextBlock Text="&#xE8A7;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="6,0,0,0" Foreground="#FF0759D6" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
-            <TextBlock Text="https://github.com/ngkazu/aedt-launcher"
+            <TextBlock x:Name="repositoryUrlText"
                        FontSize="12"
                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                        Margin="6,4,0,0" />

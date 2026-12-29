@@ -329,6 +329,8 @@ namespace aedt_launcher.Tests
             file.Unpack();
 
             Assert.Equal(FileKind.Error, file.FileType);
+            Assert.Equal("None", file.FileVersion);
+            Assert.False(string.IsNullOrEmpty(file.ErrorMessage));
         }
 
         [Fact]
@@ -399,6 +401,22 @@ namespace aedt_launcher.Tests
 
             Assert.Equal(FileKind.Error, file.FileType);
             Assert.False(Directory.Exists(Path.Combine(tempDir, "a&echo X&b")));
+        }
+
+        [Fact]
+        public void LaunchApplication_UnpackFails_ReturnsUnpackErrorMessage()
+        {
+            string path = Path.Combine(tempDir, "packfile.tzr");
+            CreatePackfile(path, ("a&echo X&b/model", "ICEPAK 2019 Icepak 19.0\n"));
+
+            var file = new FileClass();
+            file.CheckFile(path);
+            var app = new InstalledApp(AppKind.Icepak, new ReleaseVersion(2019, 1), Path.Combine(tempDir, "missing.bat"));
+
+            string? error = file.LaunchApplication(app);
+
+            Assert.Contains("unsafe folder name", error);
+            Assert.Equal(file.ErrorMessage, error);
         }
 
         [Fact]

@@ -14,6 +14,7 @@ namespace aedt_launcher
     {
         private const string InstanceName = "aedt-launcher-single-instance";
         private const int ConnectTimeoutMilliseconds = 3000;
+        private const int ListenRetryDelayMilliseconds = 1000;
 
         private Mutex? singleInstanceMutex;
         private bool ownsSingleInstanceMutex;
@@ -77,6 +78,8 @@ namespace aedt_launcher
                 }
                 catch (IOException)
                 {
+                    // Wait before retrying so that a persistent pipe error does not cause a busy loop.
+                    await Task.Delay(ListenRetryDelayMilliseconds);
                 }
             }
         }

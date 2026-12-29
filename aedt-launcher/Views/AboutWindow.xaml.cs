@@ -13,6 +13,7 @@ namespace aedt_launcher
             InitializeComponent();
             this.versionText.Text = $"Version {GetBuildMetadata("Version")}";
             this.buildDateText.Text = $"{GetBuildMetadata("BuildDate")} UTC";
+            this.repositoryUrlText.Text = ProjectLinks.Repository;
         }
 
         internal static string GetBuildMetadata(string key)
@@ -26,7 +27,7 @@ namespace aedt_launcher
 
         private void GitHubButton_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo("https://github.com/ngkazu/aedt-launcher") { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(ProjectLinks.Repository) { UseShellExecute = true });
         }
 
         private void developerLink_Click(object sender, RoutedEventArgs e)
