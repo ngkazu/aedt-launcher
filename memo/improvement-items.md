@@ -49,5 +49,5 @@
 
 - 内容: `Models/` `Detection/` `Packaging/` `Services/` `Views/` に分ける。名前空間は `aedt_launcher` のまま。
 - 補足: #111 の後に、移動のみで実施する。XAML の画像パスを `/Images/...` に変え、`CONTRIBUTING.md` のファイル一覧も更新する。
-- 終了フラグ: [ ]
+- 終了フラグ: [x]
 
