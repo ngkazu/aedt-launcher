@@ -452,7 +452,7 @@ namespace aedt_launcher.Tests
         [InlineData(@"C:\Ansys\ansysedt.exe", "/tmp/x", true)]
         public void ValidateLaunchPath_RejectsUnsafeInput(string executable, string path, bool rejected)
         {
-            Assert.Equal(rejected, FileClass.ValidateLaunchPath(executable, path) is not null);
+            Assert.Equal(rejected, AppLauncher.ValidateLaunchPath(executable, path) is not null);
         }
 
         [Fact]

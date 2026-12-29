@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using SharpCompress.Common;
 using SharpCompress.Readers;
@@ -99,31 +98,6 @@ namespace aedt_launcher
             _detected = FileDetector.Detect(path) ?? DetectedFile.None(path);
         }
 
-        // cmd.exe treats these characters specially when a .bat file is run.
-        private static readonly char[] CmdMetacharacters = { '&', '|', '^', '%', '!', '<', '>', '(', ')', '"' };
-
-        internal static bool HasUnsafePathCharacters(string value)
-        {
-            foreach (char c in value)
-            {
-                if (char.IsControl(c) || Array.IndexOf(CmdMetacharacters, c) >= 0) return true;
-            }
-            return false;
-        }
-
-        internal static string? ValidateLaunchPath(string executablePath, string path)
-        {
-            if (path.StartsWith('-') || path.StartsWith('/'))
-            {
-                return "Refusing to launch: path must not start with '-' or '/'.";
-            }
-            if (executablePath.EndsWith(".bat", StringComparison.OrdinalIgnoreCase) && HasUnsafePathCharacters(path))
-            {
-                return "Refusing to launch: path contains characters that cmd.exe would interpret.";
-            }
-            return null;
-        }
-
         private static string? FindUnsafeTopLevelName(string archivePath)
         {
             using var stream = File.OpenRead(archivePath);
@@ -131,7 +105,7 @@ namespace aedt_launcher
             while (reader.MoveToNextEntry())
             {
                 string topLevel = (reader.Entry.Key ?? string.Empty).Split('/', '\\')[0];
-                if (HasUnsafePathCharacters(topLevel)) return topLevel;
+                if (AppLauncher.HasUnsafePathCharacters(topLevel)) return topLevel;
             }
             return null;
         }
@@ -160,21 +134,7 @@ namespace aedt_launcher
                     return "Unsupported file type";
             }
 
-            string? validationError = ValidateLaunchPath(app.ExecutablePath, myPath);
-            if (validationError is not null) return validationError;
-
-            try
-            {
-                using var process = new Process();
-                process.StartInfo.FileName = app.ExecutablePath;
-                process.StartInfo.ArgumentList.Add(myPath);
-                process.Start();
-                return null;
-            }
-            catch (Exception ex)
-            {
-                return ex.Message;
-            }
+            return AppLauncher.Launch(app.ExecutablePath, myPath);
         }
     }
 }
