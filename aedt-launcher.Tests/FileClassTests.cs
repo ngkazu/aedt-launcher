@@ -182,6 +182,7 @@ namespace aedt_launcher.Tests
         [Theory]
         [InlineData("project.aedt", "begin 'Desktop'\nno version\n")]
         [InlineData("board.siw", "DB_VERSION no version\n")]
+        [InlineData("project.aedt", "begin 'Desktop'\n")]
         public void CheckFile_FileWithoutNumericVersion_LeavesTypeNone(string name, string content)
         {
             string path = Path.Combine(tempDir, name);

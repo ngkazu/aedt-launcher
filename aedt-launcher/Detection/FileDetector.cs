@@ -195,31 +195,37 @@ namespace aedt_launcher
 
         private static string? ParseSIversion(TextReader reader)
         {
-            string? line;
-            while ((line = reader.ReadLine()) != null)
-            {
-                if (line.Contains("DB_VERSION"))
-                {
-                    string version = Regex.Replace(line, @"[^0-9.]", "");
-                    return string.IsNullOrEmpty(version) ? null : version;
-                }
-            }
-            return null;
+            string? line = ReadLineContaining(reader, "DB_VERSION");
+            return line is null ? null : RemoveCharacters(line, @"[^0-9.]");
         }
 
+        // The AEDT version is on the line after the marker.
         private static string? ParseAEDTversion(TextReader reader)
+        {
+            if (ReadLineContaining(reader, "begin 'Desktop'") is null) return null;
+
+            string? line = reader.ReadLine();
+            return line is null ? null : RemoveCharacters(line, @"[^0-9,]")?.Replace(',', '.');
+        }
+
+        private static string? ReadLineContaining(TextReader reader, string marker)
         {
             string? line;
             while ((line = reader.ReadLine()) != null)
             {
-                if (line.Contains("begin 'Desktop'") && (line = reader.ReadLine()) != null)
-                {
-                    var versionText = Regex.Replace(line, @"[^0-9,]", "");
-                    return string.IsNullOrEmpty(versionText) ? null : versionText.Replace(',', '.');
-                }
+                if (line.Contains(marker)) return line;
             }
             return null;
         }
+
+        private static string? RemoveCharacters(string line, string pattern)
+        {
+            string result = Regex.Replace(line, pattern, "");
+            return result.Length == 0 ? null : result;
+        }
+
+        private static string ReadIcepakVersion(string line) =>
+            ParseIcepakVersion(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)) ?? "None";
 
         private static DetectedFile? CheckSAdirectory(string path)
         {
@@ -229,7 +235,7 @@ namespace aedt_launcher
                 string? line = File.ReadLines(modelPath, Encoding.UTF8).FirstOrDefault();
                 if (line == null) return null;
 
-                return new DetectedFile(path, FileKind.Icepak, ParseIcepakVersion(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)) ?? "None", path, false);
+                return new DetectedFile(path, FileKind.Icepak, ReadIcepakVersion(line), path, false);
             }
             return null;
         }
@@ -258,7 +264,7 @@ namespace aedt_launcher
                         string folder = entryKey.Contains('/')
                             ? Path.Combine(parentDirectory ?? string.Empty, entryKey.Split('/')[0])
                             : parentDirectory ?? string.Empty;
-                        var detected = new DetectedFile(path, FileKind.IcepakPackfile, ParseIcepakVersion(head.Split(' ', StringSplitOptions.RemoveEmptyEntries)) ?? "None", folder, false);
+                        var detected = new DetectedFile(path, FileKind.IcepakPackfile, ReadIcepakVersion(head), folder, false);
                         if (isModel) return detected;
                         fallback = detected;
                     }

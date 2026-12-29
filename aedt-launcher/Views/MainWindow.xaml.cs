@@ -150,9 +150,10 @@ namespace aedt_launcher
         {
             this.textBlock_Status.Text = string.Empty;
 
+            IReadOnlyList<InstalledApp> installed = InstalledApps.FromEnvironment();
             List<FileClass> detected = files.Distinct(System.StringComparer.OrdinalIgnoreCase).Select(path =>
             {
-                var file = new FileClass();
+                var file = new FileClass(installed);
                 file.CheckFile(path);
                 return file;
             }).ToList();
