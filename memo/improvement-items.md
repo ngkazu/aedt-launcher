@@ -38,7 +38,8 @@
 ### 細かい整理 (#95)
 
 - 内容: `App.ListenForRequestsAsync` の空 catch、URL の重複定義（`AboutWindow` / `UpdateChecker` / `ReleaseNotes.cs`）、`GetTypeName` のまとめ、`FileVersion` の流用、未使用の using。
-- 終了フラグ: [ ]
+- 結果: URL は `Services/ProjectLinks.cs` に集約し、エラー文は `ErrorMessage` に分けた。using の整理は `MainWindow*.cs` のみ。
+- 終了フラグ: [x]
 
 ### MainWindow.xaml.cs を partial class で分割 (#111)
 
