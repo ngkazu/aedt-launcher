@@ -52,11 +52,11 @@ namespace aedt_launcher
             {
                 if (selection == IcepakPackager.All)
                 {
-                    int count = IcepakPackager.GetSolutionIds(file.FileName).Count + 1;
-                    this.textBlock_Output.Text = $"Output: {Path.GetFileName(IcepakPackager.GetOutputPath(file.FileName, IcepakPackager.Main))} (+{count - 1} files)";
+                    IReadOnlyList<string> ids = IcepakPackager.GetSolutionIds(file.FileName);
+                    this.textBlock_Output.Text = $"Output: {Path.GetFileName(IcepakPackager.GetOutputPath(file.FileName, IcepakPackager.Main))} (+{ids.Count} files)";
                     this.textBlock_Output.ToolTip = string.Join(
                         System.Environment.NewLine,
-                        new[] { IcepakPackager.Main }.Concat(IcepakPackager.GetSolutionIds(file.FileName))
+                        new[] { IcepakPackager.Main }.Concat(ids)
                             .Select(id => IcepakPackager.GetOutputPath(file.FileName, id)));
                     return;
                 }

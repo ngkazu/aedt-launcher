@@ -32,7 +32,8 @@
 
 - 内容: バージョン解析の重複、`FileClass` の責務混在、環境変数の再走査、`GetSolutionIds` の複数回呼び出しなど。
 - 追加案: `FileClass` の改名（例: `FileEntry`）と、`LaunchApplication` / 起動パス検証の別クラスへの分離。改名は影響範囲が広いため別コミットにする。
-- 終了フラグ: [ ]
+- 結果: 起動パス検証と起動処理は `Services/AppLauncher.cs` に分離した。改名は見送り。
+- 終了フラグ: [x]
 
 ### 細かい整理 (#95)
 

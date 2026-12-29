@@ -54,10 +54,11 @@ The tests use xUnit and cover file classification, version parsing, update check
 
 All paths are relative to `aedt-launcher/`.
 
-- `Models/`: `FileClass.cs` (file entry, unpack and launch), `DetectedFile.cs` (`FileKind` and `DetectedFile`), and `ReleaseVersion.cs`.
+- `Models/`: `FileClass.cs` (file entry, unpack, and launch target selection), `DetectedFile.cs` (`FileKind` and `DetectedFile`), and `ReleaseVersion.cs`.
 - `Detection/FileDetector.cs`: Detects the file type and version for each dropped path.
 - `Packaging/`: `IcepakPackager.cs` creates Icepak `.tzr` Packfiles from a project folder, and `GenericCompressor.cs` compresses other files and folders.
 - `Services/InstalledApps.cs`: Finds installed ANSYS products and their executables.
+- `Services/AppLauncher.cs`: Validates the launch path and starts the ANSYS executable.
 - `Services/UpdateChecker.cs`: Checks GitHub for newer releases.
 - `Services/FileHistory.cs` / `Services/ReleaseNotes.cs`: Search history and release notes parsing.
 - `Views/MainWindow.xaml` / `Views/MainWindow.xaml.cs`: Main UI and its event handling.
