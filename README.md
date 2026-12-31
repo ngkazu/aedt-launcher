@@ -51,8 +51,6 @@ If the type or version cannot be detected, both show `None`, and the buttons sta
 | Folder | Any other folder |
 | File | Any other file |
 
-Encrypted `.aedtz` and `.siwz` archives cannot be detected.
-
 3D Component, Layout Component, and ECAD Database files are shown with their type and version (EDB version for the last two), but cannot be launched. Archive, Folder, and File entries are shown with their type only and cannot be launched.
 
 ### Unpacking an archive
@@ -89,7 +87,7 @@ Click **Clear History...** at the bottom of the File Name drop-down to remove al
 ## Troubleshooting
 
 **The type or version shows `None`.**
-The file may not be a supported type, or its version cannot be read. Encrypted archives are not supported.
+The file may not be a supported type, or its version cannot be read.
 
 **The version drop-down or Launch button is disabled.**
 The version cannot be read from the file, or no installed version matches. Hover over the drop-down to see the reason.
