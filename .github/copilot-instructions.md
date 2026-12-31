@@ -17,6 +17,14 @@
 - Create a release tag only on a commit that includes the matching `<Version>` change.
 - Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the win-x64 version and attaches `aedt-launcher-<tag>.zip` to the GitHub Release. Do not attach the zip manually.
 
+### Release procedure
+
+1. Create a release branch from `main`.
+2. Update `RELEASE.md` and `RELEASE.ja.md` in the repository root with the release notes.
+3. Update `<Version>` in `aedt-launcher/aedt-launcher.csproj` to match the release.
+4. Open a PR and merge it into `main`.
+5. Create the `vMAJOR.MINOR.PATCH` tag on the merged `main` commit and push it. This runs `.github/workflows/release.yml`.
+
 ## Issues
 
 - Write issue titles in **English**.
