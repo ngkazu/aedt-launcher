@@ -7,6 +7,20 @@ English | [日本語](./RELEASE.ja.md)
 A history of feature additions, fixes, and refactoring, organized by Git tag (release version), newest first.
 PR/issue numbers were extracted from `gh pr list -R ngkazu/aedt-launcher --state merged` and `git log`.
 
+## v0.3.4 (2027-01-01)
+
+### Fixes
+- Replaced the About window icon with a transparent-corner PNG and reduced the icon size embedded in the executable (#120).
+
+### Refactoring / Other
+- Split the `MainWindow` code-behind into partial class files (#115).
+- Organized source files into folders (#116).
+- Reduced duplication in `FileClass`, `FileDetector`, and the packager UI (#117).
+- Applied minor cleanups (#118).
+- Made the release workflow run tests and pinned GitHub Actions to commit SHAs.
+- Documented the release procedure and issue language rules in the Copilot instructions.
+- Removed the unsupported encrypted archive note from README.
+
 ## v0.3.3 (2026-12-26)
 
 ### Features
